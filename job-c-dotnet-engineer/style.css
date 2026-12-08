@@ -1,0 +1,374 @@
+/* =========================================================
+   網頁 C：.NET 工程師｜深色 IDE／終端機風格
+   - 顏色取自常見的深色編輯器配色（關鍵字藍、型別青、註解綠…）
+   - 圖表色（--s1、--s2）取自 dataviz 驗證過的深色調色盤
+   ========================================================= */
+
+:root {
+  /* 介面底色 */
+  --bg: #1e1e1e;
+  --panel: #252526;
+  --panel-2: #2d2d30;
+  --line: #3c3c3c;
+  /* 文字 */
+  --text: #d4d4d4;
+  --muted: #a6a6a6;
+  /* 語法色彩（只用在文字裝飾，不當圖表資料色） */
+  --kw: #569cd6;    /* 關鍵字 */
+  --type: #4ec9b0;  /* 型別 */
+  --str: #ce9178;   /* 字串 */
+  --num: #b5cea8;   /* 數字 */
+  --cmt: #6a9955;   /* 註解 */
+  --fn: #dcdcaa;    /* 函式 */
+  /* 圖表資料色：藍＝只量測、青綠＝有覆蓋率門檻 */
+  --s1: #338ced;
+  --s2: #00a888;
+  /* 字型：不載入網路字型，使用系統內建 */
+  --mono: "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", "Microsoft JhengHei", monospace;
+  --sans: "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  --radius: 6px;
+  --maxw: 1120px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  /* 細格線背景，營造編輯器畫布感 */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+a { color: var(--kw); }
+a:focus-visible, [tabindex]:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--fn);
+  outline-offset: 2px;
+}
+code { font-family: var(--mono); font-size: .9em; color: var(--str); }
+img { max-width: 100%; height: auto; display: block; }
+
+/* 語法色彩工具類別 */
+.tok-kw { color: var(--kw); }
+.tok-type { color: var(--type); }
+.tok-num { color: var(--num); }
+.tok-cmt { color: var(--cmt); }
+.tok-fn { color: var(--fn); }
+
+/* 只給螢幕閱讀器讀的文字 */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.skip-link {
+  position: absolute; left: 8px; top: -40px; z-index: 100;
+  background: var(--fn); color: #000; padding: 4px 10px;
+}
+.skip-link:focus { top: 8px; }
+
+/* ===== 標題列與分頁籤 ===== */
+.titlebar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.titlebar__brand {
+  display: flex; align-items: center; gap: 12px;
+  padding: 6px 16px; font-size: 13px; color: var(--muted);
+}
+.dots { display: inline-flex; gap: 6px; }
+.dots i, .terminal__bar i {
+  width: 11px; height: 11px; border-radius: 50%; display: inline-block; background: #555;
+}
+.dots i:nth-child(1), .terminal__bar i:nth-child(1) { background: #ff5f56; }
+.dots i:nth-child(2), .terminal__bar i:nth-child(2) { background: #ffbd2e; }
+.dots i:nth-child(3), .terminal__bar i:nth-child(3) { background: #27c93f; }
+
+.tabs {
+  display: flex; overflow-x: auto; scrollbar-width: thin;
+  font-family: var(--mono); font-size: 15px;
+}
+.tabs a {
+  flex: none; padding: 8px 16px;
+  color: var(--muted); text-decoration: none;
+  border-right: 1px solid var(--line);
+  border-top: 2px solid transparent;
+}
+.tabs a:hover { color: var(--text); background: var(--panel-2); }
+/* 目前所在章節（main.js 依捲動位置加上 is-active） */
+.tabs a.is-active { color: var(--text); background: var(--bg); border-top-color: var(--kw); }
+
+/* ===== 版面 ===== */
+main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+.section { padding: 56px 0 24px; border-top: 1px solid var(--line); }
+.section h2 { font-size: 2.1rem; margin: 0 0 8px; line-height: 1.3; }
+.section__lead { color: var(--muted); margin: 0 0 24px; max-width: 70ch; font-size: 1.1rem; }
+h3 { font-family: var(--mono); font-size: 1.15rem; margin: 0 0 12px; font-weight: 600; }
+h3.mt { margin-top: 24px; }
+
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+/* grid 子項目預設 min-width:auto，會被內部寬內容撐開；歸零後內部的橫向捲動才會生效 */
+.grid-2 > *, .hero > *, .shots > * { min-width: 0; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.list { margin: 0; padding-left: 1.2em; }
+.list li { margin-bottom: 6px; }
+.list b { color: var(--fn); font-weight: 600; }
+.note { color: var(--muted); font-size: .95rem; margin: 10px 0 0; }
+
+/* 技術標籤 */
+.chips { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  font-family: var(--mono); font-size: 15px;
+  padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--type); background: rgba(78, 201, 176, .06);
+}
+.chips--sm { margin: 0 0 12px; }
+.chips--sm li { font-size: 14px; }
+
+/* ===== 首屏 ===== */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: center;
+  padding: 56px 0 40px;
+}
+.kicker { font-family: var(--mono); margin: 0; font-size: 16px; }
+.hero h1 { font-size: 3.6rem; margin: 4px 0 0; line-height: 1.2; letter-spacing: .05em; }
+.hero__role { font-family: var(--mono); color: var(--type); font-size: 1.5rem; margin: 4px 0 16px; }
+.hero__lead { margin: 0; color: var(--text); font-size: 1.1rem; }
+.hero__lead strong { color: var(--fn); font-weight: 600; }
+
+/* 終端機 */
+.terminal {
+  margin: 0; background: #0c0c0c; border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .45); overflow: hidden;
+}
+.terminal__bar {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 12px; background: var(--panel-2); font-size: 12px; color: var(--muted);
+}
+.terminal__bar span { margin-left: 8px; }
+.terminal__body {
+  margin: 0; padding: 16px; min-height: 260px;
+  font-family: var(--mono); font-size: 15px; line-height: 1.65;
+  white-space: pre-wrap; word-break: break-all; color: #cccccc;
+}
+.terminal .ps { color: var(--kw); }
+.terminal .ln { display: inline; }
+/* 打字用游標（閃爍） */
+.cursor {
+  display: inline-block; width: .6em; height: 1.1em; vertical-align: text-bottom;
+  background: var(--text); animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* 數字卡 */
+.stats {
+  grid-column: 1 / -1;
+  list-style: none; margin: 8px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.stats li {
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--kw);
+  border-radius: var(--radius); padding: 14px 16px;
+}
+.stats b { display: block; font-family: var(--mono); font-size: 2.5rem; color: var(--num); line-height: 1.2; }
+.stats span { font-size: 1rem; color: var(--muted); }
+
+/* ===== 截圖 ===== */
+.shots { display: grid; gap: 12px; margin-top: 16px; }
+.shots--2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin: 24px 0; }
+.shot { margin: 0; }
+.shot a { display: block; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.shot a:hover { border-color: var(--kw); }
+.shot figcaption { font-size: .95rem; color: var(--muted); margin-top: 6px; }
+
+/* ===== 專案卡 ===== */
+.project__head { margin-bottom: 12px; }
+.project__head h3 { font-size: 1.35rem; color: var(--type); margin: 0; }
+.project__sub { margin: 2px 0 0; color: var(--muted); font-size: 1rem; }
+
+/* ===== 圖表共用 ===== */
+.chart {
+  margin: 24px 0 0; padding: 20px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.chart__title { font-weight: 600; margin-bottom: 12px; }
+.chart__hint { display: block; font-weight: 400; font-size: .95rem; color: var(--muted); }
+.chart__status { font-size: 1rem; color: var(--text); min-height: 1.7em; margin: 8px 0 0; }
+/* 小螢幕時圖表保留最小寬度，改為左右捲動，避免字縮到看不見 */
+.chart-scroll { overflow-x: auto; }
+.chart-scroll svg { display: block; width: 100%; height: auto; min-width: 560px; }
+/* 長條圖限制最大寬度，避免寬螢幕時字與長條被等比放得過大 */
+.chart-scroll svg.bars { max-width: 760px; }
+
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 0; margin: 0 0 12px; font-size: 1rem; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.sw--gate { background: var(--s2); }
+.sw--plain { background: var(--s1); }
+
+/* SVG 文字 */
+svg text { font-family: var(--mono); fill: var(--text); }
+svg .axis-label { fill: var(--muted); font-size: 13px; }
+svg .value-label { fill: var(--text); font-size: 13px; }
+svg .grid-line { stroke: var(--line); stroke-width: 1; }
+
+/* 長條：進場時寬度／高度由 0 長出（transform 由 main.js 控制） */
+.bar { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.bar:hover, .bar.is-hover { filter: brightness(1.2); }
+
+/* 架構圖節點與連線 */
+.arch .node rect { fill: var(--panel-2); stroke: #5a5a5a; stroke-width: 1.5; transition: opacity .2s, stroke .2s; }
+.arch .node.gate rect { stroke: var(--s2); stroke-dasharray: 5 3; }
+.arch .node .name { font-size: 14px; font-weight: 600; }
+.arch .node .sub { font-size: 12px; fill: var(--muted); }
+.arch .node { cursor: pointer; outline: none; }
+/* 連線＝直線＋箭頭三角形；兩者同色 */
+.arch .edge { transition: opacity .3s; }
+.arch .edge line { stroke: #7a7a7a; stroke-width: 1.5; }
+.arch .edge polygon { fill: #7a7a7a; }
+/* 滑入某節點時：其餘淡出，相關的高亮 */
+.arch.is-focus .node, .arch.is-focus .edge { opacity: .22; }
+.arch.is-focus .node.hl, .arch.is-focus .edge.hl { opacity: 1; }
+.arch .node.self rect { stroke: var(--fn); stroke-dasharray: none; stroke-width: 2.5; }
+/* 高亮：藍＝它依賴的、橘＝依賴它的 */
+.arch .edge.hl-out line { stroke: var(--kw); stroke-width: 2.5; }
+.arch .edge.hl-out polygon { fill: var(--kw); }
+.arch .edge.hl-in line { stroke: var(--str); stroke-width: 2.5; }
+.arch .edge.hl-in polygon { fill: var(--str); }
+/* 進場：節點依層級由上而下淡入，再出現連線 */
+.js .arch:not(.is-in) .node, .js .arch:not(.is-in) .edge { opacity: 0; }
+.arch .node, .arch .edge { transition-delay: var(--d, 0s); }
+
+/* 表格檢視（圖表的替代呈現） */
+.table-view { margin-top: 12px; font-size: .95rem; }
+.table-view summary { cursor: pointer; color: var(--kw); }
+.table-view table { border-collapse: collapse; margin-top: 8px; }
+.table-view th, .table-view td { border: 1px solid var(--line); padding: 4px 12px; text-align: left; }
+.table-view td:nth-child(2) { text-align: right; font-family: var(--mono); }
+
+/* ===== 要求 × 證據矩陣 ===== */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.matrix { width: 100%; border-collapse: collapse; background: var(--panel); min-width: 860px; font-size: 1rem; }
+.matrix th, .matrix td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.matrix thead th { background: var(--panel-2); font-family: var(--mono); font-size: .9rem; text-align: left; color: var(--type); white-space: nowrap; }
+.matrix tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+.matrix td[data-v] { text-align: center; font-size: 1.1rem; width: 8%; }
+.matrix td:last-child { color: var(--muted); font-size: .95rem; }
+/* 符號改用 CSS 畫：實心圓＝主要證據、空心圓＝部分相關、短橫線＝無（字型的 ●○ 大小不一致） */
+.mark { display: inline-block; vertical-align: middle; font-size: 0; }
+.mark--full { width: 14px; height: 14px; border-radius: 50%; background: var(--s2); }
+.mark--part { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--kw); }
+.mark--none { width: 14px; height: 2px; background: #6b6b6b; }
+/* 矩陣格子依序彈出（延遲由 main.js 設定 --d） */
+.matrix td[data-v] .mark { display: inline-block; transition: transform .35s ease-out, opacity .35s; transition-delay: var(--d, 0s); }
+.js .matrix:not(.is-in) td[data-v] .mark { transform: scale(0); opacity: 0; }
+
+/* git 概況 */
+.gitlog { list-style: none; padding: 0; margin: 20px 0 0; font-size: 1.05rem; }
+.gitlog li { padding: 8px 0; border-bottom: 1px dashed var(--line); display: flex; gap: 12px; flex-wrap: wrap; }
+.gitlog code { min-width: 9em; font-size: 1.05rem; }
+.gitlog span { color: var(--muted); }
+
+/* 經歷時間軸 */
+.timeline { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 2px solid var(--line); }
+.timeline li { position: relative; margin-bottom: 14px; }
+.timeline li::before {
+  content: ""; position: absolute; left: -22px; top: .55em;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--kw);
+}
+.timeline time { display: block; font-family: var(--mono); font-size: .95rem; color: var(--num); }
+.timeline b { margin-right: 8px; }
+
+/* 寬版專案卡（ASMS）與兩欄清單 */
+.project--wide { margin-top: 20px; }
+.list--2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
+.contact-line { margin: 0; font-family: var(--mono); font-size: 1.1rem; }
+
+.footer { max-width: var(--maxw); margin: 40px auto 0; padding: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8125rem; }
+
+/* 提示框 */
+.tooltip {
+  position: fixed; z-index: 50; pointer-events: none;
+  background: #111; color: var(--text); border: 1px solid var(--line); border-radius: 4px;
+  padding: 6px 10px; font-size: 14px; max-width: 300px; line-height: 1.5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .5);
+}
+
+/* ===== 進場動畫（只在有 JS 時隱藏，避免沒有 JS 時內容消失） ===== */
+.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .6s ease-out, transform .6s ease-out; }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ===== 手機：≤ 760px 單欄 ===== */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 88px; }
+  /* 用 minmax(0, 1fr) 而非 1fr：避免欄位被圖表／表格的最小寬度撐開，造成整頁橫向溢出 */
+  .hero, .grid-2, .shots--2 { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-top: 32px; gap: 24px; }
+  .hero h1 { font-size: 2.25rem; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats b { font-size: 2rem; }
+  .list--2 { grid-template-columns: minmax(0, 1fr); }
+  .terminal__body { font-size: 13px; min-height: 0; }
+  .section { padding-top: 40px; }
+  .section h2 { font-size: 1.6rem; }
+  .card, .chart { padding: 16px; }
+  .titlebar__brand { display: none; }
+
+  /* 矩陣表在手機上改成「一列一張卡片」：要求標題 → 四個專案符號 → 證據摘要 */
+  .table-scroll { border: 0; overflow: visible; }
+  .matrix { min-width: 0; background: transparent; }
+  .matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .matrix tbody, .matrix tr, .matrix th, .matrix td { display: block; }
+  .matrix tr {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    margin-bottom: 12px; padding: 8px 0;
+  }
+  .matrix th, .matrix td { border: 0; padding: 4px 14px; }
+  .matrix td[data-v] {
+    display: inline-flex; align-items: center; gap: 6px; width: auto;
+    padding: 4px 10px 4px 14px; font-size: .8125rem; color: var(--muted);
+  }
+  /* 符號後面顯示欄位名稱（專案名），不只靠符號區分 */
+  .matrix td[data-v]::after { content: attr(data-label); font-family: var(--mono); }
+}
+
+/* ===== 使用者要求減少動態：全部關閉 ===== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ===== 列印：白底黑字、展開所有內容、不印導覽與互動元件 ===== */
+@media print {
+  :root { --text: #000; --muted: #333; --line: #bbb; --panel: #fff; --panel-2: #f3f3f3;
+          --kw: #0b5cad; --type: #06705c; --cmt: #3d6b2a; --fn: #6b4e00; --num: #2b5a12; --str: #8a3b12; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .titlebar, .skip-link, .tooltip, .chart__hint, .cursor { display: none !important; }
+  .js [data-reveal], .js .arch .node, .js .arch .edge, .js .matrix td[data-v] .mark { opacity: 1 !important; transform: none !important; }
+  .bar { transform: none !important; }
+  .terminal { box-shadow: none; }
+  .terminal__body { background: #f6f6f6; color: #000; min-height: 0; }
+  .card, .chart, .stats li { break-inside: avoid; box-shadow: none; }
+  .shot, figure { break-inside: avoid; }
+  .shots--2 img, .shots img { max-height: 7cm; width: auto; }
+  .section { padding-top: 16px; }
+  .chart-scroll svg, .matrix { min-width: 0; }
+  .arch .node rect { fill: #fff; }
+  a { color: #000; text-decoration: none; }
+  .table-view summary { display: none; }
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>魏騰麒｜履歷</title>
+  <meta name="description" content="魏騰麒的三份職缺履歷網頁：資訊工程師、資訊系統工程師、.NET 工程師。">
+  <!-- 入口頁：只有三張卡片，樣式直接寫在本頁，不另外載入檔案 -->
+  <style>
+    body { margin: 0; font: 18px/1.8 "Segoe UI", "Microsoft JhengHei", sans-serif; background: #f5f6f8; color: #1f2433; }
+    main { max-width: 1000px; margin: 0 auto; padding: 64px 20px; }
+    h1 { margin: 0; font-size: 2.6rem; letter-spacing: .12em; }
+    .lead { margin: 4px 0 36px; color: #5b6070; }
+    /* 三張卡片：手機自動變單欄 */
+    .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .cards a { display: block; height: 100%; box-sizing: border-box; padding: 24px; border-radius: 14px; text-decoration: none; color: inherit; background: #fff; border: 1px solid #dde1e8; border-top: 6px solid var(--c); }
+    .cards a:hover, .cards a:focus-visible { outline: 2px solid var(--c); }
+    .cards b { display: block; font-size: 1.3rem; color: var(--c); }
+    .cards span { color: #5b6070; font-size: 1rem; }
+    footer { margin-top: 40px; color: #5b6070; font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>魏騰麒</h1>
+    <p class="lead">軟體工程師・C# / .NET｜依職缺整理的三份履歷</p>
+    <!-- 每張卡片的主色對應各頁風格 -->
+    <ul class="cards">
+      <li><a href="job-a-it-engineer/index.html" style="--c:#0e7c86">
+        <b>資訊工程師</b><span>週邊設備、Windows、網路支援</span></a></li>
+      <li><a href="job-b-system-engineer/index.html" style="--c:#13233f">
+        <b>資訊系統工程師</b><span>系統穩定運行與維護</span></a></li>
+      <li><a href="job-c-dotnet-engineer/index.html" style="--c:#0b5cad">
+        <b>.NET 工程師</b><span>ASP.NET Core、SQL Server、單元測試與設計文件</span></a></li>
+    </ul>
+    <footer>聯絡：<a href="mailto:paew051@gmail.com">paew051@gmail.com</a></footer>
+  </main>
+</body>
+</html>
