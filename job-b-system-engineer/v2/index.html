@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>魏騰麒｜資訊系統工程師</title>
+  <meta name="description" content="魏騰麒的資訊系統工程師履歷：兩段任職各逾 3 年，重視交易回滾、上傳驗證、測試區與正式區分離等系統穩定運行設計。">
+  <!-- 純靜態頁面：不引用任何 CDN，離線也能開啟 -->
+  <link rel="stylesheet" href="../style.css">
+  <!-- 先標記「有 JS」，進場動畫的初始隱藏狀態才會生效；沒有 JS 時內容照常顯示 -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ===== 頂端導覽（飯店大廳門牌風） ===== -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true">◆</span>魏騰麒<small>資訊系統工程師</small></a>
+      <nav class="nav" aria-label="頁面章節">
+        <a href="#career">經歷</a>
+        <a href="#reliability">穩定運行</a>
+        <a href="#scope">維護範圍</a>
+        <a href="#systems">代表系統</a>
+        <a href="#fit">職缺對照</a>
+        <a href="#ai">AI 應用</a>
+        <a href="#about">聯絡</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== 首屏：自我介紹＋系統監控面板 ===== -->
+    <section id="top" class="hero">
+      <div class="hero__inner">
+        <div class="hero__intro">
+          <p class="eyebrow">Information System Engineer</p>
+          <h1>魏騰麒</h1>
+          <p class="hero__role">資訊系統工程師</p>
+          <p class="hero__lead">
+            從<strong>測試工程師</strong>做到<strong>軟體工程師</strong>，長期接觸條碼機、盤點機、標籤印表機與資料庫系統。
+            原則：<strong>出錯能回到原狀，上線前先驗證</strong>。
+          </p>
+        </div>
+
+        <!-- 監控面板：HTML 已寫好全部「正常」狀態（不靠 JS 也看得到）；main.js 會改成依序亮燈 -->
+        <figure class="monitor" aria-labelledby="monitor-title">
+          <figcaption class="monitor__head">
+            <span id="monitor-title">系統運行監控</span>
+            <span class="monitor__sum" id="monitor-sum">6 / 6 項正常</span>
+          </figcaption>
+          <ul class="monitor__list" id="monitor">
+            <li><i class="lamp" aria-hidden="true"></i><span class="m-name">交易一致性</span><span class="m-val">失敗整筆回滾</span><span class="m-st">正常</span></li>
+            <li><i class="lamp" aria-hidden="true"></i><span class="m-name">上傳驗證</span><span class="m-val">.tmp 驗證後改名</span><span class="m-st">正常</span></li>
+            <li><i class="lamp" aria-hidden="true"></i><span class="m-name">環境隔離</span><span class="m-val">測試區 → 正式區</span><span class="m-st">正常</span></li>
+            <li><i class="lamp" aria-hidden="true"></i><span class="m-name">資料交換</span><span class="m-val">SFTP 定時同步</span><span class="m-st">正常</span></li>
+            <li><i class="lamp" aria-hidden="true"></i><span class="m-name">伺服器</span><span class="m-val">IIS／Azure Linux</span><span class="m-st">正常</span></li>
+            <li><i class="lamp" aria-hidden="true"></i><span class="m-name">自動化測試</span><span class="m-val">xUnit 55 個</span><span class="m-st">正常</span></li>
+          </ul>
+        </figure>
+      </div>
+
+      <!-- 數字卡：所有數字皆出自 content/facts.md -->
+      <ul class="stats" aria-label="重點數字">
+        <li><b>2</b><span>段任職各逾 3 年</span></li>
+        <li><b>14</b><span>個專案經驗</span></li>
+        <li><b>81</b><span>上稿系統 commits</span></li>
+        <li><b>55</b><span>xUnit 測試方法</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== 01：經歷時間軸 ===== -->
+    <section id="career" class="section" data-reveal>
+      <p class="section__no">01</p>
+      <h2>兩段任職各逾 3 年</h2>
+      <p class="section__lead">金色虛線＝該段任職滿 3 年的位置。</p>
+      <figure class="chart">
+        <ul class="legend" aria-label="圖例">
+          <li><i class="sw sw--job"></i>任職期間</li>
+          <li><i class="sw sw--proj"></i>專案里程碑</li>
+          <li><i class="sw sw--tick"></i>滿 3 年</li>
+        </ul>
+        <div class="chart-scroll">
+          <svg id="career-chart" class="timeline-svg" viewBox="0 0 900 275" role="img"
+               aria-label="2005 到 2026 年經歷時間軸，詳細內容見下方表格"></svg>
+        </div>
+        <details class="table-view">
+          <summary>以表格檢視</summary>
+          <table id="career-table">
+            <thead><tr><th scope="col">期間</th><th scope="col">項目</th><th scope="col">說明</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </details>
+        <p class="note">卡爾世達與接案期間的年份待補，圖上以專案 commit／檔案日期標示。</p>
+      </figure>
+    </section>
+
+    <!-- ===== 02：可靠性流程 ===== -->
+    <section id="reliability" class="section" data-reveal>
+      <p class="section__no">02</p>
+      <h2>穩定運行的三道關卡</h2>
+      <p class="section__lead">任何一步失敗，正式資料都維持原狀。</p>
+      <!-- 每條流程：一般步驟 → 成功結果；下方為失敗時的處理。main.js 進場時依序亮起 -->
+      <div class="flows" id="flows">
+        <article class="flow">
+          <h3>上傳：先驗證再改名</h3>
+          <p class="flow__src">上稿系統・FTP／SFTP</p>
+          <ol class="flow__steps">
+            <li>傳成 <code>.tmp</code></li>
+            <li>逐檔驗證</li>
+            <li class="ok">通過才改名</li>
+          </ol>
+          <p class="flow__fail"><b>失敗</b>：不覆蓋正式檔</p>
+        </article>
+        <article class="flow">
+          <h3>發佈：測試區 → 正式區</h3>
+          <p class="flow__src">上稿系統</p>
+          <ol class="flow__steps">
+            <li>上傳測試區</li>
+            <li>驗證內容</li>
+            <li class="ok">單一交易同步正式區</li>
+          </ol>
+          <p class="flow__fail"><b>未驗證</b>：不影響正式環境</p>
+        </article>
+        <article class="flow">
+          <h3>資料：同一筆交易</h3>
+          <p class="flow__src">ExAddressPrint・SQL Server</p>
+          <ol class="flow__steps">
+            <li>開始交易</li>
+            <li>刷入序號、檢查重複</li>
+            <li class="ok">全部成功才寫入</li>
+          </ol>
+          <p class="flow__fail"><b>失敗</b>：整筆回滾＋錯誤代碼</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 03：維護範圍圓環 ===== -->
+    <section id="scope" class="section" data-reveal>
+      <p class="section__no">03</p>
+      <h2>維護範圍</h2>
+      <p class="section__lead">14 個專案中，各面向有碰到的專案數（可重疊）。</p>
+      <figure class="chart">
+        <div class="rings" id="rings" aria-label="四個維護面向的專案數，詳細清單見下方表格"></div>
+        <p class="chart__status" id="ring-status" aria-live="polite">移到圓環上可看專案清單。</p>
+        <details class="table-view">
+          <summary>以表格檢視（含分類依據）</summary>
+          <table id="ring-table">
+            <thead><tr><th scope="col">面向</th><th scope="col">專案數</th><th scope="col">判定依據</th><th scope="col">專案</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </figure>
+    </section>
+
+    <!-- ===== 04：代表系統 ===== -->
+    <section id="systems" class="section" data-reveal>
+      <p class="section__no">04</p>
+      <h2>代表系統</h2>
+
+      <!-- ASMS（接案） -->
+      <article class="system">
+        <header class="system__head">
+          <h3>ASMS｜出貨與序號追溯系統</h3>
+          <p class="system__meta">接案・物流倉儲客戶・ABP Framework（.NET 6）</p>
+        </header>
+        <ul class="list">
+          <li><b>現場端</b>：WinForms 掃描收集序號、BarTender 列印箱貼與棧板標籤、GS1 條碼解析。</li>
+          <li><b>後台</b>：內網 Web 12 個管理頁；外網查詢版依帳號角色限制資料範圍。</li>
+          <li><b>系統整合</b>：背景服務以 SFTP 與客戶系統定時交換出貨資料。</li>
+          <li><b>維運</b>：IIS 部署、自動更新啟動器、資料庫統計更新改善查詢速度。</li>
+        </ul>
+        <ul class="chips"><li>ABP</li><li>SQL Server</li><li>WinForms</li><li>BarTender</li><li>SFTP</li><li>IIS</li></ul>
+      </article>
+
+      <!-- DocumentUpload -->
+      <article class="system">
+        <header class="system__head">
+          <h3>上稿系統（DocumentUpload）</h3>
+          <p class="system__meta">卡爾世達任職時開發・2026 年 .NET 8 現代化與 Web 化</p>
+        </header>
+        <ul class="list">
+          <li><b>資料處理</b>：Word 維修資料、各廠牌汽車線路圖分析後上傳 MariaDB。</li>
+          <li><b>環境分離</b>：偵測測試區／正式區連線，驗證後才同步正式區。</li>
+          <li><b>安全</b>：檔案大小、頻率、zip bomb 限制；以 Nrbf 取代 BinaryFormatter。</li>
+          <li><b>Web 版</b>：部署 Azure Linux；xUnit 55 個測試。</li>
+        </ul>
+        <div class="shots shots--2">
+          <figure class="shot">
+            <a href="../../assets/screenshots/documentupload/desktop-main.png" target="_blank" rel="noopener">
+              <img src="../../assets/screenshots/documentupload/desktop-main.png" width="1486" height="773" loading="lazy"
+                   alt="上稿系統桌面版主畫面：上方偵測測試區與正式區的資料庫及 FTP 連線，下方為修改紀錄">
+            </a>
+            <figcaption>桌面版：測試區／正式區連線偵測</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../../assets/screenshots/documentupload/web-upload.png" target="_blank" rel="noopener">
+              <img src="../../assets/screenshots/documentupload/web-upload.png" width="1280" height="800" loading="lazy"
+                   alt="上稿系統 Web 版上稿頁：整台車資料在同一筆交易內完成">
+            </a>
+            <figcaption>Web 版：整台車資料一筆交易完成</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ExAddressPrint -->
+      <article class="system">
+        <header class="system__head">
+          <h3>ExAddressPrint｜序號標籤列印</h3>
+          <p class="system__meta">工廠現場刷入序號、BarTender 列印</p>
+        </header>
+        <ul class="list">
+          <li><b>先寫規格</b>：既有行為整理成 SPEC，16 處風險標 ⚠。</li>
+          <li><b>權限</b>：管理／作業員角色、失敗 3 次鎖定、AD 網域驗證。</li>
+          <li><b>Web 版</b>：SQL Server／SQLite 雙模式，部署 Azure Linux。</li>
+        </ul>
+        <div class="shots shots--2">
+          <figure class="shot">
+            <a href="../../assets/screenshots/exaddressprint/web-print.png" target="_blank" rel="noopener">
+              <img src="../../assets/screenshots/exaddressprint/web-print.png" width="1280" height="800" loading="lazy"
+                   alt="ExAddressPrint Web 版列印頁：輸入加工單號、掃描序號、檢查、列印與補印">
+            </a>
+            <figcaption>列印頁：掃描、檢查、補印</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../../assets/screenshots/exaddressprint/web-printlog.png" target="_blank" rel="noopener">
+              <img src="../../assets/screenshots/exaddressprint/web-printlog.png" width="1280" height="888" loading="lazy"
+                   alt="ExAddressPrint Web 版列印紀錄頁：依加工單號、序號、日期查詢，可匯出">
+            </a>
+            <figcaption>列印紀錄：查詢與匯出（測試資料）</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== 05：職缺對照（誠實說明） ===== -->
+    <section id="fit" class="section" data-reveal>
+      <p class="section__no">05</p>
+      <h2>職缺要求對照</h2>
+      <div class="table-scroll">
+        <table class="fit">
+          <thead><tr><th scope="col">要求</th><th scope="col">狀態</th><th scope="col">說明</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">3 年以上經驗</th><td><span class="tag tag--yes">符合</span></td>
+              <td>碩良約 3 年 5 個月、伯茂約 3 年 7 個月。</td></tr>
+            <tr><th scope="row">維護軟硬體系統</th><td><span class="tag tag--yes">符合</span></td>
+              <td>條碼機、盤點機、標籤印表機整合；接案系統的 IIS 部署與維運。</td></tr>
+            <tr><th scope="row">User 端問題</th><td><span class="tag tag--yes">符合</span></td>
+              <td>客戶溝通、撰寫需求書、後續服務（將軍條碼）。</td></tr>
+            <tr><th scope="row">網路相關</th><td><span class="tag tag--part">部分</span></td>
+              <td>Wi-Fi 盤點機、WinSock、FTP／SFTP、TCP 9100、IIS。</td></tr>
+            <tr><th scope="row">飯店網路</th><td><span class="tag tag--no">無經驗</span></td>
+              <td>無飯店與網路設備管理實務，會加緊學習。</td></tr>
+            <tr><th scope="row">專科以上</th><td><span class="tag tag--yes">符合</span></td>
+              <td>景文資訊管理系（專科）。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== V2 新增：AI 輔助開發 ===== -->
+    <section id="ai" class="section" data-reveal>
+      <p class="section__no">06</p>
+      <h2>AI 輔助開發</h2>
+      <p class="section__lead">以下 3 個專案皆使用 Claude 開發與改版。</p>
+
+      <article class="system">
+        <header class="system__head">
+          <h3>ExAddressPrint｜序號標籤刷入／列印</h3>
+          <p class="system__meta">原為 .NET Framework 4.6 手工開發</p>
+        </header>
+        <ul class="list">
+          <li><b>升級</b>：以 AI 輔助，從 .NET Framework 4.6 升級到 .NET 8。</li>
+          <li><b>Web 化</b>：用 AI 把視窗程式做成網頁版，手機也能瀏覽。</li>
+          <li><b>Demo</b>：<a href="https://demog-grh7bbfzgfghdkfx.westus3-01.azurewebsites.net/" target="_blank" rel="noopener">開啟網頁版</a>（帳號 admin／密碼 abc123）</li>
+        </ul>
+      </article>
+
+      <article class="system">
+        <header class="system__head">
+          <h3>DocumentUpload｜汽車維修資料上稿</h3>
+          <p class="system__meta">原為 .NET Framework 4.6 手工開發</p>
+        </header>
+        <ul class="list">
+          <li><b>升級</b>：以 AI 輔助，從 .NET Framework 4.6 升級到 .NET 8。</li>
+          <li><b>Web 化</b>：用 AI 把視窗程式做成網頁版，手機也能瀏覽。</li>
+          <li><b>前台重建</b>：原本只有後台；AI 分析資料庫後，在沒有任何前台程式碼的情況下模擬出前台網頁。</li>
+          <li><b>Demo</b>：<a href="https://demod-dkabfcdrawggecde.westus3-01.azurewebsites.net/" target="_blank" rel="noopener">開啟網頁版</a>（帳號 admin／密碼 abc123）</li>
+        </ul>
+      </article>
+
+      <article class="system">
+        <header class="system__head">
+          <h3>LabelForge｜商用標籤設計與列印軟體</h3>
+          <p class="system__meta">純 AI 開發・開發中</p>
+        </header>
+        <ul class="list">
+          <li><b>開發方式</b>：從零開始以 AI 開發，目前尚未完成。</li>
+          <li><b>合作</b>：已與條碼機業務聯絡，共同開發。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ===== 07：經歷、學歷、聯絡 ===== -->
+    <section id="about" class="section" data-reveal>
+      <p class="section__no">07</p>
+      <h2>經歷與聯絡</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card__title">工作經歷</h3>
+          <ol class="history">
+            <li><time>近年</time><b>接案程式設計師</b>物流標籤列印、資料管理與報表</li>
+            <li><time>（年份待補）</time><b>卡爾世達</b>軟體工程師・上稿系統</li>
+            <li><time>2014/11 – 2016/7</time><b>將軍條碼</b>程式設計師</li>
+            <li><time>2009/5 – 2012/12</time><b>伯茂事業</b>程式設計師</li>
+            <li><time>2005/3 – 2008/8</time><b>碩良科技</b>測試工程師</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3 class="card__title">學歷</h3>
+          <ul class="list">
+            <li>景文技術學院 資訊管理系（專科）</li>
+            <li>資策會 .NET 課程（約半年）</li>
+          </ul>
+          <h3 class="card__title mt">聯絡方式</h3>
+          <p class="contact-line"><a href="mailto:paew051@gmail.com">paew051@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>純靜態 HTML／CSS／JavaScript，圖表為手寫 SVG。</p>
+  </footer>
+
+  <!-- 共用提示框（圖表滑入時顯示內容） -->
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <script src="../main.js"></script>
+</body>
+</html>

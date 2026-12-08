@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>魏騰麒｜資訊工程師</title>
+  <meta name="description" content="魏騰麒的資訊工程師履歷：條碼機、盤點機、掃描器、標籤印表機等週邊整合，Windows、IIS、TCP/IP 網路與使用者支援經驗，能自己寫工具解決問題。">
+  <!-- 純靜態頁面：不引用任何 CDN，離線也能開啟 -->
+  <link rel="stylesheet" href="../style.css">
+  <!-- 先標記「有 JS」，進場動畫的初始隱藏狀態才會生效；沒有 JS 時內容照常顯示 -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ===== 頂端導覽（服務台風） ===== -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true">✓</span>魏騰麒<small>資訊工程師</small></a>
+      <nav class="nav" aria-label="頁面章節">
+        <a href="#skills">服務項目</a>
+        <a href="#network">網路架構</a>
+        <a href="#troubleshoot">排除流程</a>
+        <a href="#fit">職缺對照</a>
+        <a href="#cases">代表案例</a>
+        <a href="#ai">AI 應用</a>
+        <a href="#about">聯絡</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== 首屏：自我介紹＋工單看板 ===== -->
+    <section id="top" class="hero">
+      <div class="hero__inner">
+        <div class="hero__intro">
+          <p class="eyebrow">IT Support Engineer</p>
+          <h1>魏騰麒</h1>
+          <p class="hero__role">資訊工程師</p>
+          <p class="hero__lead">
+            長期處理<strong>條碼機、盤點機、掃描器、標籤印表機</strong>與 Windows 伺服器。
+            遇到問題先找出原因，必要時<strong>自己寫工具解決</strong>。
+          </p>
+        </div>
+
+        <!-- 工單看板：HTML 已寫好「已解決」最終狀態（不靠 JS 也看得到）；main.js 會改成依序翻牌 -->
+        <figure class="board" aria-labelledby="board-title">
+          <figcaption class="board__head">
+            <span id="board-title">服務工單</span>
+            <span class="board__sum" id="board-sum">3 / 3 已解決</span>
+          </figcaption>
+          <ul class="board__list" id="board">
+            <li class="ticket">
+              <span class="ticket__id">#01</span>
+              <span class="ticket__title">標籤印表機網路列印</span>
+              <span class="state" data-state="done"><span>已解決</span></span>
+              <span class="ticket__fix">TCP 9100 直送 ZPL／TSPL，逾時重試</span>
+            </li>
+            <li class="ticket">
+              <span class="ticket__id">#02</span>
+              <span class="ticket__title">掃描器接入現場系統</span>
+              <span class="state" data-state="done"><span>已解決</span></span>
+              <span class="ticket__fix">SerialPort 讀取，解析 GS1 條碼</span>
+            </li>
+            <li class="ticket">
+              <span class="ticket__id">#03</span>
+              <span class="ticket__title">IIS 網站啟動錯誤 500.30</span>
+              <span class="state" data-state="done"><span>已解決</span></span>
+              <span class="ticket__fix">檢查執行環境與應用程式集區設定</span>
+            </li>
+          </ul>
+          <p class="board__note">工單內容取自實際處理過的問題類型。</p>
+        </figure>
+      </div>
+
+      <!-- 數字卡：所有數字皆出自 content/facts.md（5.2、5.3） -->
+      <ul class="stats" aria-label="重點數字">
+        <li><b>2</b><span>段任職各逾 3 年</span></li>
+        <li><b>14</b><span>個專案經驗</span></li>
+        <li><b>9</b><span>個專案含硬體週邊</span></li>
+        <li><b>7</b><span>個專案含網路通訊</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== 01：我能處理什麼 ===== -->
+    <section id="skills" class="section" data-reveal>
+      <p class="section__no">01</p>
+      <h2>我能處理什麼</h2>
+      <p class="section__lead">每一項都有實際專案或任職經驗對應。</p>
+      <div class="services">
+        <article class="service">
+          <p class="service__icon" aria-hidden="true">🖨️</p>
+          <h3>週邊設備</h3>
+          <ul class="list">
+            <li>TSC、Zebra 條碼機列印</li>
+            <li>CipherLab、WinCE 盤點機</li>
+            <li>掃描器、Mifare 讀寫卡</li>
+            <li>BarTender 標籤範本與列印</li>
+          </ul>
+        </article>
+        <article class="service">
+          <p class="service__icon" aria-hidden="true">💻</p>
+          <h3>Windows 與環境設定</h3>
+          <ul class="list">
+            <li>Windows 管理與維護</li>
+            <li>IIS 安裝、設定、部署</li>
+            <li>MSI 安裝程式、設定檔</li>
+            <li>程式自動更新啟動器</li>
+          </ul>
+        </article>
+        <article class="service">
+          <p class="service__icon" aria-hidden="true">🌐</p>
+          <h3>網路與連線</h3>
+          <ul class="list">
+            <li>TCP/IP、WinSock 通訊</li>
+            <li>盤點機 Wi-Fi 即時回傳</li>
+            <li>網路印表機 TCP 9100</li>
+            <li>FTP／SFTP 定時交換</li>
+          </ul>
+        </article>
+        <article class="service">
+          <p class="service__icon" aria-hidden="true">💬</p>
+          <h3>使用者支援</h3>
+          <ul class="list">
+            <li>客戶溝通、撰寫需求書</li>
+            <li>軟體測試與後續服務</li>
+            <li>與中國團隊溝通協調</li>
+            <li>COMPUTEX 展場資訊支援</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 02：網路拓樸圖 ===== -->
+    <section id="network" class="section" data-reveal>
+      <p class="section__no">02</p>
+      <h2>做過的設備與網路架構</h2>
+      <p class="section__lead">點選或移到設備上，可看對應的實際經驗。</p>
+      <figure class="chart">
+        <ul class="legend" aria-label="圖例">
+          <li><i class="sw sw--wire"></i>有線</li>
+          <li><i class="sw sw--wifi"></i>無線／外部連線</li>
+          <li><i class="sw sw--pkt"></i>資料流向</li>
+        </ul>
+        <p class="scroll-hint" aria-hidden="true">← 左右滑動看完整圖 →</p>
+        <div class="chart-scroll">
+          <svg id="topo" class="topo" viewBox="0 0 920 400" role="img"
+               aria-label="網路拓樸圖：掃描器接工作站，工作站與盤點機經交換器連到伺服器與標籤印表機，伺服器再以 SFTP 連到外部系統。詳細內容見下方表格"></svg>
+        </div>
+        <p class="chart__status" id="topo-status" aria-live="polite">移到設備上可看實際經驗。</p>
+        <details class="table-view">
+          <summary>以表格檢視</summary>
+          <table id="topo-table">
+            <thead><tr><th scope="col">設備</th><th scope="col">連線</th><th scope="col">實際經驗</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </figure>
+    </section>
+
+    <!-- ===== 03：問題排除流程 ===== -->
+    <section id="troubleshoot" class="section" data-reveal>
+      <p class="section__no">03</p>
+      <h2>問題排除：由下往上逐層確認</h2>
+      <p class="section__lead">選一個情境，看每一層要檢查什麼。</p>
+      <div class="scenarios" role="tablist" aria-label="排除情境" id="scenario-tabs">
+        <button type="button" role="tab" aria-selected="true" data-key="label">標籤印不出來</button>
+        <button type="button" role="tab" aria-selected="false" data-key="scanner">盤點資料沒回傳</button>
+        <button type="button" role="tab" aria-selected="false" data-key="web">網站打不開</button>
+      </div>
+      <!-- 四個層級：內容由 main.js 依情境填入；HTML 先放「標籤印不出來」作為無 JS 時的內容 -->
+      <ol class="steps" id="steps" role="tabpanel" aria-live="polite">
+        <li class="step"><span class="step__layer">1 硬體</span><p class="step__check">電源、碳帶與標籤紙、感測器校正</p></li>
+        <li class="step"><span class="step__layer">2 驅動／環境</span><p class="step__check">驅動與印表機語言（ZPL／TSPL）是否相符</p></li>
+        <li class="step"><span class="step__layer">3 網路</span><p class="step__check">ping 印表機 IP、9100 埠能否連線</p></li>
+        <li class="step"><span class="step__layer">4 應用程式</span><p class="step__check">BarTender 範本欄位、程式記錄檔</p></li>
+      </ol>
+      <p class="exp" id="steps-exp"><b>相關經驗</b>：TSC、Zebra 條碼機；BarTender 列印；TCP 9100 網路列印。</p>
+    </section>
+
+    <!-- ===== 04：職缺要求對照（打勾動畫） ===== -->
+    <section id="fit" class="section" data-reveal>
+      <p class="section__no">04</p>
+      <h2>職缺要求對照</h2>
+      <p class="section__lead">△ 表示有相關經驗、但不是完全相同的工作內容。</p>
+      <ul class="checklist" id="checklist">
+        <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="req">週邊設備排除</span><span class="tag tag--yes">符合</span>
+          <span class="ev">條碼機、盤點機、掃描器、標籤印表機</span></li>
+        <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="req">Windows 管理</span><span class="tag tag--yes">符合</span>
+          <span class="ev">Windows 管理與維護、IIS 安裝設定</span></li>
+        <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="req">系統環境設定</span><span class="tag tag--yes">符合</span>
+          <span class="ev">IIS 部署、MSI 安裝程式、設定檔</span></li>
+        <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="req">TCP/IP 網路</span><span class="tag tag--yes">符合</span>
+          <span class="ev">WinSock、Wi-Fi 回傳、TCP 9100、SFTP</span></li>
+        <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="req">使用者問題、溝通</span><span class="tag tag--yes">符合</span>
+          <span class="ev">客戶溝通、需求書、後續服務</span></li>
+        <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="req">專科以上</span><span class="tag tag--yes">符合</span>
+          <span class="ev">景文資訊管理系（專科）</span></li>
+        <li class="is-part"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7.5 13h-15z"/></svg>
+          <span class="req">硬體裝機維護</span><span class="tag tag--part">部分</span>
+          <span class="ev">以週邊整合為主，裝機會加緊熟悉</span></li>
+        <li class="is-part"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7.5 13h-15z"/></svg>
+          <span class="req">Linux</span><span class="tag tag--part">部分</span>
+          <span class="ev">兩個 Web 系統部署到 Azure Linux</span></li>
+        <li class="is-part"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7.5 13h-15z"/></svg>
+          <span class="req">Win10／11、Office</span><span class="tag tag--part">部分</span>
+          <span class="ev">軟體支援 Win 11／10；做過 Excel 匯入匯出</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== 05：代表案例 ===== -->
+    <section id="cases" class="section" data-reveal>
+      <p class="section__no">05</p>
+      <h2>代表案例</h2>
+
+      <!-- ASMS（接案；客戶名稱不寫） -->
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">接案</span>
+          <h3>出貨與序號追溯系統（ASMS）</h3>
+          <p class="case__meta">物流倉儲客戶・現場設備＋伺服器＋資料交換</p>
+        </header>
+        <ul class="list">
+          <li><b>掃描器</b>：SerialPort 讀取，解析 GS1 條碼。</li>
+          <li><b>標籤</b>：BarTender 列印箱貼、棧板標籤與補印。</li>
+          <li><b>伺服器</b>：IIS 部署，處理啟動錯誤與應用程式集區。</li>
+          <li><b>資料交換</b>：背景服務以 SFTP 與客戶系統定時同步。</li>
+          <li><b>維運</b>：自製自動更新啟動器，從 IIS 下載新版。</li>
+        </ul>
+        <ul class="chips"><li>掃描器</li><li>BarTender</li><li>IIS</li><li>SFTP</li><li>SQL Server</li></ul>
+      </article>
+
+      <!-- 任職期間的條碼設備經驗 -->
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">任職</span>
+          <h3>條碼設備整合（伯茂事業、將軍條碼）</h3>
+          <p class="case__meta">盤點機、條碼機、讀卡機的程式與現場支援</p>
+        </header>
+        <ul class="list">
+          <li><b>盤點機</b>：CipherLab（C 語言）、WinCE 盤點機程式。</li>
+          <li><b>條碼機</b>：TSC、Zebra 等各廠牌列印。</li>
+          <li><b>讀卡</b>：Mifare（悠遊卡）讀寫卡。</li>
+          <li><b>網路</b>：WinSock 通訊，盤點資料 Wi-Fi 即時回傳。</li>
+          <li><b>服務</b>：客戶溝通、需求書、測試與後續服務。</li>
+        </ul>
+      </article>
+
+      <!-- ExAddressPrint -->
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">個人專案</span>
+          <h3>ExAddressPrint｜序號標籤列印</h3>
+          <p class="case__meta">工廠現場刷入序號、BarTender 列印</p>
+        </header>
+        <ul class="list">
+          <li><b>登入</b>：可接 AD 網域驗證，失敗 3 次鎖定。</li>
+          <li><b>設備</b>：外部程式驅動 BarTender，處理啟動與關閉。</li>
+          <li><b>資料</b>：刷入失敗整筆回滾，不留半套資料。</li>
+        </ul>
+        <div class="shots shots--wn">
+          <figure class="shot">
+            <a href="../../assets/screenshots/exaddressprint/web-print.png" target="_blank" rel="noopener">
+              <img src="../../assets/screenshots/exaddressprint/web-print.png" width="1280" height="800" loading="lazy"
+                   alt="ExAddressPrint Web 版列印頁：輸入加工單號、掃描序號、檢查、列印與補印">
+            </a>
+            <figcaption>列印頁：掃描、檢查、補印</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../../assets/screenshots/exaddressprint/desktop-login.png" target="_blank" rel="noopener">
+              <img src="../../assets/screenshots/exaddressprint/desktop-login.png" width="556" height="420" loading="lazy"
+                   alt="ExAddressPrint 桌面版使用者登入畫面，可設定使用 AD 網域帳號驗證">
+            </a>
+            <figcaption>桌面版登入：可接 AD 網域帳號</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 加分：能自己寫工具 -->
+      <article class="case case--bonus">
+        <header class="case__head">
+          <span class="case__badge">加分</span>
+          <h3>能自己寫工具解決問題</h3>
+          <p class="case__meta">LabelForge 標籤軟體・C# / .NET 10</p>
+        </header>
+        <ul class="list">
+          <li><b>印表機</b>：自製條碼，直接送 ZPL／TSPL 指令。</li>
+          <li><b>網路列印</b>：TCP 9100 傳送，逾時重試、斷線不重送。</li>
+          <li><b>安裝</b>：MSI 安裝程式，支援 Windows 11／10 LTSC。</li>
+        </ul>
+        <!-- shots--rev：視覺上讓寬的預覽圖排在前面 -->
+        <div class="shots shots--wn shots--rev">
+          <figure class="shot">
+            <a href="../../assets/screenshots/labelforge/print-dialog.png" target="_blank" rel="noopener">
+              <img src="../../assets/screenshots/labelforge/print-dialog.png" width="795" height="658" loading="lazy"
+                   alt="LabelForge 列印對話框：顯示印表機驅動、DPI、連接埠，可新增網路印表機，並設定標籤內容有問題時的處理方式">
+            </a>
+            <figcaption>列印設定：驅動、連接埠、網路印表機</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="../../assets/screenshots/labelforge/print-preview.png" target="_blank" rel="noopener">
+              <img src="../../assets/screenshots/labelforge/print-preview.png" width="1497" height="770" loading="lazy"
+                   alt="LabelForge 列印預覽畫面，顯示含條碼的標籤">
+            </a>
+            <figcaption>列印預覽：印之前先確認</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== V2 新增：AI 輔助開發 ===== -->
+    <section id="ai" class="section" data-reveal>
+      <p class="section__no">06</p>
+      <h2>AI 輔助開發</h2>
+      <p class="section__lead">以下 3 個專案皆使用 Claude 開發與改版。</p>
+
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">AI</span>
+          <h3>ExAddressPrint｜序號標籤刷入／列印</h3>
+          <p class="case__meta">原為 .NET Framework 4.6 手工開發</p>
+        </header>
+        <ul class="list">
+          <li><b>升級</b>：以 AI 輔助，從 .NET Framework 4.6 升級到 .NET 8。</li>
+          <li><b>Web 化</b>：用 AI 把視窗程式做成網頁版，手機也能瀏覽。</li>
+          <li><b>Demo</b>：<a href="https://demog-grh7bbfzgfghdkfx.westus3-01.azurewebsites.net/" target="_blank" rel="noopener">開啟網頁版</a>（帳號 admin／密碼 abc123）</li>
+        </ul>
+      </article>
+
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">AI</span>
+          <h3>DocumentUpload｜汽車維修資料上稿</h3>
+          <p class="case__meta">原為 .NET Framework 4.6 手工開發</p>
+        </header>
+        <ul class="list">
+          <li><b>升級</b>：以 AI 輔助，從 .NET Framework 4.6 升級到 .NET 8。</li>
+          <li><b>Web 化</b>：用 AI 把視窗程式做成網頁版，手機也能瀏覽。</li>
+          <li><b>前台重建</b>：原本只有後台；AI 分析資料庫後，在沒有任何前台程式碼的情況下模擬出前台網頁。</li>
+          <li><b>Demo</b>：<a href="https://demod-dkabfcdrawggecde.westus3-01.azurewebsites.net/" target="_blank" rel="noopener">開啟網頁版</a>（帳號 admin／密碼 abc123）</li>
+        </ul>
+      </article>
+
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">AI</span>
+          <h3>LabelForge｜商用標籤設計與列印軟體</h3>
+          <p class="case__meta">純 AI 開發・開發中</p>
+        </header>
+        <ul class="list">
+          <li><b>開發方式</b>：從零開始以 AI 開發，目前尚未完成。</li>
+          <li><b>合作</b>：已與條碼機業務聯絡，共同開發。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ===== 07：經歷、學歷、聯絡 ===== -->
+    <section id="about" class="section" data-reveal>
+      <p class="section__no">07</p>
+      <h2>經歷與聯絡</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card__title">工作經歷</h3>
+          <ol class="history">
+            <li><time>近年</time><b>接案程式設計師</b>物流標籤列印、資料管理與報表</li>
+            <li><time>（年份待補）</time><b>卡爾世達</b>軟體工程師・上稿系統</li>
+            <li><time>2014/11 – 2016/7</time><b>將軍條碼</b>WinCE 盤點機、客戶服務</li>
+            <li><time>2009/5 – 2012/12</time><b>伯茂事業</b>盤點機、條碼機、讀卡</li>
+            <li><time>2005/3 – 2008/8</time><b>碩良科技</b>測試工程師</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3 class="card__title">學歷</h3>
+          <ul class="list">
+            <li>景文技術學院 資訊管理系（專科）</li>
+            <li>資策會 .NET 課程（約半年）</li>
+          </ul>
+          <h3 class="card__title mt">聯絡方式</h3>
+          <p class="contact-line"><a href="mailto:paew051@gmail.com">paew051@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>純靜態 HTML／CSS／JavaScript，圖表為手寫 SVG。</p>
+  </footer>
+
+  <script src="../main.js"></script>
+</body>
+</html>

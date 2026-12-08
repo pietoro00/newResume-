@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>魏騰麒｜C# / .NET 工程師</title>
+  <meta name="description" content="魏騰麒的 .NET 工程師履歷：LabelForge（.NET 10 / WPF，1,167 個測試方法）、ASP.NET Core Web 版與 ABP 接案系統。">
+  <!-- 純靜態頁面：不引用任何 CDN，離線也能開啟 -->
+  <link rel="stylesheet" href="../style.css">
+  <!-- 先標記「有 JS」，進場動畫的初始隱藏狀態才會生效；沒有 JS 時內容照常顯示 -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <!-- 鍵盤使用者可直接跳到主要內容 -->
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ===== 標題列＋分頁籤（模仿 IDE 視窗） ===== -->
+  <header class="titlebar">
+    <div class="titlebar__brand">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="titlebar__name">魏騰麒 — Resume.sln</span>
+    </div>
+    <nav class="tabs" aria-label="頁面章節">
+      <a href="#top">README.md</a>
+      <a href="#labelforge">LabelForge.cs</a>
+      <a href="#webapi">AspNetCore.cs</a>
+      <a href="#matrix">Requirements.json</a>
+      <a href="#commits">git.log</a>
+      <a href="#ai">AI.md</a>
+      <a href="#experience">Experience.md</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== 首屏：自我介紹＋終端機 ===== -->
+    <section id="top" class="hero">
+      <div class="hero__intro">
+        <p class="kicker"><span class="tok-kw">public</span> <span class="tok-kw">class</span> <span class="tok-type">DotNetEngineer</span></p>
+        <h1>魏騰麒</h1>
+        <p class="hero__role">C# / .NET 工程師</p>
+        <p class="hero__lead">
+          以<strong>測試與文件紀律</strong>見長的 C# 開發者。
+          作品：WPF 標籤軟體 <strong>LabelForge</strong>、兩個 <strong>ASP.NET Core 8</strong> Web 版、
+          以 <strong>ABP</strong> 開發的接案出貨系統。
+        </p>
+        <ul class="chips" aria-label="主要技術">
+          <li>C#</li><li>ASP.NET Core</li><li>.NET 10</li><li>SQL Server</li>
+          <li>MSTest / xUnit</li><li>ABP</li><li>git</li>
+        </ul>
+      </div>
+
+      <!-- 終端機：HTML 內已寫好完整內容（不靠 JS 也看得到）；main.js 會改成逐字打出 -->
+      <figure class="terminal" aria-label="終端機示意：用指令核對 LabelForge 的 commit 數與測試數">
+        <div class="terminal__bar" aria-hidden="true"><i></i><i></i><i></i><span>PowerShell — LabelForge</span></div>
+        <pre class="terminal__body" id="terminal"><span class="ln cmd"><span class="ps">PS&gt;</span> git rev-list --count main</span>
+<span class="ln out tok-num">61</span>
+<span class="ln cmd"><span class="ps">PS&gt;</span> (ls tests -r *.cs | sls '\[TestMethod').Count</span>
+<span class="ln out tok-num">1167</span>
+<span class="ln cmd"><span class="ps">PS&gt;</span> .\build.ps1</span>
+<span class="ln out tok-cmt"># 6 個核心專案行覆蓋率各須 ≥ 85%</span>
+<span class="ln cmd"><span class="ps">PS&gt;</span> <span class="cursor" aria-hidden="true"></span></span></pre>
+      </figure>
+
+      <!-- 數字卡：所有數字皆出自 content/facts.md -->
+      <ul class="stats" aria-label="重點數字">
+        <li><b>1,167</b><span>MSTest 測試方法</span></li>
+        <li><b>13</b><span>份 ADR</span></li>
+        <li><b>3</b><span>個 ASP.NET Core 專案</span></li>
+        <li><b>11</b><span>個分層專案</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== 01：LabelForge ===== -->
+    <section id="labelforge" class="section" data-reveal>
+      <h2><span class="tok-cmt">// 01</span> LabelForge</h2>
+      <p class="section__lead">商用標籤設計與列印軟體。C# / .NET 10 / WPF / MVVM，61 commits，階段 0–12。</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="tok-fn">Highlights</span>()</h3>
+          <ul class="list">
+            <li><b>分層</b>：11 個專案，依賴方向固定。</li>
+            <li><b>測試</b>：1,167 個；核心專案覆蓋率 ≥ 85%。</li>
+            <li><b>文件</b>：13 份 ADR＋SPEC／ARCHITECTURE。</li>
+            <li><b>資料庫</b>：SQL Server／ODBC，查詢驗證後 ROLLBACK。</li>
+            <li><b>商用化</b>：ECDSA 授權、WiX MSI、三語系。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="tok-fn">TechStack</span>()</h3>
+          <ul class="chips chips--sm">
+            <li>.NET 10</li><li>WPF</li><li>MVVM Toolkit</li><li>DI</li>
+            <li>Serilog</li><li>MSTest</li><li>FlaUI</li><li>PDFsharp</li>
+            <li>SQL Server</li><li>WiX</li><li>ZPL / TSPL</li><li>TCP 9100</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 截圖：點圖開原尺寸 -->
+      <div class="shots shots--2">
+        <figure class="shot">
+          <a href="../../assets/screenshots/labelforge/editor-barcode-qr.png" target="_blank" rel="noopener">
+            <img src="../../assets/screenshots/labelforge/editor-barcode-qr.png" width="1666" height="773" loading="lazy"
+                 alt="LabelForge 設計畫面：畫布上有文字、一維條碼與 QR Code，右側為屬性面板">
+          </a>
+          <figcaption>設計畫面：條碼與 QR Code</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../../assets/screenshots/labelforge/print-preview.png" target="_blank" rel="noopener">
+            <img src="../../assets/screenshots/labelforge/print-preview.png" width="1497" height="770" loading="lazy"
+                 alt="LabelForge 列印預覽：顯示印表機、DPI 等資訊與實際點陣預覽">
+          </a>
+          <figcaption>列印預覽：實際點陣</figcaption>
+        </figure>
+      </div>
+
+      <!-- 圖表 1：分層架構圖（由 main.js 依 csproj 參考資料繪製） -->
+      <figure class="chart" data-reveal>
+        <figcaption class="chart__title">
+          <span class="tok-cmt">// 分層架構</span> 11 個專案的參考方向
+          <span class="chart__hint">滑鼠移到（或 Tab 到）方塊上看依賴關係</span>
+        </figcaption>
+        <div class="chart-scroll">
+          <svg id="arch-chart" class="arch" viewBox="0 0 860 476" role="img"
+               aria-labelledby="arch-desc"></svg>
+        </div>
+        <p class="chart__status" id="arch-status" aria-live="polite">箭頭＝上層參考下層；虛線框＝有 ≥ 85% 覆蓋率門檻。</p>
+        <!-- 文字替代說明（螢幕閱讀器與無法看圖時使用） -->
+        <p id="arch-desc" class="sr-only">
+          架構由上而下：App 參考 Printing、Pdf、Data.Sql、Licensing（以及 Data、Rendering.Wpf）；
+          Printing 參考 Rendering.Wpf 與 PrinterLanguages；Rendering.Wpf、PrinterLanguages、Pdf 都參考 Rendering；
+          Rendering 參考 Barcodes（及 Core）；Data.Sql 參考 Data；Barcodes、Data、Licensing 參考 Core；Core 不參考任何專案。
+        </p>
+      </figure>
+
+      <!-- 圖表 2：各測試專案的測試方法數 -->
+      <figure class="chart" data-reveal>
+        <figcaption class="chart__title">
+          <span class="tok-cmt">// 測試數量</span> 各測試專案（共 1,167）
+        </figcaption>
+        <ul class="legend" aria-label="圖例">
+          <li><i class="sw sw--gate"></i>有覆蓋率門檻（≥ 85%）</li>
+          <li><i class="sw sw--plain"></i>只量測</li>
+        </ul>
+        <div class="chart-scroll">
+          <svg id="test-chart" class="bars" viewBox="0 0 640 400" role="img"
+               aria-label="各測試專案測試方法數長條圖，詳細數字見下方表格"></svg>
+        </div>
+        <details class="table-view">
+          <summary>以表格檢視</summary>
+          <table id="test-table">
+            <thead><tr><th scope="col">測試專案</th><th scope="col">測試方法數</th><th scope="col">覆蓋率門檻</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </figure>
+    </section>
+
+    <!-- ===== 02：ASP.NET Core 專案 ===== -->
+    <section id="webapi" class="section" data-reveal>
+      <h2><span class="tok-cmt">// 02</span> ASP.NET Core × 3</h2>
+      <p class="section__lead">兩個 Minimal API Web 版（部署 Azure Linux）＋一個 ABP 接案系統（部署 IIS）。</p>
+
+      <div class="grid-2">
+        <!-- ExAddressPrint.Api -->
+        <article class="card project">
+          <header class="project__head">
+            <h3>ExAddressPrint.Api</h3>
+            <p class="project__sub">序號標籤列印・13 commits</p>
+          </header>
+          <ul class="chips chips--sm">
+            <li>ASP.NET Core 8</li><li>Dapper</li><li>SQL Server / SQLite</li><li>Swagger</li>
+          </ul>
+          <ul class="list">
+            <li><b>交易</b>：刷入／回沖同一交易，失敗回滾。</li>
+            <li><b>權限</b>：管理／作業員角色、失敗 3 次鎖定。</li>
+            <li><b>規格</b>：SPEC.md 標出 16 處風險。</li>
+          </ul>
+          <div class="shots">
+            <figure class="shot">
+              <a href="../../assets/screenshots/exaddressprint/web-workorders.png" target="_blank" rel="noopener">
+                <img src="../../assets/screenshots/exaddressprint/web-workorders.png" width="1280" height="800" loading="lazy"
+                     alt="ExAddressPrint Web 版加工單頁：依單號與日期查詢、新增加工單、列表顯示狀態與異動者">
+              </a>
+              <figcaption>加工單：查詢、新增、異動紀錄</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- DocumentUpload.Web -->
+        <article class="card project">
+          <header class="project__head">
+            <h3>DocumentUpload.Web</h3>
+            <p class="project__sub">上稿系統（卡爾世達時期開發）・81 commits</p>
+          </header>
+          <ul class="chips chips--sm">
+            <li>ASP.NET Core 8</li><li>MariaDB</li><li>SQLite</li><li>xUnit</li><li>SkiaSharp</li>
+          </ul>
+          <ul class="list">
+            <li><b>可靠上傳</b>：.tmp 驗證後改名，單一交易。</li>
+            <li><b>安全</b>：大小／頻率限制、DOMPurify、Nrbf 取代 BinaryFormatter。</li>
+            <li><b>測試</b>：xUnit 55 個。</li>
+          </ul>
+          <div class="shots">
+            <figure class="shot">
+              <a href="../../assets/screenshots/documentupload/web-units.png" target="_blank" rel="noopener">
+                <img src="../../assets/screenshots/documentupload/web-units.png" width="1280" height="800" loading="lazy"
+                     alt="DocumentUpload Web 版瀏覽頁：左側章節樹、中間故障碼表格">
+              </a>
+              <figcaption>瀏覽頁：章節樹與故障碼（Demo）</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+
+      <!-- ASMS（接案） -->
+      <article class="card project project--wide">
+        <header class="project__head">
+          <h3>ASMS｜出貨與序號追溯系統</h3>
+          <p class="project__sub">接案・物流倉儲客戶・ABP Framework（.NET 6）</p>
+        </header>
+        <ul class="chips chips--sm">
+          <li>ABP（DDD 分層）</li><li>EF Core</li><li>SQL Server</li><li>Razor Pages</li><li>WinForms</li><li>Worker Service</li><li>SFTP</li>
+        </ul>
+        <ul class="list list--2">
+          <li><b>後台</b>：12 個管理頁；外網查詢版依帳號角色限制資料。</li>
+          <li><b>領域模型</b>：19 個實體（產品 BOM、加工單、序號、箱、棧板、出貨單）。</li>
+          <li><b>現場端</b>：WinForms 掃描序號、BarTender 列印、GS1 解析。</li>
+          <li><b>整合</b>：背景服務以 SFTP 定時交換客戶資料。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ===== 03：職缺要求 × 證據矩陣 ===== -->
+    <section id="matrix" class="section" data-reveal>
+      <h2><span class="tok-cmt">// 03</span> 職缺要求 × 證據</h2>
+      <ul class="legend" aria-label="圖例">
+        <li><span class="mark mark--full" aria-hidden="true">●</span>主要證據</li>
+        <li><span class="mark mark--part" aria-hidden="true">○</span>部分相關</li>
+        <li><span class="mark mark--none" aria-hidden="true">—</span>無</li>
+      </ul>
+      <div class="table-scroll">
+        <table class="matrix" id="matrix-table">
+          <thead>
+            <tr>
+              <th scope="col">職缺要求</th>
+              <th scope="col">LabelForge</th>
+              <th scope="col">ExAddressPrint</th>
+              <th scope="col">DocumentUpload</th>
+              <th scope="col">ASMS</th>
+              <th scope="col">過去專案</th>
+              <th scope="col">證據摘要</th>
+            </tr>
+          </thead>
+          <!-- data-v：full＝主要證據、part＝部分相關、none＝無；main.js 依此加上符號與進場動畫 -->
+          <tbody>
+            <tr>
+              <th scope="row">C#／ASP.NET Core</th>
+              <td data-v="full"></td><td data-v="full"></td><td data-v="full"></td><td data-v="full"></td><td data-v="part"></td>
+              <td>ASP.NET Core 8 ×2、ABP（.NET 6）、.NET 10</td>
+            </tr>
+            <tr>
+              <th scope="row">SQL Server／SQL</th>
+              <td data-v="full"></td><td data-v="full"></td><td data-v="part"></td><td data-v="full"></td><td data-v="full"></td>
+              <td>交易與 Dapper、EF Core、查詢調校</td>
+            </tr>
+            <tr>
+              <th scope="row">單元測試</th>
+              <td data-v="full"></td><td data-v="part"></td><td data-v="full"></td><td data-v="none"></td><td data-v="none"></td>
+              <td>MSTest 1,167 個、xUnit 55 個</td>
+            </tr>
+            <tr>
+              <th scope="row">設計文件</th>
+              <td data-v="full"></td><td data-v="full"></td><td data-v="full"></td><td data-v="part"></td><td data-v="part"></td>
+              <td>ADR 13 份、SPEC、需求書</td>
+            </tr>
+            <tr>
+              <th scope="row">git</th>
+              <td data-v="part"></td><td data-v="part"></td><td data-v="part"></td><td data-v="none"></td><td data-v="none"></td>
+              <td>分支、階段式 commit、tag 版本號（無團隊 git flow 經驗）</td>
+            </tr>
+            <tr>
+              <th scope="row">主導專案、需求溝通</th>
+              <td data-v="full"></td><td data-v="none"></td><td data-v="none"></td><td data-v="full"></td><td data-v="full"></td>
+              <td>12 階段推進；接案需求會議；擔任 SA</td>
+            </tr>
+            <tr>
+              <th scope="row">會員後台系統</th>
+              <td data-v="none"></td><td data-v="full"></td><td data-v="part"></td><td data-v="full"></td><td data-v="full"></td>
+              <td>登入、角色權限、紀錄查詢、Excel 匯出</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== 04：commit 時間軸 ===== -->
+    <section id="commits" class="section" data-reveal>
+      <h2><span class="tok-cmt">// 04</span> git log</h2>
+      <p class="section__lead">LabelForge 以「階段 N」小步提交。</p>
+      <figure class="chart">
+        <figcaption class="chart__title"><span class="tok-cmt">// 每日 commits</span> LabelForge（共 61）</figcaption>
+        <div class="chart-scroll">
+          <svg id="commit-chart" class="bars" viewBox="0 0 640 266" role="img"
+               aria-label="LabelForge 每日 commit 數長條圖，詳細數字見下方表格"></svg>
+        </div>
+        <details class="table-view">
+          <summary>以表格檢視</summary>
+          <table id="commit-table">
+            <thead><tr><th scope="col">日期</th><th scope="col">commits</th><th scope="col">涉及階段</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </figure>
+
+      <!-- 三個專案的 git 概況 -->
+      <ol class="gitlog">
+        <li><code class="tok-fn">LabelForge</code> <span>61 commits・2026-11-28 起</span></li>
+        <li><code class="tok-fn">DocumentUpload</code> <span>81 commits・2019 建立，2026 現代化（79）</span></li>
+        <li><code class="tok-fn">ExAddressPrint</code> <span>13 commits・2026-11-09 起</span></li>
+      </ol>
+    </section>
+
+    <!-- ===== V2 新增：AI 輔助開發 ===== -->
+    <section id="ai" class="section" data-reveal>
+      <h2><span class="tok-cmt">// 05</span> AI 輔助開發</h2>
+      <p class="section__lead">以下 3 個專案皆使用 Claude 開發與改版。</p>
+
+      <article class="card project project--wide">
+        <header class="project__head">
+          <h3>ExAddressPrint｜序號標籤刷入／列印</h3>
+          <p class="project__sub">原為 .NET Framework 4.6 手工開發</p>
+        </header>
+        <ul class="list">
+          <li><b>升級</b>：以 AI 輔助，從 .NET Framework 4.6 升級到 .NET 8。</li>
+          <li><b>Web 化</b>：用 AI 把視窗程式做成網頁版，手機也能瀏覽。</li>
+          <li><b>Demo</b>：<a href="https://demog-grh7bbfzgfghdkfx.westus3-01.azurewebsites.net/" target="_blank" rel="noopener">開啟網頁版</a>（帳號 admin／密碼 abc123）</li>
+        </ul>
+      </article>
+
+      <article class="card project project--wide">
+        <header class="project__head">
+          <h3>DocumentUpload｜汽車維修資料上稿</h3>
+          <p class="project__sub">原為 .NET Framework 4.6 手工開發</p>
+        </header>
+        <ul class="list">
+          <li><b>升級</b>：以 AI 輔助，從 .NET Framework 4.6 升級到 .NET 8。</li>
+          <li><b>Web 化</b>：用 AI 把視窗程式做成網頁版，手機也能瀏覽。</li>
+          <li><b>前台重建</b>：原本只有後台；AI 分析資料庫後，在沒有任何前台程式碼的情況下模擬出前台網頁。</li>
+          <li><b>Demo</b>：<a href="https://demod-dkabfcdrawggecde.westus3-01.azurewebsites.net/" target="_blank" rel="noopener">開啟網頁版</a>（帳號 admin／密碼 abc123）</li>
+        </ul>
+      </article>
+
+      <article class="card project project--wide">
+        <header class="project__head">
+          <h3>LabelForge｜商用標籤設計與列印軟體</h3>
+          <p class="project__sub">純 AI 開發・開發中</p>
+        </header>
+        <ul class="list">
+          <li><b>開發方式</b>：從零開始以 AI 開發，目前尚未完成。</li>
+          <li><b>合作</b>：已與條碼機業務聯絡，共同開發。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ===== 05：經歷、學歷、聯絡 ===== -->
+    <section id="experience" class="section" data-reveal>
+      <h2><span class="tok-cmt">// 06</span> 經歷與聯絡</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="tok-fn">WorkHistory</span>()</h3>
+          <ol class="timeline">
+            <li><time>近年</time><b>接案程式設計師</b>ABP、BarTender、SQL 報表</li>
+            <li><time>（年份待補）</time><b>卡爾世達</b>軟體工程師・上稿系統</li>
+            <li><time>2014/11 – 2016/7</time><b>將軍條碼</b>程式設計師</li>
+            <li><time>2009/5 – 2012/12</time><b>伯茂事業</b>程式設計師</li>
+            <li><time>2005/3 – 2008/8</time><b>碩良科技</b>測試工程師</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3><span class="tok-fn">Education</span>()</h3>
+          <ul class="list">
+            <li>景文技術學院 資訊管理系（專科）</li>
+            <li>資策會 .NET 課程（約半年）</li>
+          </ul>
+          <h3 class="mt"><span class="tok-fn">Contact</span>()</h3>
+          <p class="contact-line"><a href="mailto:paew051@gmail.com">paew051@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>純靜態 HTML／CSS／JavaScript，圖表為手寫 SVG。</p>
+  </footer>
+
+  <!-- 共用提示框（圖表滑入時顯示數值） -->
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <script src="../main.js"></script>
+</body>
+</html>

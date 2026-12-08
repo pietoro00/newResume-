@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>魏騰麒｜維運工程師</title>
+  <meta name="description" content="魏騰麒的維運工程師履歷：Help Desk 第一線排查、週邊設備與網路，日常使用 MS SQL Server 與 MariaDB，並以 AI 輔助升級與開發系統。">
+  <!-- 版型與互動沿用 A 頁（Help Desk 風）的 style.css、main.js；元素 id 與 A 頁相同 -->
+  <link rel="stylesheet" href="../job-a-it-engineer/style.css">
+  <style>
+    /* 本頁主色改為深綠，與 A 頁區隔（白底對比約 6:1） */
+    :root { --teal: #2f6b3a; --teal-dark: #24532d; --teal-soft: #e6f2e8; --mint: #f4f9f4; --line: #d8e7da; }
+    /* SQL 範例區塊：深底等寬字，窄螢幕可橫向捲動 */
+    .sql { background: #17251a; color: #e3f0e5; border-radius: 12px; padding: 1rem 1.2rem; overflow-x: auto;
+           font: 15px/1.6 Consolas, "Courier New", monospace; margin: 1rem 0 0; }
+    .sql code { background: none; color: inherit; padding: 0; font: inherit; white-space: pre; } /* 取消 A 頁行內 code 的底色 */
+    .sql .c { color: #9cc7a4; } /* 註解行 */
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true">✓</span>魏騰麒<small>維運工程師</small></a>
+      <nav class="nav" aria-label="頁面章節">
+        <a href="#skills">服務項目</a>
+        <a href="#sql">SQL 能力</a>
+        <a href="#fit">職缺對照</a>
+        <a href="#cases">代表案例</a>
+        <a href="#ai">AI 應用</a>
+        <a href="#about">聯絡</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== 首屏：自我介紹＋工單看板（main.js 依序翻牌） ===== -->
+    <section id="top" class="hero">
+      <div class="hero__inner">
+        <div class="hero__intro">
+          <p class="eyebrow">IT Operations Engineer</p>
+          <h1>魏騰麒</h1>
+          <p class="hero__role">維運工程師</p>
+          <p class="hero__lead">
+            第一線排查<strong>軟硬體、週邊與網路</strong>問題；
+            開發電腦常駐 <strong>MS SQL Server 與 MariaDB</strong>，查資料、找原因都靠 SQL。
+          </p>
+        </div>
+
+        <figure class="board" aria-labelledby="board-title">
+          <figcaption class="board__head">
+            <span id="board-title">服務工單</span>
+            <span class="board__sum" id="board-sum">3 / 3 已解決</span>
+          </figcaption>
+          <ul class="board__list" id="board">
+            <li class="ticket">
+              <span class="ticket__id">#01</span>
+              <span class="ticket__title">標籤印表機網路列印</span>
+              <span class="state" data-state="done"><span>已解決</span></span>
+              <span class="ticket__fix">TCP 9100 直送 ZPL／TSPL，逾時重試</span>
+            </li>
+            <li class="ticket">
+              <span class="ticket__id">#02</span>
+              <span class="ticket__title">掃描器接入現場系統</span>
+              <span class="state" data-state="done"><span>已解決</span></span>
+              <span class="ticket__fix">SerialPort 讀取，解析 GS1 條碼</span>
+            </li>
+            <li class="ticket">
+              <span class="ticket__id">#03</span>
+              <span class="ticket__title">系統查詢變慢</span>
+              <span class="state" data-state="done"><span>已解決</span></span>
+              <span class="ticket__fix">更新資料庫統計資料，改善查詢速度</span>
+            </li>
+          </ul>
+          <p class="board__note">工單內容取自實際處理過的問題類型。</p>
+        </figure>
+      </div>
+
+      <!-- 數字皆出自 content/facts.md（5.2、5.3） -->
+      <ul class="stats" aria-label="重點數字">
+        <li><b>2</b><span>段任職各逾 3 年</span></li>
+        <li><b>14</b><span>個專案經驗</span></li>
+        <li><b>11</b><span>個專案用到資料庫</span></li>
+        <li><b>9</b><span>個專案含硬體週邊</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== 01：我能處理什麼 ===== -->
+    <section id="skills" class="section" data-reveal>
+      <p class="section__no">01</p>
+      <h2>我能處理什麼</h2>
+      <p class="section__lead">對應職缺的工作內容，每一項都有實際經驗。</p>
+      <div class="services">
+        <article class="service">
+          <p class="service__icon" aria-hidden="true">💬</p>
+          <h3>第一線支援</h3>
+          <ul class="list">
+            <li>使用者問題排查</li>
+            <li>客戶溝通、撰寫需求書</li>
+            <li>測試與後續服務</li>
+            <li>COMPUTEX 展場資訊支援</li>
+          </ul>
+        </article>
+        <article class="service">
+          <p class="service__icon" aria-hidden="true">🖨️</p>
+          <h3>週邊設備</h3>
+          <ul class="list">
+            <li>TSC、Zebra 條碼機</li>
+            <li>CipherLab、WinCE 盤點機</li>
+            <li>掃描器、Mifare 讀寫卡</li>
+            <li>BarTender 標籤列印</li>
+          </ul>
+        </article>
+        <article class="service">
+          <p class="service__icon" aria-hidden="true">🌐</p>
+          <h3>網路與環境</h3>
+          <ul class="list">
+            <li>TCP/IP、WinSock 通訊</li>
+            <li>網路印表機 TCP 9100</li>
+            <li>Windows 管理、IIS 設定</li>
+            <li>FTP／SFTP 定時交換</li>
+          </ul>
+        </article>
+        <article class="service">
+          <p class="service__icon" aria-hidden="true">🗄️</p>
+          <h3>資料庫 SQL</h3>
+          <ul class="list">
+            <li>MS SQL Server、MariaDB</li>
+            <li>SQLite、Access</li>
+            <li>交易與回滾設計</li>
+            <li>查詢效能改善</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 02：SQL 能力（說服「大學」要求的主軸） ===== -->
+    <section id="sql" class="section" data-reveal>
+      <p class="section__no">02</p>
+      <h2>SQL 是我每天在用的工具</h2>
+      <p class="section__lead">我的學歷是專科。職缺要求「SQL 基礎語法」，這部分我用實際專案來證明。</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card__title">MS SQL Server</h3>
+          <ul class="list">
+            <li><b>交易</b>：刷入／回沖在同一交易，失敗整筆回滾。</li>
+            <li><b>效能</b>：更新統計資料，改善出貨查詢速度。</li>
+            <li><b>轉換</b>：寫工具把 SQL Server 資料轉成 SQLite。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card__title">MariaDB／MySQL</h3>
+          <ul class="list">
+            <li><b>上稿</b>：Word 維修資料、線路圖分析後寫入。</li>
+            <li><b>環境</b>：測試區驗證後，才同步到正式區。</li>
+            <li><b>分析</b>：用 AI 分析資料庫，重建出前台網頁。</li>
+          </ul>
+        </div>
+      </div>
+      <!-- 示意用的排查查詢：資料表名稱為通用寫法，不是客戶實際資料 -->
+      <pre class="sql" aria-label="排查時常用的 SQL 範例"><code><span class="c">-- 找出重複刷入的序號</span>
+SELECT SerialNo, COUNT(*) AS Cnt
+FROM PrintLog
+GROUP BY SerialNo
+HAVING COUNT(*) &gt; 1;
+
+<span class="c">-- 查被鎖住、正在等待的連線（SQL Server）</span>
+SELECT session_id, blocking_session_id, wait_type, wait_time
+FROM sys.dm_exec_requests
+WHERE blocking_session_id &lt;&gt; 0;
+
+<span class="c">-- 查詢變慢時，更新統計資料</span>
+UPDATE STATISTICS dbo.Shipment;</code></pre>
+      <p class="exp"><b>說明</b>：上方為排查時常用的查詢寫法（示意），資料表名稱為通用名稱。</p>
+    </section>
+
+    <!-- ===== 03：網路拓樸圖（main.js 繪製） ===== -->
+    <section id="network" class="section" data-reveal>
+      <p class="section__no">03</p>
+      <h2>做過的設備與網路架構</h2>
+      <p class="section__lead">點選或移到設備上，可看對應的實際經驗。</p>
+      <figure class="chart">
+        <ul class="legend" aria-label="圖例">
+          <li><i class="sw sw--wire"></i>有線</li>
+          <li><i class="sw sw--wifi"></i>無線／外部連線</li>
+          <li><i class="sw sw--pkt"></i>資料流向</li>
+        </ul>
+        <p class="scroll-hint" aria-hidden="true">← 左右滑動看完整圖 →</p>
+        <div class="chart-scroll">
+          <svg id="topo" class="topo" viewBox="0 0 920 400" role="img"
+               aria-label="網路拓樸圖：掃描器接工作站，工作站與盤點機經交換器連到伺服器與標籤印表機，伺服器再以 SFTP 連到外部系統。詳細內容見下方表格"></svg>
+        </div>
+        <p class="chart__status" id="topo-status" aria-live="polite">移到設備上可看實際經驗。</p>
+        <details class="table-view">
+          <summary>以表格檢視</summary>
+          <table id="topo-table">
+            <thead><tr><th scope="col">設備</th><th scope="col">連線</th><th scope="col">實際經驗</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </figure>
+    </section>
+
+    <!-- ===== 04：問題排除流程（main.js 切換情境） ===== -->
+    <section id="troubleshoot" class="section" data-reveal>
+      <p class="section__no">04</p>
+      <h2>問題排除：由下往上逐層確認</h2>
+      <p class="section__lead">選一個情境，看每一層要檢查什麼。</p>
+      <div class="scenarios" role="tablist" aria-label="排除情境" id="scenario-tabs">
+        <button type="button" role="tab" aria-selected="true" data-key="label">標籤印不出來</button>
+        <button type="button" role="tab" aria-selected="false" data-key="scanner">盤點資料沒回傳</button>
+        <button type="button" role="tab" aria-selected="false" data-key="web">網站打不開</button>
+      </div>
+      <ol class="steps" id="steps" role="tabpanel" aria-live="polite">
+        <li class="step"><span class="step__layer">1 硬體</span><p class="step__check">電源、碳帶與標籤紙、感測器校正</p></li>
+        <li class="step"><span class="step__layer">2 驅動／環境</span><p class="step__check">驅動與印表機語言（ZPL／TSPL）是否相符</p></li>
+        <li class="step"><span class="step__layer">3 網路</span><p class="step__check">ping 印表機 IP、9100 埠能否連線</p></li>
+        <li class="step"><span class="step__layer">4 應用程式</span><p class="step__check">BarTender 範本欄位、程式記錄檔</p></li>
+      </ol>
+      <p class="exp" id="steps-exp"><b>相關經驗</b>：TSC、Zebra 條碼機；BarTender 列印；TCP 9100 網路列印。</p>
+    </section>
+
+    <!-- ===== 05：職缺要求對照（打勾動畫） ===== -->
+    <section id="fit" class="section" data-reveal>
+      <p class="section__no">05</p>
+      <h2>職缺要求對照</h2>
+      <p class="section__lead">△ 表示有相關經驗、但不是完全相同的工作內容。</p>
+      <ul class="checklist" id="checklist">
+        <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="req">SQL 基礎語法</span><span class="tag tag--yes">符合</span>
+          <span class="ev">SQL Server、MariaDB 日常使用</span></li>
+        <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="req">第一線問題排查</span><span class="tag tag--yes">符合</span>
+          <span class="ev">使用者問題、客戶溝通、後續服務</span></li>
+        <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="req">週邊設備排除</span><span class="tag tag--yes">符合</span>
+          <span class="ev">條碼機、盤點機、掃描器、讀卡機</span></li>
+        <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="req">作業系統環境設定</span><span class="tag tag--yes">符合</span>
+          <span class="ev">Windows 管理、IIS、MSI 安裝程式</span></li>
+        <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="req">網路架構</span><span class="tag tag--yes">符合</span>
+          <span class="ev">TCP/IP、Wi-Fi 回傳、TCP 9100、SFTP</span></li>
+        <li class="is-part"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7.5 13h-15z"/></svg>
+          <span class="req">POS 系統</span><span class="tag tag--part">部分</span>
+          <span class="ev">做過掃描、標籤、讀卡等同類週邊</span></li>
+        <li class="is-part"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7.5 13h-15z"/></svg>
+          <span class="req">網路設備介面設定</span><span class="tag tag--part">部分</span>
+          <span class="ev">以連線通訊為主，設備設定會加緊熟悉</span></li>
+        <li class="is-part"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7.5 13h-15z"/></svg>
+          <span class="req">大學</span><span class="tag tag--part">部分</span>
+          <span class="ev">專科；以 SQL 與多年實務補足</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== 06：代表案例 ===== -->
+    <section id="cases" class="section" data-reveal>
+      <p class="section__no">06</p>
+      <h2>代表案例</h2>
+
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">接案</span>
+          <h3>出貨與序號追溯系統（ASMS）</h3>
+          <p class="case__meta">物流倉儲客戶・現場設備＋伺服器＋資料庫</p>
+        </header>
+        <ul class="list">
+          <li><b>掃描器</b>：SerialPort 讀取，解析 GS1 條碼。</li>
+          <li><b>標籤</b>：BarTender 列印箱貼、棧板標籤與補印。</li>
+          <li><b>資料庫</b>：SQL Server；更新統計資料改善查詢速度。</li>
+          <li><b>資料交換</b>：背景服務以 SFTP 與客戶系統定時同步。</li>
+          <li><b>維運</b>：IIS 部署、自製自動更新啟動器。</li>
+        </ul>
+        <ul class="chips"><li>SQL Server</li><li>掃描器</li><li>BarTender</li><li>IIS</li><li>SFTP</li></ul>
+      </article>
+
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">任職</span>
+          <h3>條碼設備整合（伯茂事業、將軍條碼）</h3>
+          <p class="case__meta">盤點機、條碼機、讀卡機的程式與現場支援</p>
+        </header>
+        <ul class="list">
+          <li><b>盤點機</b>：CipherLab（C 語言）、WinCE 盤點機程式。</li>
+          <li><b>條碼機</b>：TSC、Zebra 等各廠牌列印。</li>
+          <li><b>讀卡</b>：Mifare（悠遊卡）讀寫卡。</li>
+          <li><b>網路</b>：WinSock 通訊，盤點資料 Wi-Fi 即時回傳。</li>
+          <li><b>服務</b>：客戶溝通、需求書、測試與後續服務。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ===== 07：AI 輔助開發 ===== -->
+    <section id="ai" class="section" data-reveal>
+      <p class="section__no">07</p>
+      <h2>AI 輔助開發</h2>
+      <p class="section__lead">以下 3 個專案皆使用 Claude 開發與改版。</p>
+
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">AI</span>
+          <h3>ExAddressPrint｜序號標籤刷入／列印</h3>
+          <p class="case__meta">原為 .NET Framework 4.6 手工開發</p>
+        </header>
+        <ul class="list">
+          <li><b>升級</b>：以 AI 輔助，從 .NET Framework 4.6 升級到 .NET 8。</li>
+          <li><b>Web 化</b>：用 AI 把視窗程式做成網頁版，手機也能瀏覽。</li>
+          <li><b>Demo</b>：<a href="https://demog-grh7bbfzgfghdkfx.westus3-01.azurewebsites.net/" target="_blank" rel="noopener">開啟網頁版</a>（帳號 admin／密碼 abc123）</li>
+        </ul>
+      </article>
+
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">AI</span>
+          <h3>DocumentUpload｜汽車維修資料上稿</h3>
+          <p class="case__meta">原為 .NET Framework 4.6 手工開發・MariaDB</p>
+        </header>
+        <ul class="list">
+          <li><b>升級</b>：以 AI 輔助，從 .NET Framework 4.6 升級到 .NET 8。</li>
+          <li><b>Web 化</b>：用 AI 把視窗程式做成網頁版，手機也能瀏覽。</li>
+          <li><b>前台重建</b>：原本只有後台；AI 分析資料庫後，在沒有任何前台程式碼的情況下模擬出前台網頁。</li>
+          <li><b>Demo</b>：<a href="https://demod-dkabfcdrawggecde.westus3-01.azurewebsites.net/" target="_blank" rel="noopener">開啟網頁版</a>（帳號 admin／密碼 abc123）</li>
+        </ul>
+      </article>
+
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">AI</span>
+          <h3>LabelForge｜商用標籤設計與列印軟體</h3>
+          <p class="case__meta">純 AI 開發・開發中</p>
+        </header>
+        <ul class="list">
+          <li><b>開發方式</b>：從零開始以 AI 開發，目前尚未完成。</li>
+          <li><b>合作</b>：已與條碼機業務聯絡，共同開發。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ===== 08：經歷、學歷、聯絡 ===== -->
+    <section id="about" class="section" data-reveal>
+      <p class="section__no">08</p>
+      <h2>經歷與聯絡</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card__title">工作經歷</h3>
+          <ol class="history">
+            <li><time>近年</time><b>接案程式設計師</b>物流標籤列印、資料管理與報表</li>
+            <li><time>（年份待補）</time><b>卡爾世達</b>軟體工程師・上稿系統（MariaDB）</li>
+            <li><time>2014/11 – 2016/7</time><b>將軍條碼</b>WinCE 盤點機、客戶服務</li>
+            <li><time>2009/5 – 2012/12</time><b>伯茂事業</b>盤點機、條碼機、讀卡</li>
+            <li><time>2005/3 – 2008/8</time><b>碩良科技</b>測試工程師</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3 class="card__title">學歷</h3>
+          <ul class="list">
+            <li>景文技術學院 資訊管理系（專科）</li>
+            <li>資策會 .NET 課程（約半年）</li>
+          </ul>
+          <h3 class="card__title mt">聯絡方式</h3>
+          <p class="contact-line"><a href="mailto:paew051@gmail.com">paew051@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>純靜態 HTML／CSS／JavaScript，圖表為手寫 SVG。</p>
+  </footer>
+
+  <script src="../job-a-it-engineer/main.js"></script>
+</body>
+</html>

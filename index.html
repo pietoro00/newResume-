@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>魏騰麒｜履歷</title>
-  <meta name="description" content="魏騰麒的三份職缺履歷網頁：資訊工程師、資訊系統工程師、.NET 工程師。">
+  <meta name="description" content="魏騰麒的四份職缺履歷網頁：資訊工程師、資訊系統工程師、.NET 工程師、維運工程師。">
   <!-- 入口頁：只有三張卡片，樣式直接寫在本頁，不另外載入檔案 -->
   <style>
     body { margin: 0; font: 18px/1.8 "Segoe UI", "Microsoft JhengHei", sans-serif; background: #f5f6f8; color: #1f2433; }
@@ -12,9 +12,12 @@
     h1 { margin: 0; font-size: 2.6rem; letter-spacing: .12em; }
     .lead { margin: 4px 0 36px; color: #5b6070; }
     /* 三張卡片：手機自動變單欄 */
-    .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .cards a { display: block; height: 100%; box-sizing: border-box; padding: 24px; border-radius: 14px; text-decoration: none; color: inherit; background: #fff; border: 1px solid #dde1e8; border-top: 6px solid var(--c); }
-    .cards a:hover, .cards a:focus-visible { outline: 2px solid var(--c); }
+    .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
+    .cards li { display: flex; flex-direction: column; gap: 8px; }
+    .cards .card { display: block; flex: 1; padding: 24px; border-radius: 14px; text-decoration: none; color: inherit; background: #fff; border: 1px solid #dde1e8; border-top: 6px solid var(--c); }
+    .cards .card:hover, .cards .card:focus-visible { outline: 2px solid var(--c); }
+    /* V2 連結：卡片下方的次要連結（V2 = 原履歷＋AI 輔助開發段落） */
+    .cards .v2 { padding: 4px 8px; font-size: 1rem; font-weight: 600; color: var(--c); }
     .cards b { display: block; font-size: 1.3rem; color: var(--c); }
     .cards span { color: #5b6070; font-size: 1rem; }
     footer { margin-top: 40px; color: #5b6070; font-size: .95rem; }
@@ -23,15 +26,21 @@
 <body>
   <main>
     <h1>魏騰麒</h1>
-    <p class="lead">軟體工程師・C# / .NET｜依職缺整理的三份履歷</p>
+    <p class="lead">軟體工程師・C# / .NET｜依職缺整理的四份履歷</p>
     <!-- 每張卡片的主色對應各頁風格 -->
     <ul class="cards">
-      <li><a href="job-a-it-engineer/index.html" style="--c:#0e7c86">
-        <b>資訊工程師</b><span>週邊設備、Windows、網路支援</span></a></li>
-      <li><a href="job-b-system-engineer/index.html" style="--c:#13233f">
-        <b>資訊系統工程師</b><span>系統穩定運行與維護</span></a></li>
-      <li><a href="job-c-dotnet-engineer/index.html" style="--c:#0b5cad">
-        <b>.NET 工程師</b><span>ASP.NET Core、SQL Server、單元測試與設計文件</span></a></li>
+      <li style="--c:#0e7c86"><a class="card" href="job-a-it-engineer/index.html">
+        <b>資訊工程師</b><span>週邊設備、Windows、網路支援</span></a>
+        <a class="v2" href="job-a-it-engineer/v2/index.html">V2：加入 AI 輔助開發 →</a></li>
+      <li style="--c:#13233f"><a class="card" href="job-b-system-engineer/index.html">
+        <b>資訊系統工程師</b><span>系統穩定運行與維護</span></a>
+        <a class="v2" href="job-b-system-engineer/v2/index.html">V2：加入 AI 輔助開發 →</a></li>
+      <li style="--c:#0b5cad"><a class="card" href="job-c-dotnet-engineer/index.html">
+        <b>.NET 工程師</b><span>ASP.NET Core、SQL Server、單元測試與設計文件</span></a>
+        <a class="v2" href="job-c-dotnet-engineer/v2/index.html">V2：加入 AI 輔助開發 →</a></li>
+      <li style="--c:#2f6b3a"><a class="card" href="job-d-ops-engineer/index.html">
+        <b>維運工程師</b><span>Help Desk、週邊與網路、SQL Server／MariaDB</span></a>
+        <span class="v2">已含 AI 輔助開發</span></li>
     </ul>
     <footer>聯絡：<a href="mailto:paew051@gmail.com">paew051@gmail.com</a></footer>
   </main>
