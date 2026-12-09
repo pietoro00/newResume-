@@ -55,18 +55,18 @@
             <li><i class="lamp" aria-hidden="true"></i><span class="m-name">資料維護</span><span class="m-val">自動清除 3 個月前資料</span><span class="m-st">正常</span></li>
             <li><i class="lamp" aria-hidden="true"></i><span class="m-name">環境隔離</span><span class="m-val">測試區 → 正式區</span><span class="m-st">正常</span></li>
             <li><i class="lamp" aria-hidden="true"></i><span class="m-name">資料交換</span><span class="m-val">SFTP 定時同步</span><span class="m-st">正常</span></li>
-            <li><i class="lamp" aria-hidden="true"></i><span class="m-name">伺服器</span><span class="m-val">IIS／Azure Linux</span><span class="m-st">正常</span></li>
-            <li><i class="lamp" aria-hidden="true"></i><span class="m-name">自動化測試</span><span class="m-val">xUnit 55 個</span><span class="m-st">正常</span></li>
+            <li><i class="lamp" aria-hidden="true"></i><span class="m-name">伺服器</span><span class="m-val">IIS 部署與排錯</span><span class="m-st">正常</span></li>
+            <li><i class="lamp" aria-hidden="true"></i><span class="m-name">安裝部署</span><span class="m-val">MSI 安裝、自動更新</span><span class="m-st">正常</span></li>
           </ul>
         </figure>
       </div>
 
-      <!-- 數字卡：所有數字皆出自 content/facts.md -->
+      <!-- 數字卡：所有數字皆出自 content/facts.md（只算手工時期的成果，AI 協作的 commits／測試數不列） -->
       <ul class="stats" aria-label="重點數字">
         <li><b>2</b><span>段任職各逾 3 年</span></li>
         <li><b>16</b><span>個專案經驗</span></li>
-        <li><b>81</b><span>上稿系統 commits</span></li>
-        <li><b>55</b><span>xUnit 測試方法</span></li>
+        <li><b>6</b><span>年持續維護接案系統</span></li>
+        <li><b>13</b><span>個專案用到資料庫</span></li>
       </ul>
     </section>
 
@@ -178,13 +178,12 @@
       <article class="system">
         <header class="system__head">
           <h3>上稿系統（DocumentUpload）</h3>
-          <p class="system__meta">卡爾世達任職時開發・2026 年 .NET 8 現代化與 Web 化</p>
+          <p class="system__meta">卡爾世達任職約 2 年・手工開發（2026 年 AI 協作改版見 07）</p>
         </header>
         <ul class="list">
           <li><b>資料處理</b>：Word 維修資料、各廠牌汽車線路圖分析後上傳 MariaDB。</li>
           <li><b>環境分離</b>：偵測測試區／正式區連線，驗證後才同步正式區。</li>
-          <li><b>安全</b>：檔案大小、頻率、zip bomb 限制；以 Nrbf 取代 BinaryFormatter。</li>
-          <li><b>Web 版</b>：部署 Azure Linux；xUnit 55 個測試。</li>
+          <li><b>傳輸</b>：FTP 上傳到測試與正式環境。</li>
         </ul>
         <div class="shots shots--2">
           <figure class="shot">
@@ -199,7 +198,7 @@
               <img src="../../assets/screenshots/documentupload/web-upload.png" width="1280" height="800" loading="lazy"
                    alt="上稿系統 Web 版上稿頁：整台車資料在同一筆交易內完成">
             </a>
-            <figcaption>Web 版：整台車資料一筆交易完成</figcaption>
+            <figcaption>網頁版（AI 協作）：整台車資料一筆交易完成</figcaption>
           </figure>
         </div>
       </article>
@@ -208,12 +207,12 @@
       <article class="system">
         <header class="system__head">
           <h3>ExAddressPrint｜序號標籤列印</h3>
-          <p class="system__meta">工廠現場刷入序號、BarTender 列印</p>
+          <p class="system__meta">接案・工廠現場刷入序號、BarTender 列印・原版手工開發</p>
         </header>
         <ul class="list">
-          <li><b>先寫規格</b>：既有行為整理成 SPEC，16 處風險標 ⚠。</li>
+          <li><b>交易</b>：刷入／回沖在同一交易，失敗整筆回滾。</li>
           <li><b>權限</b>：管理／作業員角色、失敗 3 次鎖定、AD 網域驗證。</li>
-          <li><b>Web 版</b>：SQL Server／SQLite 雙模式，部署 Azure Linux。</li>
+          <li><b>網頁版</b>：2026 年以 AI 協作做出（見 07）。</li>
         </ul>
         <div class="shots shots--2">
           <figure class="shot">
@@ -221,14 +220,14 @@
               <img src="../../assets/screenshots/exaddressprint/web-print.png" width="1280" height="800" loading="lazy"
                    alt="ExAddressPrint Web 版列印頁：輸入加工單號、掃描序號、檢查、列印與補印">
             </a>
-            <figcaption>列印頁：掃描、檢查、補印</figcaption>
+            <figcaption>網頁版列印頁（AI 協作）：掃描、檢查、補印</figcaption>
           </figure>
           <figure class="shot">
             <a href="../../assets/screenshots/exaddressprint/web-printlog.png" target="_blank" rel="noopener">
               <img src="../../assets/screenshots/exaddressprint/web-printlog.png" width="1280" height="888" loading="lazy"
                    alt="ExAddressPrint Web 版列印紀錄頁：依加工單號、序號、日期查詢，可匯出">
             </a>
-            <figcaption>列印紀錄：查詢與匯出（測試資料）</figcaption>
+            <figcaption>網頁版列印紀錄（AI 協作，測試資料）</figcaption>
           </figure>
         </div>
       </article>
@@ -307,10 +306,10 @@
               <td>條碼機、盤點機、標籤印表機整合；接案系統的 IIS 部署與維運。</td></tr>
             <tr><th scope="row">User 端問題</th><td><span class="tag tag--yes">符合</span></td>
               <td>客戶溝通、撰寫需求書、後續服務（將軍條碼）。</td></tr>
-            <tr><th scope="row">網路相關</th><td><span class="tag tag--part">部分</span></td>
-              <td>Wi-Fi 盤點機、TCP 接收程式、FTP／SFTP、IIS。</td></tr>
+            <tr><th scope="row">網路相關</th><td><span class="tag tag--yes">符合</span></td>
+              <td>客戶端路由器、AP 設定；Wi-Fi 盤點機、TCP 接收程式、FTP／SFTP、IIS。</td></tr>
             <tr><th scope="row">飯店網路</th><td><span class="tag tag--no">無經驗</span></td>
-              <td>無飯店與網路設備管理實務，會加緊學習。</td></tr>
+              <td>無飯店產業經驗；有網路設備設定基礎，會加緊熟悉飯店系統。</td></tr>
             <tr><th scope="row">專科以上</th><td><span class="tag tag--yes">符合</span></td>
               <td>景文資訊管理系（專科）。</td></tr>
           </tbody>
@@ -322,7 +321,7 @@
     <section id="ai" class="section" data-reveal>
       <p class="section__no">07</p>
       <h2>AI 輔助開發</h2>
-      <p class="section__lead">以下 3 個專案皆使用 Claude 開發與改版。</p>
+      <p class="section__lead">以下 3 個專案皆使用 Claude。原版為手工開發；升級、網頁版、測試與規格由 AI 產生，我負責需求與驗收。</p>
 
       <article class="system">
         <header class="system__head">

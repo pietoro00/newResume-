@@ -47,13 +47,13 @@
     { id: 'handheld', x: 100, y: 330, icon: '📟', name: '盤點機', sub: 'Wi-Fi 回傳',
       conn: 'Wi-Fi', exp: 'CipherLab 盤點機（C 語言）、WinCE 盤點機；Wi-Fi 寫入 SQL Server，斷線先存 SQLite 再補傳' },
     { id: 'switch', x: 365, y: 200, icon: '🔀', name: '交換器／AP', sub: 'TCP/IP',
-      conn: 'TCP/IP', exp: 'WinSock／TCP 接收程式：盤點資料傳回伺服器，交易完成後轉檔' },
+      conn: 'TCP/IP', exp: '客戶端路由器、AP 設定；WinSock／TCP 接收程式：盤點資料傳回伺服器，交易完成後轉檔' },
     { id: 'server', x: 595, y: 80, icon: '🗄️', name: '伺服器', sub: 'IIS・SQL Server',
       conn: '有線網路', exp: 'IIS 安裝設定（Windows 2000／2003 Server）、IIS 部署與 500.30 排除；SQL Server' },
     { id: 'printer', x: 595, y: 320, icon: '🖨️', name: '標籤印表機', sub: 'TSC・Zebra',
       conn: '印表機佇列', exp: 'TSC、Zebra 條碼機；BarTender 預覽、列印與補印；TSC 自動列印常駐程式' },
     { id: 'cloud', x: 820, y: 200, icon: '☁️', name: '外部系統', sub: 'SFTP・Azure',
-      conn: 'SFTP／網際網路', exp: '背景服務以 SFTP 與客戶系統定時交換資料；兩個 Web 系統部署到 Azure Linux' }
+      conn: 'SFTP／網際網路', exp: '背景服務以 SFTP 與客戶系統定時交換資料；AI 協作的網頁系統部署到 Azure Linux' }
   ];
   var BOX_W = 180, BOX_H = 66;
 

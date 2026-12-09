@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>魏騰麒｜C# / .NET 工程師</title>
-  <meta name="description" content="魏騰麒的 .NET 工程師履歷：ASP.NET Core 8 Web 版（xUnit 55 個測試）、ABP 接案系統、WinForms＋SQL Server 標籤列印與權限後台。">
+  <meta name="description" content="魏騰麒的 .NET 工程師履歷：從需求訪談到上線一手包辦，ABP 後台系統、WinForms＋SQL Server 現場系統、帳號權限與需求文件。">
   <!-- 純靜態頁面：不引用任何 CDN，離線也能開啟 -->
   <link rel="stylesheet" href="../style.css">
   <!-- 先標記「有 JS」，進場動畫的初始隱藏狀態才會生效；沒有 JS 時內容照常顯示 -->
@@ -22,15 +22,20 @@
     </div>
     <nav class="tabs" aria-label="頁面章節">
       <a href="#top">README.md</a>
-      <a href="#webapi">AspNetCore.cs</a>
+      <a href="#asms">Asms.cs</a>
       <a href="#stages">Projects.cs</a>
+      <a href="#docs">Specs.md</a>
       <a href="#matrix">Requirements.json</a>
-      <a href="#commits">git.log</a>
       <a href="#ai">AI.md</a>
       <a href="#experience">Experience.md</a>
     </nav>
   </header>
 
+  <!--
+    證據原則（facts 2.3、5.5、5.6）：
+    - 個人能力＝自己手寫的程式與文件（ASMS、接案 WinForms、任職期間專案、ExAddressPrint／DocumentUpload 的原版功能）
+    - AI 協作＝.NET 8 升級、ASP.NET Core 8 網頁版、xUnit 測試、SPEC、Azure 部署、LabelForge；只放在 05 段落
+  -->
   <main id="main">
     <!-- ===== 首屏：自我介紹＋終端機 ===== -->
     <section id="top" class="hero">
@@ -39,113 +44,70 @@
         <h1>魏騰麒</h1>
         <p class="hero__role">C# / .NET 工程師</p>
         <p class="hero__lead">
-          用 <strong>C# 與 SQL Server</strong> 開發現場作業系統：
-          兩個 <strong>ASP.NET Core 8</strong> Web 版、以 <strong>ABP</strong> 開發的接案出貨系統，
-          以及多套含<strong>帳號權限</strong>的 WinForms 標籤列印系統。
+          從<strong>需求訪談到上線</strong>一手包辦的 C# 開發者：
+          以 <strong>ABP</strong> 開發出貨後台、以 WinForms＋<strong>SQL Server</strong> 開發現場系統，
+          做過多套含<strong>帳號權限</strong>的管理系統。
         </p>
         <ul class="chips" aria-label="主要技術">
-          <li>C#</li><li>ASP.NET Core</li><li>SQL Server</li><li>WinForms</li>
-          <li>xUnit</li><li>ABP</li><li>git</li>
+          <li>C#</li><li>ASP.NET Core（ABP）</li><li>SQL Server</li><li>EF Core</li>
+          <li>WinForms</li><li>Oracle</li><li>需求文件</li>
         </ul>
       </div>
 
       <!-- 終端機：HTML 內已寫好完整內容（不靠 JS 也看得到）；main.js 會改成逐字打出 -->
-      <figure class="terminal" aria-label="終端機示意：用指令核對上稿系統的 commit 數與測試數">
-        <div class="terminal__bar" aria-hidden="true"><i></i><i></i><i></i><span>PowerShell — DocumentUpload</span></div>
-        <pre class="terminal__body" id="terminal"><span class="ln cmd"><span class="ps">PS&gt;</span> git rev-list --count master</span>
-<span class="ln out tok-num">81</span>
-<span class="ln cmd"><span class="ps">PS&gt;</span> (ls -r *.Tests\*.cs | sls '\[(Fact|Theory)').Count</span>
-<span class="ln out tok-num">55</span>
-<span class="ln cmd"><span class="ps">PS&gt;</span> dotnet test</span>
-<span class="ln out tok-cmt"># Web.Tests 50 ＋ Formats.Tests 5</span>
+      <figure class="terminal" aria-label="終端機示意：ASMS 專案的頁面數與規模">
+        <div class="terminal__bar" aria-hidden="true"><i></i><i></i><i></i><span>PowerShell — ASMS</span></div>
+        <pre class="terminal__body" id="terminal"><span class="ln cmd"><span class="ps">PS&gt;</span> (ls -r *.cshtml).Count</span>
+<span class="ln out tok-num">63</span>
+<span class="ln cmd"><span class="ps">PS&gt;</span> dotnet sln list</span>
+<span class="ln out tok-cmt"># 25 個專案：Domain、Application、EF Core、HttpApi、Web…</span>
+<span class="ln cmd"><span class="ps">PS&gt;</span> dotnet run --project Web</span>
+<span class="ln out tok-cmt"># 12 個後台管理頁・19 個領域實體・外網依角色限制</span>
 <span class="ln cmd"><span class="ps">PS&gt;</span> <span class="cursor" aria-hidden="true"></span></span></pre>
       </figure>
 
-      <!-- 數字卡：所有數字皆出自 content/facts.md（2.2、5.3、5.6） -->
+      <!-- 數字卡：所有數字皆出自 content/facts.md（5.5、5.6） -->
       <ul class="stats" aria-label="重點數字">
-        <li><b>55</b><span>xUnit 測試方法</span></li>
-        <li><b>3</b><span>個 ASP.NET Core 專案</span></li>
         <li><b>16</b><span>個專案經驗</span></li>
-        <li><b>8</b><span>個專案含帳號權限</span></li>
+        <li><b>13</b><span>個專案用到資料庫</span></li>
+        <li><b>7</b><span>個專案含帳號權限</span></li>
+        <li><b>12</b><span>個後台管理頁（ASMS）</span></li>
       </ul>
     </section>
 
-    <!-- ===== 01：ASP.NET Core 專案 ===== -->
-    <section id="webapi" class="section" data-reveal>
-      <h2><span class="tok-cmt">// 01</span> ASP.NET Core × 3</h2>
-      <p class="section__lead">兩個 Minimal API Web 版（部署 Azure Linux）＋一個 ABP 接案系統（部署 IIS）。</p>
+    <!-- ===== 01：ASMS（主打：ASP.NET Core＋後台＋權限） ===== -->
+    <section id="asms" class="section" data-reveal>
+      <h2><span class="tok-cmt">// 01</span> ASMS｜出貨與序號追溯系統</h2>
+      <p class="section__lead">接案・物流倉儲客戶・ABP Framework（ASP.NET Core，.NET 6）・部署 IIS。</p>
 
       <div class="grid-2">
-        <!-- ExAddressPrint.Api -->
-        <article class="card project">
-          <header class="project__head">
-            <h3>ExAddressPrint.Api</h3>
-            <p class="project__sub">序號標籤列印・13 commits</p>
-          </header>
-          <ul class="chips chips--sm">
-            <li>ASP.NET Core 8</li><li>Dapper</li><li>SQL Server / SQLite</li><li>Swagger</li>
-          </ul>
+        <div class="card">
+          <h3><span class="tok-fn">Backend</span>()</h3>
           <ul class="list">
-            <li><b>交易</b>：刷入／回沖同一交易，失敗回滾。</li>
-            <li><b>權限</b>：管理／作業員角色、失敗 3 次鎖定。</li>
-            <li><b>規格</b>：SPEC.md 標出 16 處風險。</li>
+            <li><b>分層</b>：ABP 的 DDD 分層，方案共 25 個專案。</li>
+            <li><b>後台</b>：內網 12 個管理頁（Razor Pages）。</li>
+            <li><b>權限</b>：外網查詢版依帳號角色限制資料範圍。</li>
+            <li><b>領域模型</b>：19 個實體（BOM、加工單、序號、箱、棧板、出貨單）。</li>
           </ul>
-          <div class="shots">
-            <figure class="shot">
-              <a href="../../assets/screenshots/exaddressprint/web-workorders.png" target="_blank" rel="noopener">
-                <img src="../../assets/screenshots/exaddressprint/web-workorders.png" width="1280" height="800" loading="lazy"
-                     alt="ExAddressPrint Web 版加工單頁：依單號與日期查詢、新增加工單、列表顯示狀態與異動者">
-              </a>
-              <figcaption>加工單：查詢、新增、異動紀錄</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <!-- DocumentUpload.Web -->
-        <article class="card project">
-          <header class="project__head">
-            <h3>DocumentUpload.Web</h3>
-            <p class="project__sub">上稿系統（卡爾世達時期開發）・81 commits</p>
-          </header>
-          <ul class="chips chips--sm">
-            <li>ASP.NET Core 8</li><li>MariaDB</li><li>SQLite</li><li>xUnit</li><li>SkiaSharp</li>
-          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="tok-fn">Integration</span>()</h3>
           <ul class="list">
-            <li><b>可靠上傳</b>：.tmp 驗證後改名，單一交易。</li>
-            <li><b>安全</b>：大小／頻率限制、DOMPurify、Nrbf 取代 BinaryFormatter。</li>
-            <li><b>測試</b>：xUnit 55 個。</li>
+            <li><b>現場端</b>：WinForms 掃描序號、BarTender 列印、GS1 解析。</li>
+            <li><b>背景服務</b>：Worker Service 以 SFTP 定時交換客戶資料。</li>
+            <li><b>效能</b>：更新資料庫統計資料，改善序號查詢速度。</li>
+            <li><b>維運</b>：IIS 部署、自製自動更新啟動器。</li>
           </ul>
-          <div class="shots">
-            <figure class="shot">
-              <a href="../../assets/screenshots/documentupload/web-units.png" target="_blank" rel="noopener">
-                <img src="../../assets/screenshots/documentupload/web-units.png" width="1280" height="800" loading="lazy"
-                     alt="DocumentUpload Web 版瀏覽頁：左側章節樹、中間故障碼表格">
-              </a>
-              <figcaption>瀏覽頁：章節樹與故障碼（Demo）</figcaption>
-            </figure>
-          </div>
-        </article>
+        </div>
       </div>
-
-      <!-- ASMS（接案） -->
-      <article class="card project project--wide">
-        <header class="project__head">
-          <h3>ASMS｜出貨與序號追溯系統</h3>
-          <p class="project__sub">接案・物流倉儲客戶・ABP Framework（.NET 6）</p>
-        </header>
-        <ul class="chips chips--sm">
-          <li>ABP（DDD 分層）</li><li>EF Core</li><li>SQL Server</li><li>Razor Pages</li><li>WinForms</li><li>Worker Service</li><li>SFTP</li>
-        </ul>
-        <ul class="list list--2">
-          <li><b>後台</b>：12 個管理頁；外網查詢版依帳號角色限制資料。</li>
-          <li><b>領域模型</b>：19 個實體（產品 BOM、加工單、序號、箱、棧板、出貨單）。</li>
-          <li><b>現場端</b>：WinForms 掃描序號、BarTender 列印、GS1 解析。</li>
-          <li><b>整合</b>：背景服務以 SFTP 定時交換客戶資料。</li>
-        </ul>
-      </article>
+      <!-- 技術標籤：與上方兩張卡片留出間距 -->
+      <ul class="chips chips--sm" style="margin-top:16px">
+        <li>ABP</li><li>ASP.NET Core</li><li>EF Core</li><li>SQL Server</li><li>Razor Pages</li>
+        <li>OpenIddict</li><li>Worker Service</li><li>SFTP</li><li>WinForms</li>
+      </ul>
     </section>
 
-    <!-- ===== 02：各階段專案（依 project 資料夾分析：接案時期／將軍條碼／伯茂事業） ===== -->
+    <!-- ===== 02：各階段專案（依 project 資料夾：接案時期／將軍條碼／伯茂事業） ===== -->
     <section id="stages" class="section" data-reveal>
       <h2><span class="tok-cmt">// 02</span> 各階段專案</h2>
       <p class="section__lead">依任職階段整理的原始程式專案（C#／C 語言）。</p>
@@ -161,8 +123,8 @@
             <li>WinForms</li><li>SQL Server</li><li>BarTender SDK</li><li>AD 驗證</li><li>ClosedXML</li>
           </ul>
           <ul class="list">
-            <li><b>匯入</b>：出貨、派車等 Excel 檔，比對資料庫。</li>
-            <li><b>作業</b>：依批號揀貨，列印物流與疫苗標籤。</li>
+            <li><b>匯入</b>：出貨、派車等 Excel 檔，與資料庫比對。</li>
+            <li><b>交易</b>：資料寫入使用交易，失敗整批回滾。</li>
             <li><b>權限</b>：AD 網域登入；補印需管理者授權。</li>
             <li><b>維護</b>：自動清除 3 個月前資料。</li>
           </ul>
@@ -175,7 +137,7 @@
             <p class="project__sub">接案・物流倉儲客戶・約 2018 – 2026</p>
           </header>
           <ul class="chips chips--sm">
-            <li>WinForms</li><li>SQL Server</li><li>Crystal Reports</li><li>BarTender SDK</li><li>SerialPort</li>
+            <li>WinForms</li><li>SQL Server</li><li>EF</li><li>Crystal Reports</li><li>BarTender SDK</li>
           </ul>
           <ul class="list">
             <li><b>需求</b>：會議紀錄、疑問清單、開發日誌。</li>
@@ -197,7 +159,7 @@
           <ul class="list">
             <li><b>盤點機</b>：刷 QR Code，檢查碼防重複。</li>
             <li><b>回傳</b>：Wi-Fi 寫入 SQL Server，斷線先存 SQLite。</li>
-            <li><b>電腦端</b>：Excel 匯入匯出、MSI 安裝程式。</li>
+            <li><b>補傳</b>：恢復連線後以交易補傳，失敗整批回滾。</li>
             <li><b>接收程式</b>：TCP 接收盤點資料，交易後轉檔。</li>
           </ul>
         </article>
@@ -219,11 +181,38 @@
           </ul>
         </article>
       </div>
+
+      <!-- 卡爾世達：DocumentUpload 原版（手工）功能 -->
+      <article class="card project project--wide">
+        <header class="project__head">
+          <h3>上稿系統（DocumentUpload 原版）</h3>
+          <p class="project__sub">卡爾世達・約 2 年・WinForms（.NET Framework 4.6）＋MariaDB</p>
+        </header>
+        <ul class="list list--2">
+          <li><b>資料處理</b>：分析 Word 維修資料，寫入 MariaDB。</li>
+          <li><b>線路圖</b>：製作與分析各廠牌汽車線路圖並上傳。</li>
+          <li><b>環境隔離</b>：測試區驗證後，才同步到正式區。</li>
+          <li><b>傳輸</b>：FTP 上傳到測試與正式環境。</li>
+        </ul>
+      </article>
     </section>
 
-    <!-- ===== 03：職缺要求 × 證據矩陣 ===== -->
+    <!-- ===== 03：需求與設計文件（實際撰寫過的文件） ===== -->
+    <section id="docs" class="section" data-reveal>
+      <h2><span class="tok-cmt">// 03</span> 需求與設計文件</h2>
+      <p class="section__lead">每個案子都先把需求寫清楚、有疑問就列出來和客戶確認。</p>
+      <ol class="gitlog">
+        <li><code class="tok-fn">2011 校園卡</code> <span>需求彙整：逐條回覆客戶需求，列出待確認的規則</span></li>
+        <li><code class="tok-fn">2011 上下貨盤點</code> <span>規格書：流程圖、操作畫面、紀錄檔欄位結構</span></li>
+        <li><code class="tok-fn">2015 出入庫盤點</code> <span>需求書 V1.0＋入庫、出庫、匯入、匯出、盤點 5 張流程圖</span></li>
+        <li><code class="tok-fn">2018 加工作業</code> <span>會議紀錄、疑問清單、進度與開發日誌</span></li>
+        <li><code class="tok-fn">ASMS</code> <span>需求會議紀錄、報價單、修改清單</span></li>
+      </ol>
+    </section>
+
+    <!-- ===== 04：職缺要求 × 證據矩陣 ===== -->
     <section id="matrix" class="section" data-reveal>
-      <h2><span class="tok-cmt">// 03</span> 職缺要求 × 證據</h2>
+      <h2><span class="tok-cmt">// 04</span> 職缺要求 × 證據</h2>
       <ul class="legend" aria-label="圖例">
         <li><span class="mark mark--full" aria-hidden="true">●</span>主要證據</li>
         <li><span class="mark mark--part" aria-hidden="true">○</span>部分相關</li>
@@ -234,11 +223,10 @@
           <thead>
             <tr>
               <th scope="col">職缺要求</th>
-              <th scope="col">ExAddressPrint</th>
-              <th scope="col">DocumentUpload</th>
               <th scope="col">ASMS</th>
               <th scope="col">接案 WinForms</th>
-              <th scope="col">過去專案</th>
+              <th scope="col">任職期間專案</th>
+              <th scope="col">AI 協作</th>
               <th scope="col">證據摘要</th>
             </tr>
           </thead>
@@ -246,83 +234,94 @@
           <tbody>
             <tr>
               <th scope="row">C#／ASP.NET Core</th>
-              <td data-v="full"></td><td data-v="full"></td><td data-v="full"></td><td data-v="part"></td><td data-v="part"></td>
-              <td>ASP.NET Core 8 ×2、ABP（.NET 6）、WinForms</td>
+              <td data-v="full"></td><td data-v="part"></td><td data-v="part"></td><td data-v="part"></td>
+              <td>ABP（ASP.NET Core）、早期 ASP.NET 網站</td>
             </tr>
             <tr>
               <th scope="row">SQL Server／SQL</th>
-              <td data-v="full"></td><td data-v="part"></td><td data-v="full"></td><td data-v="full"></td><td data-v="full"></td>
-              <td>交易與 Dapper、EF Core、SQL Server／Oracle</td>
+              <td data-v="full"></td><td data-v="full"></td><td data-v="full"></td><td data-v="part"></td>
+              <td>交易與回滾、EF Core、統計更新、Oracle</td>
             </tr>
             <tr>
               <th scope="row">單元測試</th>
-              <td data-v="part"></td><td data-v="full"></td><td data-v="none"></td><td data-v="none"></td><td data-v="none"></td>
-              <td>xUnit 55 個、煙霧測試腳本</td>
+              <td data-v="none"></td><td data-v="none"></td><td data-v="none"></td><td data-v="part"></td>
+              <td>AI 協作專案導入 xUnit；個人專案尚無</td>
             </tr>
             <tr>
               <th scope="row">設計文件</th>
-              <td data-v="full"></td><td data-v="full"></td><td data-v="part"></td><td data-v="part"></td><td data-v="part"></td>
-              <td>SPEC、規劃文件、需求書與會議紀錄</td>
+              <td data-v="full"></td><td data-v="full"></td><td data-v="full"></td><td data-v="part"></td>
+              <td>需求書、規格書、流程圖、會議紀錄</td>
             </tr>
             <tr>
               <th scope="row">git</th>
-              <td data-v="part"></td><td data-v="part"></td><td data-v="none"></td><td data-v="none"></td><td data-v="none"></td>
-              <td>分支與 commit（無團隊 git flow 經驗）</td>
+              <td data-v="none"></td><td data-v="none"></td><td data-v="none"></td><td data-v="part"></td>
+              <td>AI 協作專案用 git；無團隊 git flow 經驗</td>
             </tr>
             <tr>
               <th scope="row">主導專案、需求溝通</th>
-              <td data-v="none"></td><td data-v="none"></td><td data-v="full"></td><td data-v="full"></td><td data-v="full"></td>
-              <td>接案需求會議、疑問清單；擔任 SA</td>
+              <td data-v="full"></td><td data-v="full"></td><td data-v="full"></td><td data-v="none"></td>
+              <td>擔任 SA；需求會議、疑問清單</td>
             </tr>
             <tr>
               <th scope="row">會員後台系統</th>
-              <td data-v="full"></td><td data-v="part"></td><td data-v="full"></td><td data-v="full"></td><td data-v="full"></td>
-              <td>登入、AD 驗證、角色權限、紀錄查詢、Excel 匯出</td>
+              <td data-v="full"></td><td data-v="full"></td><td data-v="part"></td><td data-v="part"></td>
+              <td>角色權限、AD 驗證、紀錄查詢、Excel 匯出</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- ===== 04：git 紀錄 ===== -->
-    <section id="commits" class="section" data-reveal>
-      <h2><span class="tok-cmt">// 04</span> git log</h2>
-      <p class="section__lead">兩個 ASP.NET Core 專案以 git 管理版本。</p>
-      <ol class="gitlog">
-        <li><code class="tok-fn">DocumentUpload</code> <span>81 commits・2019 建立，2026 現代化（79）</span></li>
-        <li><code class="tok-fn">ExAddressPrint</code> <span>13 commits・2026-11-09 起</span></li>
-      </ol>
-    </section>
-
-    <!-- ===== V2 新增：AI 輔助開發 ===== -->
+    <!-- ===== 05：AI 協作（升級、網頁版、測試、規格皆由 AI 產生，我負責需求與驗收） ===== -->
     <section id="ai" class="section" data-reveal>
-      <h2><span class="tok-cmt">// 05</span> AI 輔助開發</h2>
-      <p class="section__lead">以下 3 個專案皆使用 Claude 開發與改版。</p>
+      <h2><span class="tok-cmt">// 05</span> AI 協作開發</h2>
+      <p class="section__lead">以下 3 個專案皆使用 Claude。原版為手工開發；升級、網頁版、測試與規格由 AI 產生，我負責需求與驗收。</p>
 
-      <article class="card project project--wide">
-        <header class="project__head">
-          <h3>ExAddressPrint｜序號標籤刷入／列印</h3>
-          <p class="project__sub">原為 .NET Framework 4.6 手工開發</p>
-        </header>
-        <ul class="list">
-          <li><b>升級</b>：以 AI 輔助，從 .NET Framework 4.6 升級到 .NET 8。</li>
-          <li><b>Web 化</b>：用 AI 把視窗程式做成網頁版，手機也能瀏覽。</li>
-          <li><b>Demo</b>：<a href="https://demog-grh7bbfzgfghdkfx.westus3-01.azurewebsites.net/" target="_blank" rel="noopener">開啟網頁版</a>（帳號 admin／密碼 abc123）</li>
-        </ul>
-      </article>
+      <div class="grid-2">
+        <article class="card project">
+          <header class="project__head">
+            <h3>ExAddressPrint｜序號標籤刷入／列印</h3>
+            <p class="project__sub">原為 .NET Framework 4.6 手工開發・13 commits</p>
+          </header>
+          <ul class="list">
+            <li><b>升級</b>：AI 輔助升級到 .NET 8。</li>
+            <li><b>Web 化</b>：AI 做出 ASP.NET Core 8 網頁版，手機可瀏覽。</li>
+            <li><b>文件</b>：AI 把既有行為整理成 SPEC。</li>
+            <li><b>Demo</b>：<a href="https://demog-grh7bbfzgfghdkfx.westus3-01.azurewebsites.net/" target="_blank" rel="noopener">開啟網頁版</a>（admin／abc123）</li>
+          </ul>
+          <div class="shots">
+            <figure class="shot">
+              <a href="../../assets/screenshots/exaddressprint/web-workorders.png" target="_blank" rel="noopener">
+                <img src="../../assets/screenshots/exaddressprint/web-workorders.png" width="1280" height="800" loading="lazy"
+                     alt="ExAddressPrint 網頁版加工單頁：依單號與日期查詢、新增加工單、列表顯示狀態與異動者">
+              </a>
+              <figcaption>網頁版加工單（AI 協作）</figcaption>
+            </figure>
+          </div>
+        </article>
 
-      <article class="card project project--wide">
-        <header class="project__head">
-          <h3>DocumentUpload｜汽車維修資料上稿</h3>
-          <p class="project__sub">原為 .NET Framework 4.6 手工開發</p>
-        </header>
-        <ul class="list">
-          <li><b>升級</b>：以 AI 輔助，從 .NET Framework 4.6 升級到 .NET 8。</li>
-          <li><b>Web 化</b>：用 AI 把視窗程式做成網頁版，手機也能瀏覽。</li>
-          <li><b>前台重建</b>：原本只有後台；AI 分析資料庫後，在沒有任何前台程式碼的情況下模擬出前台網頁。</li>
-          <li><b>Demo</b>：<a href="https://demod-dkabfcdrawggecde.westus3-01.azurewebsites.net/" target="_blank" rel="noopener">開啟網頁版</a>（帳號 admin／密碼 abc123）</li>
-        </ul>
-      </article>
+        <article class="card project">
+          <header class="project__head">
+            <h3>DocumentUpload｜汽車維修資料上稿</h3>
+            <p class="project__sub">原為 .NET Framework 4.6 手工開發・81 commits</p>
+          </header>
+          <ul class="list">
+            <li><b>升級</b>：AI 輔助升級到 .NET 8。</li>
+            <li><b>前台重建</b>：AI 分析資料庫，在沒有前台程式碼下模擬出前台。</li>
+            <li><b>測試</b>：AI 撰寫 55 個 xUnit 測試。</li>
+            <li><b>Demo</b>：<a href="https://demod-dkabfcdrawggecde.westus3-01.azurewebsites.net/" target="_blank" rel="noopener">開啟網頁版</a>（admin／abc123）</li>
+          </ul>
+          <div class="shots">
+            <figure class="shot">
+              <a href="../../assets/screenshots/documentupload/web-units.png" target="_blank" rel="noopener">
+                <img src="../../assets/screenshots/documentupload/web-units.png" width="1280" height="800" loading="lazy"
+                     alt="DocumentUpload 網頁版瀏覽頁：左側章節樹、中間故障碼表格">
+              </a>
+              <figcaption>網頁版瀏覽頁（AI 協作，Demo 資料）</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
 
       <!-- LabelForge：完全由 AI 產生，只呈現「如何主導 AI 開發」，不當作個人程式能力 -->
       <article class="card project project--wide">

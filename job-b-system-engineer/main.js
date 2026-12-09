@@ -72,25 +72,25 @@
     { at: [2023, 2], label: '2023：接案 ASMS', anchor: 'middle', low: true,
       rows: [['約 2023 – 2025', 'ASMS 出貨與序號追溯系統', '接案；依專案檔案與文件日期推估']] },
     // LabelForge 完全由 AI 產生，不列入經歷時間軸
-    { at: [2026, 11], label: '2026：兩個 .NET 專案', anchor: 'end',
+    { at: [2026, 11], label: '2026：AI 協作改版', anchor: 'end',
       rows: [
-        ['2026/11 – 12', 'ExAddressPrint', '2026-11-09 起，13 commits；WinForms＋ASP.NET Core 8 Web 版'],
-        ['2026/12', 'DocumentUpload', '.NET 8 現代化與 Web 化，79 commits']
+        ['2026/11 – 12', 'ExAddressPrint', 'AI 協作：升級 .NET 8、做出網頁版（13 commits）'],
+        ['2026/12', 'DocumentUpload', 'AI 協作：升級 .NET 8、網頁版與前台模擬（79 commits）']
       ] }
   ];
 
   // 維護範圍分類（facts 5.3、5.6）：移除 AI 產生的 LabelForge，加入 project 資料夾的 3 個專案；
-  // 母數 16 個專案，分類可重疊
+  // 只算手工時期的功能（Azure 部署、Web 版 Cookie 登入屬 AI 協作，不計）；母數 16 個專案，分類可重疊
   var TOTAL_PROJECTS = 16;
   var SCOPES = [
     { name: '硬體／週邊', rule: '有條碼機、盤點機、掃描器、標籤／印表機、Mifare 卡片',
       list: ['蘭陽', '光寶', '友達', '外送飲料', '圖書', '中原', '上下貨盤點', 'ExAddressPrint', 'ASMS', '物流標籤', '加工標籤'] },
-    { name: '網路／通訊', rule: '有 Wi-Fi 即時回傳、WinSock／TCP、Web Service、FTP／SFTP、IIS／雲端部署',
-      list: ['蘭陽', '友達', 'ICOI', 'ExAddressPrint', 'DocumentUpload', 'ASMS'] },
+    { name: '網路／通訊', rule: '有 Wi-Fi 即時回傳、WinSock／TCP、Web Service、FTP／SFTP、IIS 部署',
+      list: ['蘭陽', '友達', 'ICOI', 'DocumentUpload', 'ASMS'] },
     { name: '資料庫', rule: '有列出 SQL Server／SQLite／Access／Oracle／MariaDB',
       list: ['亞克迪生', '蘭陽', '光寶', '友達', '圖書', '中原', 'RMA', '考勤', 'ExAddressPrint', 'DocumentUpload', 'ASMS', '物流標籤', '加工標籤'] },
     { name: '帳號與權限', rule: '有登入、帳號權限、角色權限或權限控管',
-      list: ['亞克迪生', '中原', '考勤', 'ExAddressPrint', 'DocumentUpload', 'ASMS', '物流標籤', '加工標籤'] }
+      list: ['亞克迪生', '中原', '考勤', 'ExAddressPrint', 'ASMS', '物流標籤', '加工標籤'] }
   ];
 
   /* =========================================================
