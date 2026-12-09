@@ -193,7 +193,7 @@
           <span class="ev">Windows 管理與維護、IIS 安裝設定</span></li>
         <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
           <span class="req">系統環境設定</span><span class="tag tag--yes">符合</span>
-          <span class="ev">IIS 部署、MSI 安裝程式、設定檔</span></li>
+          <span class="ev">IIS 部署、MSI 安裝程式、SQL Server Agent 排程維護</span></li>
         <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
           <span class="req">TCP/IP 網路</span><span class="tag tag--yes">符合</span>
           <span class="ev">WinSock／TCP、Wi-Fi 回傳、SFTP</span></li>
@@ -235,8 +235,10 @@
           <li><b>伺服器</b>：IIS 部署，處理啟動錯誤與應用程式集區。</li>
           <li><b>資料交換</b>：背景服務以 SFTP 與客戶系統定時同步。</li>
           <li><b>維運</b>：自製自動更新啟動器，從 IIS 下載新版。</li>
+          <!-- 使用者更正：查詢變慢是以 SQL Server Agent 排程維護解決，不是單純更新統計資料 -->
+          <li><b>資料庫</b>：啟用 SQL Server Agent，排程索引重整、記錄檔與差異備份，查詢變慢不再發生。</li>
         </ul>
-        <ul class="chips"><li>掃描器</li><li>BarTender</li><li>IIS</li><li>SFTP</li><li>SQL Server</li></ul>
+        <ul class="chips"><li>掃描器</li><li>BarTender</li><li>IIS</li><li>SFTP</li><li>SQL Server</li><li>SQL Server Agent</li></ul>
       </article>
 
       <!-- ExAddressPrint -->
