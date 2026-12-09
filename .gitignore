@@ -9,3 +9,6 @@ RESUME_*.docx
 ~$*
 .vs/
 Thumbs.db
+
+# 原始程式專案（含客戶資料與憑證，不公開）
+project/
