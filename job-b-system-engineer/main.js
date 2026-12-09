@@ -55,7 +55,11 @@
   var JOBS = [
     { co: '碩良科技', full: '碩良科技股份有限公司', title: '測試工程師', from: [2005, 3], to: [2008, 8], months: 41 },
     { co: '伯茂事業', full: '伯茂事業股份有限公司', title: '程式設計師', from: [2009, 5], to: [2012, 12], months: 43 },
-    { co: '將軍條碼', full: '將軍條碼', title: '程式設計師', from: [2014, 11], to: [2016, 7], months: 20 }
+    { co: '將軍條碼', full: '將軍條碼', title: '程式設計師', from: [2014, 11], to: [2016, 7], months: 20 },
+    // 以下兩段沒有確切起訖年月，est＝推估期間（畫成虛線淡色長條、不畫「滿 3 年」）：
+    // 卡爾世達「約 2 年」，以上稿系統第一筆 commit（2019-03）為中心推估；接案「約 2020 – 2026」接在其後
+    { co: '卡爾世達', full: '卡爾世達', title: '軟體工程師', from: [2018, 4], to: [2020, 3], months: 24, est: true, dur: '約 2 年' },
+    { co: '接案', full: '接案程式設計師', title: '程式設計師', from: [2020, 4], to: [2026, 12], months: 81, est: true, dur: '約 6 年' }
   ];
 
   // 專案里程碑（facts 2、5.1、5.4、5.5）；2026 年的三筆在圖上合併成一個標記，表格分開列
@@ -143,17 +147,27 @@
     JOBS.forEach(function (j, i) {
       var x1 = x(j.from), x2 = x(j.to, true);
       var years = Math.floor(j.months / 12), rest = j.months % 12;
-      var dur = '約 ' + years + ' 年 ' + rest + ' 個月';
+      var dur = j.est ? j.dur : '約 ' + years + ' 年 ' + rest + ' 個月';
+      // 推估期間的起訖文字只寫年份並加「約」
+      var period = j.est ? '約 ' + j.from[0] + ' – ' + j.to[0] : j.from.join('/') + ' – ' + j.to.join('/');
       var g = svgEl('g', {}, svg);
 
       svgEl('text', { 'class': 'label-strong tl-fade', x: x1, y: BAR_Y - 10 }, g).textContent = j.co;
       var bar = svgEl('rect', { 'class': 'tl-bar', x: x1, y: BAR_Y, width: x2 - x1, height: BAR_H, rx: 3, fill: 'var(--s1)' }, g);
+      // 推估期間：淡色填滿＋虛線外框，與確切年月的長條區分
+      if (j.est) {
+        bar.setAttribute('width', x2 - x1 - 6); // 尾端留 6px 空隙，避免兩條推估長條黏成一條
+        bar.setAttribute('fill-opacity', '.4');
+        bar.setAttribute('stroke', 'var(--s1)');
+        bar.setAttribute('stroke-width', '2');
+        bar.setAttribute('stroke-dasharray', '5 3');
+      }
       bar.style.setProperty('--d', (i * 0.25) + 's');
       svgEl('text', { 'class': 'label-sub tl-fade', x: x1, y: BAR_Y + BAR_H + 18 }, g).textContent = j.title;
       svgEl('text', { 'class': 'label-sub tl-fade', x: x1, y: BAR_Y + BAR_H + 35 }, g).textContent = dur;
 
-      // 任職滿 36 個月才畫「滿 3 年」虛線
-      if (j.months >= 36) {
+      // 任職滿 36 個月才畫「滿 3 年」虛線（推估期間不畫）
+      if (j.months >= 36 && !j.est) {
         var tx = x([j.from[0] + 3, j.from[1]]);
         var t = svgEl('g', { 'class': 'tl-fade' }, g);
         t.style.setProperty('--d', (0.9 + i * 0.25) + 's');
@@ -165,14 +179,14 @@
       var hit = svgEl('rect', { x: x1 - 4, y: BAR_Y - 28, width: Math.max(x2 - x1 + 8, 90), height: BAR_H + 72, fill: 'transparent' }, g);
       hit.addEventListener('mousemove', function (e) {
         bar.classList.add('is-hover');
-        showTip('<b>' + j.full + '</b><br>' + j.title + '<br>' + j.from.join('/') + ' – ' + j.to.join('/') +
-          '（' + dur + '）' + (j.months >= 36 ? '<br>✓ 任職逾 3 年' : ''), e);
+        showTip('<b>' + j.full + '</b><br>' + j.title + '<br>' + period + '（' + dur + '）' +
+          (j.est ? '<br>起訖年份為推估' : j.months >= 36 ? '<br>✓ 任職逾 3 年' : ''), e);
       });
       hit.addEventListener('mouseleave', function () { bar.classList.remove('is-hover'); hideTip(); });
 
       var tr = document.createElement('tr');
-      tr.innerHTML = '<td>' + j.from.join('/') + ' – ' + j.to.join('/') + '</td><td>' + j.full + '（' + j.title + '）</td><td>' +
-        dur + (j.months >= 36 ? '，逾 3 年' : '') + '</td>';
+      tr.innerHTML = '<td>' + period + '</td><td>' + j.full + (j.co === '接案' ? '' : '（' + j.title + '）') /* 接案的 full 已含職稱 */ + '</td><td>' +
+        dur + (j.est ? '（起訖年份為推估）' : j.months >= 36 ? '，逾 3 年' : '') + '</td>';
       tbody.appendChild(tr);
     });
 
