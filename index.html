@@ -16,8 +16,6 @@
     .cards li { display: flex; flex-direction: column; gap: 8px; }
     .cards .card { display: block; flex: 1; padding: 24px; border-radius: 14px; text-decoration: none; color: inherit; background: #fff; border: 1px solid #dde1e8; border-top: 6px solid var(--c); }
     .cards .card:hover, .cards .card:focus-visible { outline: 2px solid var(--c); }
-    /* V2 連結：卡片下方的次要連結（V2 = 原履歷＋AI 輔助開發段落） */
-    .cards .v2 { padding: 4px 8px; font-size: 1rem; font-weight: 600; color: var(--c); }
     .cards b { display: block; font-size: 1.3rem; color: var(--c); }
     .cards span { color: #5b6070; font-size: 1rem; }
     footer { margin-top: 40px; color: #5b6070; font-size: .95rem; }
@@ -27,20 +25,16 @@
   <main>
     <h1>魏騰麒</h1>
     <p class="lead">軟體工程師・C# / .NET｜依職缺整理的四份履歷</p>
-    <!-- 每張卡片的主色對應各頁風格 -->
+    <!-- 每張卡片的主色對應各頁風格；只顯示 V2 版本（舊版檔案保留但不連結；維運工程師只有一版，視為 V2） -->
     <ul class="cards">
-      <li style="--c:#0e7c86"><a class="card" href="job-a-it-engineer/index.html">
-        <b>資訊工程師</b><span>週邊設備、Windows、網路支援</span></a>
-        <a class="v2" href="job-a-it-engineer/v2/index.html">V2：加入 AI 輔助開發 →</a></li>
-      <li style="--c:#13233f"><a class="card" href="job-b-system-engineer/index.html">
-        <b>資訊系統工程師</b><span>系統穩定運行與維護</span></a>
-        <a class="v2" href="job-b-system-engineer/v2/index.html">V2：加入 AI 輔助開發 →</a></li>
-      <li style="--c:#0b5cad"><a class="card" href="job-c-dotnet-engineer/index.html">
-        <b>.NET 工程師</b><span>ASP.NET Core、SQL Server、單元測試與設計文件</span></a>
-        <a class="v2" href="job-c-dotnet-engineer/v2/index.html">V2：加入 AI 輔助開發 →</a></li>
+      <li style="--c:#0e7c86"><a class="card" href="job-a-it-engineer/v2/index.html">
+        <b>資訊工程師</b><span>週邊設備、Windows、網路支援</span></a></li>
+      <li style="--c:#13233f"><a class="card" href="job-b-system-engineer/v2/index.html">
+        <b>資訊系統工程師</b><span>系統穩定運行與維護</span></a></li>
+      <li style="--c:#0b5cad"><a class="card" href="job-c-dotnet-engineer/v2/index.html">
+        <b>.NET 工程師</b><span>C#、SQL Server、權限後台與單元測試</span></a></li>
       <li style="--c:#2f6b3a"><a class="card" href="job-d-ops-engineer/index.html">
-        <b>維運工程師</b><span>Help Desk、週邊與網路、SQL Server／MariaDB</span></a>
-        <span class="v2">已含 AI 輔助開發</span></li>
+        <b>維運工程師</b><span>Help Desk、週邊與網路、SQL Server／MariaDB</span></a></li>
     </ul>
     <footer>聯絡：<a href="mailto:paew051@gmail.com">paew051@gmail.com</a></footer>
   </main>

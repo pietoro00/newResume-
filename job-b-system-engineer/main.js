@@ -63,27 +63,34 @@
   var MILESTONES = [
     { at: [2019, 3], label: '2019：上稿系統（卡爾世達）', anchor: 'middle',
       rows: [['2019/3', '上稿系統 DocumentUpload', '卡爾世達任職時開發；第一筆 commit 為 2019-03-07']] },
+    // 2018：接案的加工作業標籤系統（project\接案時期，依程式檔案日期）；放第二行避免與 2019 標籤重疊
+    { at: [2018, 1], label: '2018：接案標籤系統', anchor: 'middle', low: true,
+      rows: [
+        ['約 2018 – 2026', '加工作業標籤與工時系統', '接案；依程式檔案日期推估'],
+        ['約 2020 – 2026', '物流標籤列印與揀貨系統', '接案；依程式檔案日期推估']
+      ] },
     { at: [2023, 2], label: '2023：接案 ASMS', anchor: 'middle', low: true,
       rows: [['約 2023 – 2025', 'ASMS 出貨與序號追溯系統', '接案；依專案檔案與文件日期推估']] },
-    { at: [2026, 11], label: '2026：三個 .NET 專案', anchor: 'end',
+    // LabelForge 完全由 AI 產生，不列入經歷時間軸
+    { at: [2026, 11], label: '2026：兩個 .NET 專案', anchor: 'end',
       rows: [
         ['2026/11 – 12', 'ExAddressPrint', '2026-11-09 起，13 commits；WinForms＋ASP.NET Core 8 Web 版'],
-        ['2026/11 – 12', 'LabelForge', '2026-11-28 起，61 commits；.NET 10 / WPF 標籤軟體'],
         ['2026/12', 'DocumentUpload', '.NET 8 現代化與 Web 化，79 commits']
       ] }
   ];
 
-  // 維護範圍分類（facts 5.3，含 5.5 的 ASMS）；母數 14 個專案，分類可重疊
-  var TOTAL_PROJECTS = 14;
+  // 維護範圍分類（facts 5.3、5.6）：移除 AI 產生的 LabelForge，加入 project 資料夾的 3 個專案；
+  // 母數 16 個專案，分類可重疊
+  var TOTAL_PROJECTS = 16;
   var SCOPES = [
     { name: '硬體／週邊', rule: '有條碼機、盤點機、掃描器、標籤／印表機、Mifare 卡片',
-      list: ['蘭陽', '光寶', '友達', '外送飲料', '圖書', '中原', 'ExAddressPrint', 'LabelForge', 'ASMS'] },
-    { name: '網路／通訊', rule: '有 Wi-Fi 即時回傳、WinSock、Web Service、FTP／SFTP、TCP 9100、IIS／雲端部署',
-      list: ['蘭陽', '友達', 'ICOI', 'ExAddressPrint', 'DocumentUpload', 'LabelForge', 'ASMS'] },
+      list: ['蘭陽', '光寶', '友達', '外送飲料', '圖書', '中原', '上下貨盤點', 'ExAddressPrint', 'ASMS', '物流標籤', '加工標籤'] },
+    { name: '網路／通訊', rule: '有 Wi-Fi 即時回傳、WinSock／TCP、Web Service、FTP／SFTP、IIS／雲端部署',
+      list: ['蘭陽', '友達', 'ICOI', 'ExAddressPrint', 'DocumentUpload', 'ASMS'] },
     { name: '資料庫', rule: '有列出 SQL Server／SQLite／Access／Oracle／MariaDB',
-      list: ['亞克迪生', '蘭陽', '光寶', '友達', '圖書', '中原', 'RMA', '考勤', 'ExAddressPrint', 'DocumentUpload', 'LabelForge', 'ASMS'] },
+      list: ['亞克迪生', '蘭陽', '光寶', '友達', '圖書', '中原', 'RMA', '考勤', 'ExAddressPrint', 'DocumentUpload', 'ASMS', '物流標籤', '加工標籤'] },
     { name: '帳號與權限', rule: '有登入、帳號權限、角色權限或權限控管',
-      list: ['亞克迪生', '中原', '考勤', 'ExAddressPrint', 'DocumentUpload', 'ASMS'] }
+      list: ['亞克迪生', '中原', '考勤', 'ExAddressPrint', 'DocumentUpload', 'ASMS', '物流標籤', '加工標籤'] }
   ];
 
   /* =========================================================

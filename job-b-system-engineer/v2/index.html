@@ -22,6 +22,7 @@
         <a href="#reliability">穩定運行</a>
         <a href="#scope">維護範圍</a>
         <a href="#systems">代表系統</a>
+        <a href="#stages">各階段專案</a>
         <a href="#fit">職缺對照</a>
         <a href="#ai">AI 應用</a>
         <a href="#about">聯絡</a>
@@ -51,7 +52,7 @@
           </figcaption>
           <ul class="monitor__list" id="monitor">
             <li><i class="lamp" aria-hidden="true"></i><span class="m-name">交易一致性</span><span class="m-val">失敗整筆回滾</span><span class="m-st">正常</span></li>
-            <li><i class="lamp" aria-hidden="true"></i><span class="m-name">上傳驗證</span><span class="m-val">.tmp 驗證後改名</span><span class="m-st">正常</span></li>
+            <li><i class="lamp" aria-hidden="true"></i><span class="m-name">資料維護</span><span class="m-val">自動清除 3 個月前資料</span><span class="m-st">正常</span></li>
             <li><i class="lamp" aria-hidden="true"></i><span class="m-name">環境隔離</span><span class="m-val">測試區 → 正式區</span><span class="m-st">正常</span></li>
             <li><i class="lamp" aria-hidden="true"></i><span class="m-name">資料交換</span><span class="m-val">SFTP 定時同步</span><span class="m-st">正常</span></li>
             <li><i class="lamp" aria-hidden="true"></i><span class="m-name">伺服器</span><span class="m-val">IIS／Azure Linux</span><span class="m-st">正常</span></li>
@@ -63,7 +64,7 @@
       <!-- 數字卡：所有數字皆出自 content/facts.md -->
       <ul class="stats" aria-label="重點數字">
         <li><b>2</b><span>段任職各逾 3 年</span></li>
-        <li><b>14</b><span>個專案經驗</span></li>
+        <li><b>16</b><span>個專案經驗</span></li>
         <li><b>81</b><span>上稿系統 commits</span></li>
         <li><b>55</b><span>xUnit 測試方法</span></li>
       </ul>
@@ -103,14 +104,14 @@
       <!-- 每條流程：一般步驟 → 成功結果；下方為失敗時的處理。main.js 進場時依序亮起 -->
       <div class="flows" id="flows">
         <article class="flow">
-          <h3>上傳：先驗證再改名</h3>
-          <p class="flow__src">上稿系統・FTP／SFTP</p>
+          <h3>斷線：先存本機再補傳</h3>
+          <p class="flow__src">出入庫盤點系統・WinCE 盤點機</p>
           <ol class="flow__steps">
-            <li>傳成 <code>.tmp</code></li>
-            <li>逐檔驗證</li>
-            <li class="ok">通過才改名</li>
+            <li>Wi-Fi 斷線先存 SQLite</li>
+            <li>恢復連線後補傳</li>
+            <li class="ok">交易寫入 SQL Server</li>
           </ol>
-          <p class="flow__fail"><b>失敗</b>：不覆蓋正式檔</p>
+          <p class="flow__fail"><b>失敗</b>：整批回滾，不留半套資料</p>
         </article>
         <article class="flow">
           <h3>發佈：測試區 → 正式區</h3>
@@ -139,7 +140,7 @@
     <section id="scope" class="section" data-reveal>
       <p class="section__no">03</p>
       <h2>維護範圍</h2>
-      <p class="section__lead">14 個專案中，各面向有碰到的專案數（可重疊）。</p>
+      <p class="section__lead">16 個專案中，各面向有碰到的專案數（可重疊）。</p>
       <figure class="chart">
         <div class="rings" id="rings" aria-label="四個維護面向的專案數，詳細清單見下方表格"></div>
         <p class="chart__status" id="ring-status" aria-live="polite">移到圓環上可看專案清單。</p>
@@ -233,9 +234,68 @@
       </article>
     </section>
 
-    <!-- ===== 05：職缺對照（誠實說明） ===== -->
-    <section id="fit" class="section" data-reveal>
+    <!-- ===== 05：各階段專案（依 project 資料夾：接案時期／將軍條碼／伯茂事業） ===== -->
+    <section id="stages" class="section" data-reveal>
       <p class="section__no">05</p>
+      <h2>各階段專案</h2>
+      <p class="section__lead">依任職階段整理，著重上線後的維護與現場運作。</p>
+
+      <article class="system">
+        <header class="system__head">
+          <h3>接案｜物流標籤列印與揀貨系統</h3>
+          <p class="system__meta">醫療物流客戶・約 2020 – 2026 持續維護</p>
+        </header>
+        <ul class="list">
+          <li><b>作業</b>：匯入出貨、派車 Excel，依批號揀貨並列印標籤。</li>
+          <li><b>權限</b>：AD 網域登入；補印需管理者授權。</li>
+          <li><b>維護</b>：自動清除 3 個月前資料，避免資料庫膨脹。</li>
+        </ul>
+        <ul class="chips"><li>SQL Server</li><li>BarTender</li><li>AD</li><li>MSI 安裝</li></ul>
+      </article>
+
+      <article class="system">
+        <header class="system__head">
+          <h3>接案｜加工作業標籤與工時系統</h3>
+          <p class="system__meta">物流倉儲客戶・約 2018 – 2026 持續維護</p>
+        </header>
+        <ul class="list">
+          <li><b>需求</b>：與客戶開會，整理會議紀錄與疑問清單。</li>
+          <li><b>現場</b>：掃描器刷條碼，BarTender 預覽與列印箱貼。</li>
+          <li><b>管理</b>：員工帳號、權限設定、工時統計與報表。</li>
+        </ul>
+        <ul class="chips"><li>SQL Server</li><li>掃描器</li><li>BarTender</li><li>Crystal Reports</li></ul>
+      </article>
+
+      <article class="system">
+        <header class="system__head">
+          <h3>將軍條碼｜出入庫盤點系統</h3>
+          <p class="system__meta">製造業客戶・WinCE 盤點機＋電腦端</p>
+        </header>
+        <ul class="list">
+          <li><b>盤點機</b>：刷 QR Code，檢查碼防重複，Wi-Fi 寫入資料庫。</li>
+          <li><b>斷線</b>：先存 SQLite，恢復後以交易補傳。</li>
+          <li><b>接收程式</b>：TCP 接收盤點資料，交易完成後轉檔給客戶系統。</li>
+        </ul>
+        <ul class="chips"><li>WinCE</li><li>SQL Server</li><li>SQLite</li><li>TCP</li></ul>
+      </article>
+
+      <article class="system">
+        <header class="system__head">
+          <h3>伯茂事業｜校園卡錄碼、上下貨盤點</h3>
+          <p class="system__meta">約 2010 – 2011</p>
+        </header>
+        <ul class="list">
+          <li><b>校園卡</b>：讀卡機寫入學生證，Oracle 檢查版次與重複卡號。</li>
+          <li><b>改版</b>：配合新學號長度與新卡規格調整。</li>
+          <li><b>盤點機</b>：CipherLab 8000（C 語言）上貨／下貨盤點。</li>
+        </ul>
+        <ul class="chips"><li>Mifare</li><li>Oracle</li><li>CipherLab</li><li>C 語言</li></ul>
+      </article>
+    </section>
+
+    <!-- ===== 06：職缺對照（誠實說明） ===== -->
+    <section id="fit" class="section" data-reveal>
+      <p class="section__no">06</p>
       <h2>職缺要求對照</h2>
       <div class="table-scroll">
         <table class="fit">
@@ -248,7 +308,7 @@
             <tr><th scope="row">User 端問題</th><td><span class="tag tag--yes">符合</span></td>
               <td>客戶溝通、撰寫需求書、後續服務（將軍條碼）。</td></tr>
             <tr><th scope="row">網路相關</th><td><span class="tag tag--part">部分</span></td>
-              <td>Wi-Fi 盤點機、WinSock、FTP／SFTP、TCP 9100、IIS。</td></tr>
+              <td>Wi-Fi 盤點機、TCP 接收程式、FTP／SFTP、IIS。</td></tr>
             <tr><th scope="row">飯店網路</th><td><span class="tag tag--no">無經驗</span></td>
               <td>無飯店與網路設備管理實務，會加緊學習。</td></tr>
             <tr><th scope="row">專科以上</th><td><span class="tag tag--yes">符合</span></td>
@@ -260,7 +320,7 @@
 
     <!-- ===== V2 新增：AI 輔助開發 ===== -->
     <section id="ai" class="section" data-reveal>
-      <p class="section__no">06</p>
+      <p class="section__no">07</p>
       <h2>AI 輔助開發</h2>
       <p class="section__lead">以下 3 個專案皆使用 Claude 開發與改版。</p>
 
@@ -292,27 +352,31 @@
       <article class="system">
         <header class="system__head">
           <h3>LabelForge｜商用標籤設計與列印軟體</h3>
-          <p class="system__meta">純 AI 開發・開發中</p>
+          <p class="system__meta">完全由 AI 產生・開發中・不列入個人程式能力</p>
         </header>
+        <!-- LabelForge：只呈現「如何主導 AI 開發」，不當作個人技能證據 -->
         <ul class="list">
-          <li><b>開發方式</b>：從零開始以 AI 開發，目前尚未完成。</li>
+          <li><b>標註</b>：程式碼、測試與文件全部由 Claude 產生。</li>
+          <li><b>我的角色</b>：提出需求，提供條碼機與標籤列印實務知識。</li>
+          <li><b>推進方式</b>：分階段（0–12）下指令；方向不對就整段重做。</li>
+          <li><b>驗收</b>：要求先寫規格與決策紀錄，以自動化測試把關。</li>
           <li><b>合作</b>：已與條碼機業務聯絡，共同開發。</li>
         </ul>
       </article>
     </section>
 
-    <!-- ===== 07：經歷、學歷、聯絡 ===== -->
+    <!-- ===== 08：經歷、學歷、聯絡 ===== -->
     <section id="about" class="section" data-reveal>
-      <p class="section__no">07</p>
+      <p class="section__no">08</p>
       <h2>經歷與聯絡</h2>
       <div class="grid-2">
         <div class="card">
           <h3 class="card__title">工作經歷</h3>
           <ol class="history">
-            <li><time>近年</time><b>接案程式設計師</b>物流標籤列印、資料管理與報表</li>
+            <li><time>近年</time><b>接案程式設計師</b>物流標籤列印、揀貨、工時與報表</li>
             <li><time>（年份待補）</time><b>卡爾世達</b>軟體工程師・上稿系統</li>
-            <li><time>2014/11 – 2016/7</time><b>將軍條碼</b>程式設計師</li>
-            <li><time>2009/5 – 2012/12</time><b>伯茂事業</b>程式設計師</li>
+            <li><time>2014/11 – 2016/7</time><b>將軍條碼</b>程式設計師・出入庫盤點系統</li>
+            <li><time>2009/5 – 2012/12</time><b>伯茂事業</b>程式設計師・校園卡錄碼、盤點機</li>
             <li><time>2005/3 – 2008/8</time><b>碩良科技</b>測試工程師</li>
           </ol>
         </div>

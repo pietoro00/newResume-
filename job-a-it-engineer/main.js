@@ -37,20 +37,21 @@
      資料（出自 content/facts.md）
      ========================================================= */
 
-  // 拓樸圖節點：x、y 為方塊中心；exp 為實際經驗（facts 1.2、2.3、5.4、5.5）
+  // 拓樸圖節點：x、y 為方塊中心；exp 為實際經驗（facts 1.2、5.4、5.5、5.6）
+  // 註：LabelForge 完全由 AI 產生，不作為經驗來源
   var NODES = [
     { id: 'scanner', x: 100, y: 70, icon: '📷', name: '掃描器', sub: '序列埠',
-      conn: '序列埠接工作站', exp: '以 SerialPort 讀取掃描器，解析 GS1 條碼（接案 ASMS）' },
+      conn: '序列埠接工作站', exp: '以 SerialPort 讀取掃描器：解析 GS1 條碼（ASMS）、加工作業刷條碼（接案）' },
     { id: 'pc', x: 100, y: 200, icon: '🖥️', name: '工作站', sub: 'Windows',
-      conn: '有線網路', exp: 'Windows 管理與維護；MSI 安裝程式、設定檔；軟體支援 Windows 11／10 LTSC' },
+      conn: '有線網路', exp: 'Windows 管理與維護；MSI 安裝程式、ini 設定檔；AD 網域帳號登入' },
     { id: 'handheld', x: 100, y: 330, icon: '📟', name: '盤點機', sub: 'Wi-Fi 回傳',
-      conn: 'Wi-Fi', exp: 'CipherLab 盤點機（C 語言）、WinCE 盤點機程式；盤點資料 Wi-Fi 即時回傳' },
+      conn: 'Wi-Fi', exp: 'CipherLab 盤點機（C 語言）、WinCE 盤點機；Wi-Fi 寫入 SQL Server，斷線先存 SQLite 再補傳' },
     { id: 'switch', x: 365, y: 200, icon: '🔀', name: '交換器／AP', sub: 'TCP/IP',
-      conn: 'TCP/IP', exp: 'WinSock 網路通訊，盤點資料即時傳回伺服器' },
+      conn: 'TCP/IP', exp: 'WinSock／TCP 接收程式：盤點資料傳回伺服器，交易完成後轉檔' },
     { id: 'server', x: 595, y: 80, icon: '🗄️', name: '伺服器', sub: 'IIS・SQL Server',
       conn: '有線網路', exp: 'IIS 安裝設定（Windows 2000／2003 Server）、IIS 部署與 500.30 排除；SQL Server' },
-    { id: 'printer', x: 595, y: 320, icon: '🖨️', name: '標籤印表機', sub: 'TCP 9100',
-      conn: 'TCP 9100', exp: 'TSC、Zebra 條碼機；BarTender 列印；ZPL／TSPL 直接列印，逾時重試、斷線不重送' },
+    { id: 'printer', x: 595, y: 320, icon: '🖨️', name: '標籤印表機', sub: 'TSC・Zebra',
+      conn: '印表機佇列', exp: 'TSC、Zebra 條碼機；BarTender 預覽、列印與補印；TSC 自動列印常駐程式' },
     { id: 'cloud', x: 820, y: 200, icon: '☁️', name: '外部系統', sub: 'SFTP・Azure',
       conn: 'SFTP／網際網路', exp: '背景服務以 SFTP 與客戶系統定時交換資料；兩個 Web 系統部署到 Azure Linux' }
   ];
@@ -62,7 +63,7 @@
     ['pc', 'switch', 'wire', '有線'],
     ['handheld', 'switch', 'wifi', 'Wi-Fi'],
     ['switch', 'server', 'wire', 'SQL／HTTP'],
-    ['switch', 'printer', 'wire', 'TCP 9100'],
+    ['switch', 'printer', 'wire', '列印'],
     ['server', 'cloud', 'wifi', 'SFTP']
   ];
 
@@ -79,12 +80,12 @@
     label: {
       steps: ['電源、碳帶與標籤紙、感測器校正', '驅動與印表機語言（ZPL／TSPL）是否相符',
         'ping 印表機 IP、9100 埠能否連線', 'BarTender 範本欄位、程式記錄檔'],
-      exp: 'TSC、Zebra 條碼機；BarTender 列印；TCP 9100 網路列印。'
+      exp: 'TSC、Zebra 條碼機；BarTender 列印與補印；TSC 自動列印常駐程式。'
     },
     scanner: {
       steps: ['電量、底座與傳輸線', '傳輸程式、通訊埠設定',
         'Wi-Fi 訊號、IP 位址設定', '伺服器接收程式、資料庫寫入'],
-      exp: 'CipherLab、WinCE 盤點機程式；WinSock 通訊、Wi-Fi 即時回傳。'
+      exp: 'CipherLab、WinCE 盤點機程式；TCP 接收程式、Wi-Fi 回傳與斷線補傳。'
     },
     web: {
       steps: ['伺服器磁碟空間、記憶體', '.NET 執行環境是否安裝正確',

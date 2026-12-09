@@ -23,6 +23,7 @@
         <a href="#troubleshoot">排除流程</a>
         <a href="#fit">職缺對照</a>
         <a href="#cases">代表案例</a>
+        <a href="#stages">各階段專案</a>
         <a href="#ai">AI 應用</a>
         <a href="#about">聯絡</a>
       </nav>
@@ -52,9 +53,9 @@
           <ul class="board__list" id="board">
             <li class="ticket">
               <span class="ticket__id">#01</span>
-              <span class="ticket__title">標籤印表機網路列印</span>
+              <span class="ticket__title">盤點機斷線資料遺失</span>
               <span class="state" data-state="done"><span>已解決</span></span>
-              <span class="ticket__fix">TCP 9100 直送 ZPL／TSPL，逾時重試</span>
+              <span class="ticket__fix">斷線先存本機 SQLite，恢復後交易補傳</span>
             </li>
             <li class="ticket">
               <span class="ticket__id">#02</span>
@@ -76,9 +77,9 @@
       <!-- 數字卡：所有數字皆出自 content/facts.md（5.2、5.3） -->
       <ul class="stats" aria-label="重點數字">
         <li><b>2</b><span>段任職各逾 3 年</span></li>
-        <li><b>14</b><span>個專案經驗</span></li>
-        <li><b>9</b><span>個專案含硬體週邊</span></li>
-        <li><b>7</b><span>個專案含網路通訊</span></li>
+        <li><b>16</b><span>個專案經驗</span></li>
+        <li><b>11</b><span>個專案含硬體週邊</span></li>
+        <li><b>6</b><span>個專案含網路通訊</span></li>
       </ul>
     </section>
 
@@ -114,7 +115,7 @@
           <ul class="list">
             <li>TCP/IP、WinSock 通訊</li>
             <li>盤點機 Wi-Fi 即時回傳</li>
-            <li>網路印表機 TCP 9100</li>
+            <li>TCP 接收程式、斷線補傳</li>
             <li>FTP／SFTP 定時交換</li>
           </ul>
         </article>
@@ -175,7 +176,7 @@
         <li class="step"><span class="step__layer">3 網路</span><p class="step__check">ping 印表機 IP、9100 埠能否連線</p></li>
         <li class="step"><span class="step__layer">4 應用程式</span><p class="step__check">BarTender 範本欄位、程式記錄檔</p></li>
       </ol>
-      <p class="exp" id="steps-exp"><b>相關經驗</b>：TSC、Zebra 條碼機；BarTender 列印；TCP 9100 網路列印。</p>
+      <p class="exp" id="steps-exp"><b>相關經驗</b>：TSC、Zebra 條碼機；BarTender 列印與補印；TSC 自動列印常駐程式。</p>
     </section>
 
     <!-- ===== 04：職缺要求對照（打勾動畫） ===== -->
@@ -195,7 +196,7 @@
           <span class="ev">IIS 部署、MSI 安裝程式、設定檔</span></li>
         <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
           <span class="req">TCP/IP 網路</span><span class="tag tag--yes">符合</span>
-          <span class="ev">WinSock、Wi-Fi 回傳、TCP 9100、SFTP</span></li>
+          <span class="ev">WinSock／TCP、Wi-Fi 回傳、SFTP</span></li>
         <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
           <span class="req">使用者問題、溝通</span><span class="tag tag--yes">符合</span>
           <span class="ev">客戶溝通、需求書、後續服務</span></li>
@@ -210,7 +211,7 @@
           <span class="ev">兩個 Web 系統部署到 Azure Linux</span></li>
         <li class="is-part"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7.5 13h-15z"/></svg>
           <span class="req">Win10／11、Office</span><span class="tag tag--part">部分</span>
-          <span class="ev">軟體支援 Win 11／10；做過 Excel 匯入匯出</span></li>
+          <span class="ev">做過 Excel 匯入匯出與報表</span></li>
       </ul>
     </section>
 
@@ -234,22 +235,6 @@
           <li><b>維運</b>：自製自動更新啟動器，從 IIS 下載新版。</li>
         </ul>
         <ul class="chips"><li>掃描器</li><li>BarTender</li><li>IIS</li><li>SFTP</li><li>SQL Server</li></ul>
-      </article>
-
-      <!-- 任職期間的條碼設備經驗 -->
-      <article class="case">
-        <header class="case__head">
-          <span class="case__badge">任職</span>
-          <h3>條碼設備整合（伯茂事業、將軍條碼）</h3>
-          <p class="case__meta">盤點機、條碼機、讀卡機的程式與現場支援</p>
-        </header>
-        <ul class="list">
-          <li><b>盤點機</b>：CipherLab（C 語言）、WinCE 盤點機程式。</li>
-          <li><b>條碼機</b>：TSC、Zebra 等各廠牌列印。</li>
-          <li><b>讀卡</b>：Mifare（悠遊卡）讀寫卡。</li>
-          <li><b>網路</b>：WinSock 通訊，盤點資料 Wi-Fi 即時回傳。</li>
-          <li><b>服務</b>：客戶溝通、需求書、測試與後續服務。</li>
-        </ul>
       </article>
 
       <!-- ExAddressPrint -->
@@ -282,41 +267,89 @@
         </div>
       </article>
 
-      <!-- 加分：能自己寫工具 -->
+      <!-- 加分：能自己寫工具（皆取自 project 資料夾的實際程式與規格書；LabelForge 為 AI 產生，不列入） -->
       <article class="case case--bonus">
         <header class="case__head">
           <span class="case__badge">加分</span>
           <h3>能自己寫工具解決問題</h3>
-          <p class="case__meta">LabelForge 標籤軟體・C# / .NET 10</p>
+          <p class="case__meta">現場遇到的麻煩，寫成小工具處理</p>
         </header>
         <ul class="list">
-          <li><b>印表機</b>：自製條碼，直接送 ZPL／TSPL 指令。</li>
-          <li><b>網路列印</b>：TCP 9100 傳送，逾時重試、斷線不重送。</li>
-          <li><b>安裝</b>：MSI 安裝程式，支援 Windows 11／10 LTSC。</li>
+          <li><b>自動列印</b>：常駐程式每秒檢查資料夾，依檔名印 TSC 貼紙。</li>
+          <li><b>連線設定</b>：資料庫連線設定小工具，現場不用改程式。</li>
+          <li><b>資料清理</b>：一鍵清除 3 個月前資料與 Excel 備份。</li>
+          <li><b>印表機</b>：程式內直接開啟列印佇列視窗，快速排查卡單。</li>
         </ul>
-        <!-- shots--rev：視覺上讓寬的預覽圖排在前面 -->
-        <div class="shots shots--wn shots--rev">
-          <figure class="shot">
-            <a href="../../assets/screenshots/labelforge/print-dialog.png" target="_blank" rel="noopener">
-              <img src="../../assets/screenshots/labelforge/print-dialog.png" width="795" height="658" loading="lazy"
-                   alt="LabelForge 列印對話框：顯示印表機驅動、DPI、連接埠，可新增網路印表機，並設定標籤內容有問題時的處理方式">
-            </a>
-            <figcaption>列印設定：驅動、連接埠、網路印表機</figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="../../assets/screenshots/labelforge/print-preview.png" target="_blank" rel="noopener">
-              <img src="../../assets/screenshots/labelforge/print-preview.png" width="1497" height="770" loading="lazy"
-                   alt="LabelForge 列印預覽畫面，顯示含條碼的標籤">
-            </a>
-            <figcaption>列印預覽：印之前先確認</figcaption>
-          </figure>
-        </div>
+      </article>
+    </section>
+
+    <!-- ===== 06：各階段專案（依 project 資料夾：接案時期／將軍條碼／伯茂事業） ===== -->
+    <section id="stages" class="section" data-reveal>
+      <p class="section__no">06</p>
+      <h2>各階段專案</h2>
+      <p class="section__lead">依任職階段整理，著重設備、網路與現場支援。</p>
+
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">接案</span>
+          <h3>物流標籤列印與揀貨系統</h3>
+          <p class="case__meta">醫療物流客戶・約 2020 – 2026</p>
+        </header>
+        <ul class="list">
+          <li><b>標籤</b>：依批號揀貨，BarTender 列印物流與疫苗標籤。</li>
+          <li><b>帳號</b>：AD 網域登入；補印需管理者授權。</li>
+          <li><b>安裝</b>：MSI 安裝程式部署到現場電腦。</li>
+        </ul>
+        <ul class="chips"><li>BarTender</li><li>AD</li><li>SQL Server</li><li>Excel</li></ul>
+      </article>
+
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">接案</span>
+          <h3>加工作業標籤與工時系統</h3>
+          <p class="case__meta">物流倉儲客戶・約 2018 – 2026</p>
+        </header>
+        <ul class="list">
+          <li><b>需求</b>：與客戶開會，整理會議紀錄與疑問清單。</li>
+          <li><b>設備</b>：COM 埠掃描器刷條碼，自動偵測可用連接埠。</li>
+          <li><b>列印</b>：BarTender 預覽、列印箱貼與補印。</li>
+        </ul>
+        <ul class="chips"><li>掃描器</li><li>BarTender</li><li>Crystal Reports</li><li>SQL Server</li></ul>
+      </article>
+
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">將軍條碼</span>
+          <h3>出入庫盤點系統</h3>
+          <p class="case__meta">製造業客戶・WinCE 盤點機＋電腦端</p>
+        </header>
+        <ul class="list">
+          <li><b>盤點機</b>：刷 QR Code，檢查碼防重複，震動＋聲音提示。</li>
+          <li><b>網路</b>：Wi-Fi 寫入資料庫；斷線先存本機再補傳。</li>
+          <li><b>接收程式</b>：TCP 接收盤點資料，轉檔給客戶系統。</li>
+          <li><b>需求</b>：撰寫需求書與入庫、出庫、盤點流程圖。</li>
+        </ul>
+        <ul class="chips"><li>WinCE</li><li>Wi-Fi</li><li>TCP</li><li>SQL Server</li></ul>
+      </article>
+
+      <article class="case">
+        <header class="case__head">
+          <span class="case__badge">伯茂事業</span>
+          <h3>校園卡錄碼、上下貨盤點</h3>
+          <p class="case__meta">約 2010 – 2011・讀卡機、盤點機、條碼機</p>
+        </header>
+        <ul class="list">
+          <li><b>讀卡機</b>：兩款讀卡機寫入學生與教職員卡（Mifare）。</li>
+          <li><b>盤點機</b>：CipherLab 8000（C 語言）上貨／下貨盤點。</li>
+          <li><b>條碼機</b>：TSC 熱轉印，自動列印裁切與包裝貼紙。</li>
+        </ul>
+        <ul class="chips"><li>Mifare</li><li>CipherLab</li><li>TSC</li><li>Oracle</li></ul>
       </article>
     </section>
 
     <!-- ===== V2 新增：AI 輔助開發 ===== -->
     <section id="ai" class="section" data-reveal>
-      <p class="section__no">06</p>
+      <p class="section__no">07</p>
       <h2>AI 輔助開發</h2>
       <p class="section__lead">以下 3 個專案皆使用 Claude 開發與改版。</p>
 
@@ -351,27 +384,31 @@
         <header class="case__head">
           <span class="case__badge">AI</span>
           <h3>LabelForge｜商用標籤設計與列印軟體</h3>
-          <p class="case__meta">純 AI 開發・開發中</p>
+          <p class="case__meta">完全由 AI 產生・開發中・不列入個人程式能力</p>
         </header>
+        <!-- LabelForge：只呈現「如何主導 AI 開發」，不當作個人技能證據 -->
         <ul class="list">
-          <li><b>開發方式</b>：從零開始以 AI 開發，目前尚未完成。</li>
+          <li><b>標註</b>：程式碼、測試與文件全部由 Claude 產生。</li>
+          <li><b>我的角色</b>：提出需求，提供條碼機與標籤列印實務知識。</li>
+          <li><b>推進方式</b>：分階段（0–12）下指令；方向不對就整段重做。</li>
+          <li><b>驗收</b>：要求先寫規格與決策紀錄，以自動化測試把關。</li>
           <li><b>合作</b>：已與條碼機業務聯絡，共同開發。</li>
         </ul>
       </article>
     </section>
 
-    <!-- ===== 07：經歷、學歷、聯絡 ===== -->
+    <!-- ===== 08：經歷、學歷、聯絡 ===== -->
     <section id="about" class="section" data-reveal>
-      <p class="section__no">07</p>
+      <p class="section__no">08</p>
       <h2>經歷與聯絡</h2>
       <div class="grid-2">
         <div class="card">
           <h3 class="card__title">工作經歷</h3>
           <ol class="history">
-            <li><time>近年</time><b>接案程式設計師</b>物流標籤列印、資料管理與報表</li>
+            <li><time>近年</time><b>接案程式設計師</b>物流標籤列印、掃描器、報表</li>
             <li><time>（年份待補）</time><b>卡爾世達</b>軟體工程師・上稿系統</li>
-            <li><time>2014/11 – 2016/7</time><b>將軍條碼</b>WinCE 盤點機、客戶服務</li>
-            <li><time>2009/5 – 2012/12</time><b>伯茂事業</b>盤點機、條碼機、讀卡</li>
+            <li><time>2014/11 – 2016/7</time><b>將軍條碼</b>WinCE 盤點機、Wi-Fi 回傳、客戶服務</li>
+            <li><time>2009/5 – 2012/12</time><b>伯茂事業</b>盤點機、條碼機、讀卡機</li>
             <li><time>2005/3 – 2008/8</time><b>碩良科技</b>測試工程師</li>
           </ol>
         </div>
