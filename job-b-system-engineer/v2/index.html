@@ -238,7 +238,7 @@
     <section id="stages" class="section" data-reveal>
       <p class="section__no">05</p>
       <h2>各階段專案</h2>
-      <p class="section__lead">依任職階段整理，著重上線後的維護與現場運作。</p>
+      <p class="section__lead">依任職階段整理（新到舊），著重上線後的維護、需求文件與現場運作。</p>
 
       <article class="system">
         <header class="system__head">
@@ -266,30 +266,65 @@
         <ul class="chips"><li>SQL Server</li><li>掃描器</li><li>BarTender</li><li>Crystal Reports</li></ul>
       </article>
 
+      <!-- 卡爾世達的上稿系統已列在 04 代表系統，這裡不重複 -->
+      <!-- 將軍條碼：需求書與 5 張流程圖（2015） -->
       <article class="system">
         <header class="system__head">
           <h3>將軍條碼｜出入庫盤點系統</h3>
-          <p class="system__meta">製造業客戶・WinCE 盤點機＋電腦端</p>
+          <p class="system__meta">製造業客戶・2014 – 2016・WinCE 盤點機＋電腦端</p>
         </header>
         <ul class="list">
-          <li><b>盤點機</b>：刷 QR Code，檢查碼防重複，Wi-Fi 寫入資料庫。</li>
+          <li><b>需求</b>：撰寫需求書與入庫、出庫、盤點、匯入、匯出 5 張流程圖，列出待客戶確認事項。</li>
+          <li><b>防錯</b>：檢查碼防重複；出庫超出該車次出貨數量即警示。</li>
           <li><b>斷線</b>：先存 SQLite，恢復後以交易補傳。</li>
-          <li><b>接收程式</b>：TCP 接收盤點資料，交易完成後轉檔給客戶系統。</li>
+          <li><b>接收程式</b>：TCP 接收盤點資料，交易完成後轉成 ERP 交換格式。</li>
+          <li><b>服務</b>：客戶溝通、軟體測試與後續服務。</li>
         </ul>
-        <ul class="chips"><li>WinCE</li><li>SQL Server</li><li>SQLite</li><li>TCP</li></ul>
+        <ul class="chips"><li>WinCE</li><li>SQL Server</li><li>SQLite</li><li>TCP</li><li>Visio</li></ul>
+      </article>
+
+      <!-- 伯茂事業：Mifare 即悠遊卡同類型的非接觸式卡片，列為重點 -->
+      <article class="system">
+        <header class="system__head">
+          <h3>伯茂事業｜悠遊卡（Mifare）學生證錄碼</h3>
+          <p class="system__meta">大學客戶・2011（2014 再次改版）</p>
+        </header>
+        <ul class="list">
+          <li><b>卡片</b>：Mifare 非接觸式卡片（與悠遊卡同類型），驗證扇區金鑰後讀寫。</li>
+          <li><b>判斷</b>：區分新／舊卡、悠遊卡／一般校園卡，Oracle 檢查重複卡號。</li>
+          <li><b>改版</b>：配合新學號長度（8–15 碼）與新卡規格調整。</li>
+          <li><b>需求</b>：彙整客戶需求，列出疑問逐條確認。</li>
+        </ul>
+        <ul class="chips"><li>Mifare</li><li>悠遊卡</li><li>讀卡機</li><li>Oracle</li></ul>
       </article>
 
       <article class="system">
         <header class="system__head">
-          <h3>伯茂事業｜校園卡錄碼、上下貨盤點</h3>
-          <p class="system__meta">約 2010 – 2011</p>
+          <h3>伯茂事業｜上下貨盤點與自動列印</h3>
+          <p class="system__meta">2009 – 2012・盤點機、條碼機</p>
         </header>
         <ul class="list">
-          <li><b>校園卡</b>：讀卡機寫入學生證，Oracle 檢查版次與重複卡號。</li>
-          <li><b>改版</b>：配合新學號長度與新卡規格調整。</li>
-          <li><b>盤點機</b>：CipherLab 8000（C 語言）上貨／下貨盤點。</li>
+          <li><b>盤點機</b>：CipherLab 8000（C 語言），依出貨單號比對應盤數量。</li>
+          <li><b>條碼機</b>：TSC 熱轉印，自動列印裁切與包裝貼紙。</li>
+          <li><b>規格書</b>：撰寫標籤列印與上下貨盤點規格書。</li>
+          <li><b>內部系統</b>：RMA 維修管理網站，列印維修單。</li>
+          <li><b>展場</b>：每年到 COMPUTEX 會場支援資訊工作。</li>
         </ul>
-        <ul class="chips"><li>Mifare</li><li>Oracle</li><li>CipherLab</li><li>C 語言</li></ul>
+        <ul class="chips"><li>CipherLab</li><li>TSC</li><li>Zebra</li><li>ASP.NET</li></ul>
+      </article>
+
+      <article class="system">
+        <header class="system__head">
+          <h3>碩良科技｜測試工程師</h3>
+          <p class="system__meta">2005 – 2008・約 3 年 5 個月</p>
+        </header>
+        <ul class="list">
+          <li><b>測試</b>：負責軟體測試。</li>
+          <li><b>溝通</b>：與中國團隊溝通協調。</li>
+          <li><b>開發</b>：接單撰寫 ASP.NET 網站與視窗程式。</li>
+          <li><b>展場</b>：每年到 COMPUTEX 會場支援資訊工作。</li>
+        </ul>
+        <ul class="chips"><li>軟體測試</li><li>跨團隊溝通</li><li>ASP.NET</li></ul>
       </article>
     </section>
 
@@ -376,7 +411,7 @@
             <li><time>約 2020 – 2026</time><b>接案程式設計師</b>物流標籤列印、揀貨、工時與報表</li>
             <li><time>約 2 年</time><b>卡爾世達</b>軟體工程師・上稿系統</li>
             <li><time>2014/11 – 2016/7</time><b>將軍條碼</b>程式設計師・出入庫盤點系統</li>
-            <li><time>2009/5 – 2012/12</time><b>伯茂事業</b>程式設計師・校園卡錄碼、盤點機</li>
+            <li><time>2009/5 – 2012/12</time><b>伯茂事業</b>程式設計師・悠遊卡（Mifare）學生證、盤點機</li>
             <li><time>2005/3 – 2008/8</time><b>碩良科技</b>測試工程師</li>
           </ol>
         </div>

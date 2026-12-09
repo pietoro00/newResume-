@@ -146,17 +146,35 @@
             <li><b>報表</b>：Crystal Reports、Excel 匯出。</li>
           </ul>
         </article>
+      </div>
 
+      <!-- 卡爾世達：DocumentUpload 原版（手工）功能；依時間排在接案與將軍條碼之間 -->
+      <article class="card project project--wide">
+        <header class="project__head">
+          <h3>上稿系統（DocumentUpload 原版）</h3>
+          <p class="project__sub">卡爾世達・約 2 年・WinForms（.NET Framework 4.6）＋MariaDB</p>
+        </header>
+        <ul class="list list--2">
+          <li><b>文件分析</b>：解析 Word 維修資料，寫入 MariaDB。</li>
+          <li><b>線路圖</b>：製作與分析各廠牌汽車線路圖並上傳。</li>
+          <li><b>環境隔離</b>：測試區驗證後，才同步到正式區。</li>
+          <li><b>傳輸</b>：FTP 上傳到測試與正式環境。</li>
+        </ul>
+      </article>
+
+      <!-- 任職期間（將軍條碼、伯茂事業、碩良科技） -->
+      <div class="grid-2">
         <!-- 將軍條碼：蘭陽（jummping 資料夾） -->
         <article class="card project">
           <header class="project__head">
             <h3>出入庫盤點系統</h3>
-            <p class="project__sub">將軍條碼・製造業客戶・2015</p>
+            <p class="project__sub">將軍條碼・製造業客戶・2014 – 2016</p>
           </header>
           <ul class="chips chips--sm">
-            <li>.NET CF（WinCE）</li><li>SQL Server</li><li>SQLite</li><li>TCP Socket</li>
+            <li>.NET CF（WinCE）</li><li>SQL Server</li><li>SQLite</li><li>TCP Socket</li><li>Visio</li>
           </ul>
           <ul class="list">
+            <li><b>需求</b>：需求書＋5 張流程圖（見 03）。</li>
             <li><b>盤點機</b>：刷 QR Code，檢查碼防重複。</li>
             <li><b>回傳</b>：Wi-Fi 寫入 SQL Server，斷線先存 SQLite。</li>
             <li><b>補傳</b>：恢復連線後以交易補傳，失敗整批回滾。</li>
@@ -164,37 +182,54 @@
           </ul>
         </article>
 
-        <!-- 伯茂事業：posmart 資料夾 -->
+        <!-- 伯茂事業：posmart 資料夾；Mifare 即悠遊卡同類型的非接觸式卡片，列為重點 -->
         <article class="card project">
           <header class="project__head">
-            <h3>校園卡錄碼／上下貨盤點</h3>
-            <p class="project__sub">伯茂事業・約 2010 – 2011</p>
+            <h3>悠遊卡（Mifare）學生證錄碼</h3>
+            <p class="project__sub">伯茂事業・大學客戶・2011</p>
           </header>
           <ul class="chips chips--sm">
-            <li>C#</li><li>Oracle</li><li>Mifare</li><li>C 語言</li><li>CipherLab 8000</li>
+            <li>C#</li><li>Mifare</li><li>悠遊卡</li><li>Oracle</li>
           </ul>
           <ul class="list">
-            <li><b>校園卡</b>：讀卡機驗證扇區金鑰，寫入學生證。</li>
+            <li><b>卡片</b>：Mifare（與悠遊卡同類型），驗證扇區金鑰後讀寫。</li>
+            <li><b>判斷</b>：區分新／舊卡、悠遊卡／一般校園卡。</li>
             <li><b>資料</b>：Oracle；版次檢查、防重複卡號。</li>
-            <li><b>盤點機</b>：C 語言寫上貨／下貨盤點。</li>
+            <li><b>改版</b>：配合新學號長度（8–15 碼）調整。</li>
+          </ul>
+        </article>
+
+        <article class="card project">
+          <header class="project__head">
+            <h3>上下貨盤點與自動列印</h3>
+            <p class="project__sub">伯茂事業・2009 – 2012</p>
+          </header>
+          <ul class="chips chips--sm">
+            <li>C 語言</li><li>CipherLab 8000</li><li>TSC</li><li>ASP.NET</li>
+          </ul>
+          <ul class="list">
+            <li><b>盤點機</b>：C 語言寫上貨／下貨盤點，比對應盤數量。</li>
+            <li><b>列印</b>：TSC 熱轉印，自動列印裁切與包裝貼紙。</li>
             <li><b>規格</b>：撰寫標籤列印與盤點規格書。</li>
+            <li><b>內部系統</b>：RMA 維修管理網站（ASP.NET＋SQL Server）。</li>
+          </ul>
+        </article>
+
+        <article class="card project">
+          <header class="project__head">
+            <h3>測試工程師</h3>
+            <p class="project__sub">碩良科技・2005 – 2008</p>
+          </header>
+          <ul class="chips chips--sm">
+            <li>軟體測試</li><li>ASP.NET</li><li>WinForms</li>
+          </ul>
+          <ul class="list">
+            <li><b>測試</b>：負責軟體測試。</li>
+            <li><b>溝通</b>：與中國團隊溝通協調。</li>
+            <li><b>開發</b>：接單撰寫 ASP.NET 網站與視窗程式。</li>
           </ul>
         </article>
       </div>
-
-      <!-- 卡爾世達：DocumentUpload 原版（手工）功能 -->
-      <article class="card project project--wide">
-        <header class="project__head">
-          <h3>上稿系統（DocumentUpload 原版）</h3>
-          <p class="project__sub">卡爾世達・約 2 年・WinForms（.NET Framework 4.6）＋MariaDB</p>
-        </header>
-        <ul class="list list--2">
-          <li><b>資料處理</b>：分析 Word 維修資料，寫入 MariaDB。</li>
-          <li><b>線路圖</b>：製作與分析各廠牌汽車線路圖並上傳。</li>
-          <li><b>環境隔離</b>：測試區驗證後，才同步到正式區。</li>
-          <li><b>傳輸</b>：FTP 上傳到測試與正式環境。</li>
-        </ul>
-      </article>
     </section>
 
     <!-- ===== 03：需求與設計文件（實際撰寫過的文件） ===== -->
@@ -202,10 +237,18 @@
       <h2><span class="tok-cmt">// 03</span> 需求與設計文件</h2>
       <p class="section__lead">每個案子都先把需求寫清楚、有疑問就列出來和客戶確認。</p>
       <ol class="gitlog">
-        <li><code class="tok-fn">2011 校園卡</code> <span>需求彙整：逐條回覆客戶需求，列出待確認的規則</span></li>
+        <!-- 內容取自 project 資料夾的需求文件；2015、2018 的 Visio 流程圖以 LibreOffice 轉檔後判讀 -->
+        <li><code class="tok-fn">2011 校園卡</code> <span>需求彙整：逐條回覆客戶需求，另列疑問清單與設計筆記</span></li>
         <li><code class="tok-fn">2011 上下貨盤點</code> <span>規格書：流程圖、操作畫面、紀錄檔欄位結構</span></li>
         <li><code class="tok-fn">2015 出入庫盤點</code> <span>需求書 V1.0＋入庫、出庫、匯入、匯出、盤點 5 張流程圖</span></li>
-        <li><code class="tok-fn">2018 加工作業</code> <span>會議紀錄、疑問清單、進度與開發日誌</span></li>
+        <li><code class="tok-fn">　└ 流程</code> <span>刷條碼 → 檢查碼判斷重複 → 存檔／修改／不存檔三種分支</span></li>
+        <li><code class="tok-fn">　└ 防錯</code> <span>出庫時同車次同品號累計，超出出貨數量要再確認</span></li>
+        <li><code class="tok-fn">　└ 畫面</code> <span>盤點機欄位依重要性排序，和客戶逐項討論</span></li>
+        <li><code class="tok-fn">　└ 待確認</code> <span>資料保存多久、重複匯入是否覆蓋、匯出後是否清空</span></li>
+        <li><code class="tok-fn">　└ 匯出</code> <span>TXT（ERP 交換格式）與 Excel（另存原始刷取資料）</span></li>
+        <li><code class="tok-fn">2018 加工作業</code> <span>會議紀錄、疑問清單、進度與開發日誌、資料表規格</span></li>
+        <li><code class="tok-fn">　└ 流程圖</code> <span>交易鎖定 → 超過應出數量就回滾 → 更新數量與工時紀錄後提交</span></li>
+        <li><code class="tok-fn">約 2019 上稿</code> <span>文件分析：解析 Word 維修資料的格式，轉成資料庫欄位</span></li>
         <li><code class="tok-fn">ASMS</code> <span>需求會議紀錄、報價單、修改清單</span></li>
       </ol>
     </section>
@@ -349,7 +392,7 @@
             <li><time>約 2020 – 2026</time><b>接案程式設計師</b>ABP、WinForms 標籤列印、SQL 報表</li>
             <li><time>約 2 年</time><b>卡爾世達</b>軟體工程師・上稿系統</li>
             <li><time>2014/11 – 2016/7</time><b>將軍條碼</b>程式設計師・出入庫盤點系統</li>
-            <li><time>2009/5 – 2012/12</time><b>伯茂事業</b>程式設計師・校園卡錄碼、盤點機</li>
+            <li><time>2009/5 – 2012/12</time><b>伯茂事業</b>程式設計師・悠遊卡（Mifare）學生證、盤點機</li>
             <li><time>2005/3 – 2008/8</time><b>碩良科技</b>測試工程師</li>
           </ol>
         </div>
