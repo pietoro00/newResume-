@@ -95,7 +95,7 @@
           <ul class="list">
             <li><b>現場端</b>：WinForms 掃描序號、BarTender 列印、GS1 解析。</li>
             <li><b>背景服務</b>：Worker Service 以 SFTP 定時交換客戶資料。</li>
-            <li><b>效能</b>：更新資料庫統計資料，改善序號查詢速度。</li>
+            <li><b>維護</b>：啟用 SQL Server Agent，排程索引重整、記錄檔與差異備份，查詢變慢不再發生。</li>
             <li><b>維運</b>：IIS 部署、自製自動更新啟動器。</li>
           </ul>
         </div>
@@ -318,7 +318,7 @@
             <tr>
               <th scope="row">SQL Server／SQL</th>
               <td data-v="full"></td><td data-v="full"></td><td data-v="full"></td><td data-v="part"></td>
-              <td>交易與回滾、EF Core、統計更新、Oracle</td>
+              <td>交易與回滾、EF Core、Agent 排程維護、Oracle</td>
             </tr>
             <tr>
               <th scope="row">單元測試</th>

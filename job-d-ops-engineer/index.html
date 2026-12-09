@@ -72,7 +72,7 @@
               <span class="ticket__id">#03</span>
               <span class="ticket__title">系統查詢變慢</span>
               <span class="state" data-state="done"><span>已解決</span></span>
-              <span class="ticket__fix">更新資料庫統計資料，改善查詢速度</span>
+              <span class="ticket__fix">啟用 SQL Server Agent 排程維護，之後未再發生</span>
             </li>
           </ul>
           <p class="board__note">工單內容取自實際處理過的問題類型。</p>
@@ -149,7 +149,7 @@
           <h3 class="card__title">MS SQL Server</h3>
           <ul class="list">
             <li><b>交易</b>：刷入／回沖在同一交易，失敗整筆回滾。</li>
-            <li><b>效能</b>：更新統計資料，改善出貨查詢速度。</li>
+            <li><b>維護</b>：啟用 SQL Server Agent，定期執行索引重整、統計資料更新、記錄檔與差異備份；之後客戶未再發生查詢變慢。</li>
             <li><b>比對</b>：匯入 Excel 時與資料庫比對，移除多餘資料。</li>
           </ul>
         </div>
@@ -174,9 +174,11 @@ SELECT session_id, blocking_session_id, wait_type, wait_time
 FROM sys.dm_exec_requests
 WHERE blocking_session_id &lt;&gt; 0;
 
-<span class="c">-- 查詢變慢時，更新統計資料</span>
-UPDATE STATISTICS dbo.Shipment;</code></pre>
-      <p class="exp"><b>說明</b>：上方為排查時常用的查詢寫法（示意），資料表名稱為通用名稱。</p>
+<span class="c">-- 由 SQL Server Agent 定期執行的維護作業（示意）</span>
+ALTER INDEX ALL ON dbo.Shipment REBUILD;
+BACKUP DATABASE ShipDB TO DISK = 'D:\Backup\ShipDB_diff.bak' WITH DIFFERENTIAL;
+BACKUP LOG ShipDB TO DISK = 'D:\Backup\ShipDB_log.trn';</code></pre>
+      <p class="exp"><b>說明</b>：上方為排查與定期維護時常用的寫法（示意），資料表與資料庫名稱為通用名稱。</p>
     </section>
 
     <!-- ===== 03：網路拓樸圖（main.js 繪製） ===== -->
@@ -276,7 +278,7 @@ UPDATE STATISTICS dbo.Shipment;</code></pre>
         <ul class="list">
           <li><b>掃描器</b>：SerialPort 讀取，解析 GS1 條碼。</li>
           <li><b>標籤</b>：BarTender 列印箱貼、棧板標籤與補印。</li>
-          <li><b>資料庫</b>：SQL Server；更新統計資料改善查詢速度。</li>
+          <li><b>資料庫</b>：SQL Server Agent 排程索引重整與備份，解決查詢變慢。</li>
           <li><b>資料交換</b>：背景服務以 SFTP 與客戶系統定時同步。</li>
           <li><b>維運</b>：IIS 部署、自製自動更新啟動器。</li>
         </ul>
