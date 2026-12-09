@@ -88,13 +88,13 @@
   var TOTAL_PROJECTS = 16;
   var SCOPES = [
     { name: '硬體／週邊', rule: '有條碼機、盤點機、掃描器、標籤／印表機、Mifare 卡片',
-      list: ['蘭陽', '光寶', '友達', '外送飲料', '圖書', '中原', '上下貨盤點', 'ExAddressPrint', 'ASMS', '物流標籤', '加工標籤'] },
+      list: ['出入庫盤點', '借出入管理', '貨品管理', '飲料標籤', '圖書管理', '悠遊卡學生證', '上下貨盤點', 'ExAddressPrint', 'ASMS', '物流標籤', '加工標籤'] },
     { name: '網路／通訊', rule: '有 Wi-Fi 即時回傳、WinSock／TCP、Web Service、FTP／SFTP、IIS 部署',
-      list: ['蘭陽', '友達', 'ICOI', 'DocumentUpload', 'ASMS'] },
+      list: ['出入庫盤點', '貨品管理', '會員 Web Service', 'DocumentUpload', 'ASMS'] },
     { name: '資料庫', rule: '有列出 SQL Server／SQLite／Access／Oracle／MariaDB',
-      list: ['亞克迪生', '蘭陽', '光寶', '友達', '圖書', '中原', 'RMA', '考勤', 'ExAddressPrint', 'DocumentUpload', 'ASMS', '物流標籤', '加工標籤'] },
+      list: ['工時統計', '出入庫盤點', '借出入管理', '貨品管理', '圖書管理', '悠遊卡學生證', 'RMA 維修', '考勤網站', 'ExAddressPrint', 'DocumentUpload', 'ASMS', '物流標籤', '加工標籤'] },
     { name: '帳號與權限', rule: '有登入、帳號權限、角色權限或權限控管',
-      list: ['亞克迪生', '中原', '考勤', 'ExAddressPrint', 'ASMS', '物流標籤', '加工標籤'] }
+      list: ['工時統計', '悠遊卡學生證', '考勤網站', 'ExAddressPrint', 'ASMS', '物流標籤', '加工標籤'] }
   ];
 
   /* =========================================================
@@ -233,7 +233,7 @@
       var wrap = document.createElement('div');
       wrap.className = 'ring';
       wrap.tabIndex = 0;
-      wrap.setAttribute('aria-label', s.name + '：13 個專案中有 ' + n + ' 個');
+      wrap.setAttribute('aria-label', s.name + '：' + TOTAL_PROJECTS + ' 個專案中有 ' + n + ' 個');
 
       var svg = svgEl('svg', { viewBox: '0 0 140 140', 'aria-hidden': 'true' }, wrap);
       svgEl('circle', { 'class': 'track', cx: 70, cy: 70, r: R }, svg);
