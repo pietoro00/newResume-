@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>魏騰麒｜名片</title>
+<style>
+  /* 名片尺寸 90 × 54 mm；--u 為 1 mm 的長度，PNG 模式改成 300 dpi 的像素值 */
+  :root { --u: 1mm; }
+  body.png { --u: 11.811px; margin: 0; }
+  @page { size: 90mm 54mm; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 8mm; font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif; background: #ddd; }
+
+  .card {
+    width: calc(var(--u) * 90); height: calc(var(--u) * 54);
+    padding: calc(var(--u) * 6);
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg); color: var(--ink);
+    border-left: calc(var(--u) * 2.2) solid var(--accent);
+    margin-bottom: 6mm; overflow: hidden;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .card .name { font-size: calc(var(--u) * 8); font-weight: 700; letter-spacing: .12em; margin: 0; }
+  .card .role { font-size: calc(var(--u) * 3.8); color: var(--accent); font-weight: 700; margin: calc(var(--u) * 2.5) 0 0; }
+  .card .hint { font-size: calc(var(--u) * 2.3); color: var(--muted); margin: calc(var(--u) * 6) 0 0; }
+  /* QR code 一律白底黑點，確保深色名片也掃得到 */
+  .card .qr { width: calc(var(--u) * 30); height: calc(var(--u) * 30); flex: none; border-radius: calc(var(--u) * 1); overflow: hidden; }
+  .card .qr svg { display: block; width: 100%; height: 100%; }
+
+  /* 四張名片沿用各履歷頁的主色 */
+  .a { --bg: #f2f9f9; --ink: #17323a; --accent: #0e7c86; --muted: #4f6870; }
+  .b { --bg: #13233f; --ink: #f8f5ee; --accent: #c9a24c; --muted: #b7c0d0; }
+  .c { --bg: #1e1e1e; --ink: #d4d4d4; --accent: #4ec9b0; --muted: #a6a6a6; }
+  .d { --bg: #e3f0e5; --ink: #17251a; --accent: #2f6b3a; --muted: #4a5f4d; }
+
+  /* 列印：一頁一張，不留邊 */
+  @media print {
+    body { margin: 0; background: none; }
+    .card { margin: 0; break-after: page; }
+  }
+</style>
+<script src="qrcode.js"></script>
+</head>
+<body>
+<div id="cards"></div>
+<script>
+  // 四份履歷：代號、職位、網址
+  var base = 'https://pietoro00.github.io/newResume-/';
+  var jobs = [
+    { id: 'a', role: '資訊工程師',       path: 'job-a-it-engineer/v2/' },
+    { id: 'b', role: '資訊系統工程師',   path: 'job-b-system-engineer/v2/' },
+    { id: 'c', role: 'C# / .NET 工程師', path: 'job-c-dotnet-engineer/v2/' },
+    { id: 'd', role: '維運工程師',       path: 'job-d-ops-engineer/' }
+  ];
+
+  // 把網址轉成 SVG 格式的 QR code（容錯等級 M，外圍留 4 格靜區）
+  function qrSvg(text) {
+    var qr = qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+    var n = qr.getModuleCount(), q = 4, s = n + q * 2, d = '';
+    for (var r = 0; r < n; r++)
+      for (var c = 0; c < n; c++)
+        if (qr.isDark(r, c)) d += 'M' + (c + q) + ' ' + (r + q) + 'h1v1h-1z';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + s + ' ' + s + '" shape-rendering="crispEdges">'
+      + '<rect width="' + s + '" height="' + s + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  }
+
+  // 網址帶 ?png=a 時只顯示該張，且以 300 dpi 像素尺寸呈現（截圖成 PNG 用）
+  var only = new URLSearchParams(location.search).get('png');
+  if (only) document.body.className = 'png';
+
+  var html = '';
+  jobs.forEach(function (j) {
+    if (only && only !== j.id) return;
+    html += '<section class="card ' + j.id + '">'
+      + '<div><h1 class="name">魏騰麒</h1><p class="role">' + j.role + '</p>'
+      + '<p class="hint">掃描 QR Code 查看線上履歷</p></div>'
+      + '<div class="qr">' + qrSvg(base + j.path) + '</div></section>';
+  });
+  document.getElementById('cards').innerHTML = html;
+</script>
+</body>
+</html>
