@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>魏騰麒｜需求與規格文件範例</title>
+  <meta name="description" content="魏騰麒實際撰寫的需求書、規格書、會議紀錄與需求確認，依原文重新排版並去識別化。">
+  <!--
+    本頁內容取自 project 資料夾的原始文件（.doc／.vsd／.txt），依原文重新排版。
+    去識別化原則：客戶名稱、人名、Email、料號、單號、品名、營業所與客戶名一律改成示意資料；
+    流程、欄位結構、判斷規則與待確認事項維持原文意思。
+  -->
+  <style>
+    /* 版面：單欄閱讀，最大寬度約 60 個中文字 */
+    :root { --ink: #1f2933; --muted: #5b6770; --line: #d9e0e5; --accent: #1f5f8b; --soft: #eef4f8; --warn: #9a3412; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); font: 16px/1.75 "Microsoft JhengHei", "Noto Sans TC", sans-serif; background: #fff; }
+    main { max-width: 920px; margin: 0 auto; padding: 24px 20px 64px; }
+    a { color: var(--accent); }
+    h1 { font-size: 1.7rem; margin: .4em 0 .2em; }
+    h2 { font-size: 1.35rem; margin: 2.4em 0 .3em; padding-top: .8em; border-top: 3px solid var(--accent); }
+    h3 { font-size: 1.1rem; margin: 1.6em 0 .4em; }
+    .meta { color: var(--muted); margin: 0 0 1em; }
+    .note { background: var(--soft); border-radius: 8px; padding: .8em 1em; }
+    .toc { padding-left: 1.2em; }
+    /* 表格：窄螢幕可橫向捲動 */
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; margin: .6em 0 1em; font-size: .95rem; }
+    th, td { border: 1px solid var(--line); padding: .4em .6em; text-align: left; vertical-align: top; }
+    thead th { background: var(--soft); }
+    code { font-family: Consolas, monospace; background: var(--soft); padding: 0 .3em; border-radius: 4px; word-break: break-all; }
+    /* 流程：編號步驟，分支用縮排清單 */
+    .flow > li { margin: .3em 0; }
+    .flow ul { margin: .2em 0; }
+    .ask { color: var(--warn); font-weight: bold; }
+    /* 盤點機畫面示意（依原文件的畫面重畫，資料為示意） */
+    .pda { width: 270px; background: #c8f6fb; border: 2px solid #333; font-size: .9rem; line-height: 1.6; padding: 0 8px 8px; margin: .6em 0 1em; }
+    .pda b { color: #c0161c; }
+    .pda .bar { background: #1515d8; color: #fff; font-weight: bold; margin: 0 -8px 6px; padding: 2px 8px; }
+    .pda .btn { display: inline-block; border: 1px solid #333; background: #fff; padding: 0 1.2em; margin-top: 6px; }
+    .back { display: inline-block; margin-bottom: .5em; }
+    @media print { h2 { break-before: page; } .back { display: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← 回履歷首頁</a>
+  <h1>需求與規格文件範例</h1>
+  <p class="meta">魏騰麒・以下都是我實際撰寫的文件</p>
+  <p class="note">
+    依原始文件重新排版。<b>客戶名稱、人名、料號、單號、品名都已改為示意資料</b>；
+    流程、欄位結構、判斷規則與「待確認事項」維持原文。
+  </p>
+  <ol class="toc">
+    <li><a href="#doc-2015">出入庫盤點系統需求書 V1.0</a>（2015・將軍條碼・製造業客戶）</li>
+    <li><a href="#doc-2011">標籤列印與上下貨盤點規格書</a>（2011・伯茂事業）</li>
+    <li><a href="#doc-2018">加工作業系統：會議紀錄、疑問清單、交易流程</a>（2018・接案）</li>
+    <li><a href="#doc-card">需求逐條確認紀錄</a>（2011・伯茂事業・大學客戶）</li>
+  </ol>
+
+  <!-- ==================== 文件 1：2015 需求書 ==================== -->
+  <h2 id="doc-2015">1. 出入庫盤點系統需求書 V1.0</h2>
+  <p class="meta">2015・WinCE 盤點機＋PC 端接收程式・原文件附入庫、出庫、盤點、匯入、匯出 5 張 Visio 流程圖</p>
+
+  <h3>1.1 系統架構與規格</h3>
+  <ul>
+    <li>盤點機與 PC 端以 <b>Wi-Fi</b> 匯入、匯出資料。</li>
+    <li>盤點紀錄透過 PC 上的傳輸程式上傳，在 PC 端產生 txt 檔，再交給 ERP。</li>
+    <li>PC 端接收程式支援 Windows XP SP3、Vista SP1、Windows 7、Server 2003 SP2、Server 2008／2008 R2，x86 與 x64。</li>
+  </ul>
+  <div class="scroll"><table>
+    <thead><tr><th>方向</th><th>作業</th><th>固定路徑（可在 ini 修改）</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2">PC → 盤點機</td><td>出庫</td><td><code>C:\Current\PC_PDA_01.txt</code></td></tr>
+      <tr><td>盤點</td><td><code>C:\Current\PC_PDA_02.txt</code></td></tr>
+      <tr><td rowspan="3">盤點機 → PC</td><td>出庫</td><td><code>C:\Current\PDA_PC_01.txt</code></td></tr>
+      <tr><td>入庫</td><td><code>C:\Current\PDA_PC_02.txt</code></td></tr>
+      <tr><td>盤點</td><td><code>C:\Current\PDA_PC_03.txt</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>1.2 入庫流程</h3>
+  <ol class="flow">
+    <li>選「入庫」→ 選「儲位」（下拉選單，儲位名稱可自行編輯，預設空白）。</li>
+    <li>刷 QR Code，判斷條碼中的<b>檢查號</b>是否和已刷資料重複：
+      <ul>
+        <li><b>無重複</b>：顯示單號、品號、客戶品號、倉庫、儲位、數量、註一～註三、今日同品號累積數量；<b>震動＋燈光提示並自動存檔</b>，不用按鍵。</li>
+        <li><b>有重複</b>：畫面顯示「重複」並發出提示音，可選：
+          「不存檔」（回刷取畫面，不存入）、
+          「修改」（只有倉庫、儲位、數量、註三可改）、
+          「存檔」（覆蓋原資料）。此功能可設定開放或不開放。</li>
+      </ul>
+    </li>
+  </ol>
+  <p><span class="ask">待確認</span>：資料要保存多久？盤點機畫面欄位的重要性排序（單號 → 品號 → 儲位 → 數量 → 累積數量 → 註三…）需和客戶再討論。</p>
+
+  <h3>1.3 出庫流程</h3>
+  <ol class="flow">
+    <li>選「出庫」→ 選「車趟」（＝匯入資料中的出貨時間），自動帶出貨運代號，可修改。</li>
+    <li>刷 QR Code，先判斷檢查號是否重複（處理方式同入庫）。</li>
+    <li>判斷此品號已刷數量是否<b>超出該車次的出貨數量</b>：
+      <ul>
+        <li><b>不超過</b>：顯示資料與「同車趟同品號累積數量／剩餘數量」，自動存檔。</li>
+        <li><b>超過</b>：畫面顯示「超出」並發出提示音，可選「不存檔」或「確認超出」（只能改數量、註三）後存檔。</li>
+      </ul>
+    </li>
+    <li>累計規則：同一車次、同一品號，<b>跨不同出貨單號與項次加總</b>；刷到沒有對應匯入資料的條碼也要記錄。</li>
+    <li>刪除：刷條碼刪除，確認後在匯出 Excel 的原始資料中記為負數。</li>
+  </ol>
+  <p><span class="ask">待確認</span>：原流程圖以紅框標出有疑問的分支，另約電話會議和客戶逐一討論。</p>
+  <!-- 盤點機出庫畫面：依原文件截圖重畫，數值皆為示意 -->
+  <div class="pda" role="img" aria-label="盤點機出庫作業畫面示意">
+    <div class="bar">出庫作業</div>
+    QR：MO1503000123;0A000…<br>
+    <b>單號</b>：MO1503000123<br>
+    <b>品號</b>：0A00000000000123<br>
+    <b>貨運代號</b>：T01　<b>車趟</b>：0930<br>
+    <b>數量</b>：16　<b>倉庫</b>：A<br>
+    <b>客戶品號</b>：0000000000123-1<br>
+    <b>品名</b>：零件 A<br>
+    <b>累積數量</b> 50　<b>剩餘數量</b> 50<br>
+    <span class="btn">返回</span>
+  </div>
+
+  <h3>1.4 盤點流程</h3>
+  <ol class="flow">
+    <li>選「盤點」→ 選盤點單號（清單來自匯入資料，預設「零數倉」）→ 選儲位。</li>
+    <li>刷 QR Code，判斷檢查號是否重複：
+      <ul>
+        <li><b>無重複</b>：顯示資料與同品號累積／剩餘數量，<b>1 秒後自動存檔</b>。</li>
+        <li><b>有重複</b>：顯示「重複」並發出提示音；「修改」只能改倉庫、儲位、數量、註三。</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3>1.5 匯入與匯出</h3>
+  <ul>
+    <li><b>匯入</b>：出庫、盤點資料；更新時以「車次」為單位覆蓋。
+      <span class="ask">待確認</span>：重複匯入是否直接覆蓋？匯入前是否要先清空？</li>
+    <li><b>匯出 TXT</b>：入庫、出庫、盤點三種，依 ERP 交換格式，欄位以 <code>/|\</code> 分隔。</li>
+    <li><b>匯出 Excel</b>：Sheet1 為正式格式，Sheet2 保留刷到的原始條碼資料（raw data），黃底欄位為盤點機輸入或刷取的資訊。
+      <span class="ask">待確認</span>：匯出後是否清空盤點機資料？</li>
+  </ul>
+
+  <h3>1.6 標籤 QR Code 格式</h3>
+  <p>欄位以 <code>;</code> 分隔。標籤有 9 欄與 6 欄兩種版本，程式都要能讀取並拆解。</p>
+  <p>範例：<code>MO1503000123;0A00000000000123;0000000000123-1;A;16;150300000123;;;;</code></p>
+  <div class="scroll"><table>
+    <thead><tr><th>欄位</th><th>定義（長度）</th><th>範例</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>單號（12）</td><td>MO1503000123</td></tr>
+      <tr><td>2</td><td>廠內品號（16）</td><td>0A00000000000123</td></tr>
+      <tr><td>3</td><td>客戶品號（15）</td><td>0000000000123-1</td></tr>
+      <tr><td>4</td><td>倉別（1）</td><td>A</td></tr>
+      <tr><td>5</td><td>數量（2）</td><td>16</td></tr>
+      <tr><td>6</td><td>檢查碼：不會重複的唯一值（12）</td><td>150300000123</td></tr>
+      <tr><td>7–9</td><td>預留欄位 1～3</td><td>（空白）</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>1.7 資料交換格式</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>ERP → 盤點機：出庫</th><th>ERP → 盤點機：盤點</th><th>盤點機 → PC：出庫回傳</th><th>盤點機 → PC：盤點回傳</th></tr></thead>
+    <tbody><tr>
+      <td>出貨單號、出貨序、品號、批號、指定出貨倉、出貨數量、出貨日期、出貨時間（車趟）、貨運代號、英文品名、本地品名、備註一～三</td>
+      <td>盤點單號、盤點序號、品號、批號、倉庫代碼、原存貨數、英文品名、本地品名、備註一～三</td>
+      <td>出貨日期、出貨時間、貨運代號、實際車趟、實際貨運代號、出貨單號、出貨序、品號、客戶品號、品名、批號、指定出貨倉、出貨數量、<b>實際出貨數量、差異</b>、備註一～三</td>
+      <td>盤點單號、盤點序號、品號、客戶品號、品名、批號、倉庫代碼、儲位、原存貨數、<b>盤點數量、差異數量</b>、備註一～三</td>
+    </tr></tbody>
+  </table></div>
+
+  <!-- ==================== 文件 2：2011 規格書 ==================== -->
+  <h2 id="doc-2011">2. 標籤列印與上下貨盤點規格書</h2>
+  <p class="meta">2011・PC 端自動列印（TSC 條碼機）＋盤點端上下貨確認（CipherLab 8000）</p>
+
+  <h3>2.1 PC 端：自動列印標籤</h3>
+  <p><b>功能</b>：程式常駐在 PC，每秒掃描 <code>C:\TSC</code> 資料夾有沒有文字檔，依檔名印出裁切貼紙或包裝貼紙。</p>
+  <p><b>硬體需求</b>：Windows XP；TSC TTP-245 Plus 標籤印表機；熱轉印模式（需碳帶）。</p>
+  <ol class="flow">
+    <li>執行「自動列印程式」後，右下角系統匣顯示圖示。</li>
+    <li>每 1 秒檢查 <code>C:\TSC</code> 內是否有裁切貼紙或包裝貼紙的 txt 檔。</li>
+    <li>依檔名前 5 碼判斷：<code>TSC24</code> 印裁切貼紙、<code>TSC32</code> 印包裝貼紙。</li>
+    <li>txt 每 1 行＝1 張貼紙（50 行就印 50 張）。</li>
+    <li>列印前先備份到 <code>C:\TSC\BackUp</code>；全部印完立即刪除原檔，避免重複列印。</li>
+    <li>在系統匣圖示按右鍵可開「參數設定」：選擇印表機、濃度、速度、垂直間距（mm，非必要請勿修改）。</li>
+  </ol>
+
+  <h3>2.2 裁切貼紙文字檔結構</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>代號</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th></tr></thead>
+    <tbody>
+      <tr><th>名稱</th><td>條碼</td><td>品項號</td><td>營業所＋訂單＋項次</td><td>型號</td><td>尺寸</td><td>料型</td><td>圖形內碼</td><td>顏色＋裁長</td><td>裁切資料</td></tr>
+      <tr><th>長度</th><td>19</td><td>13</td><td>14</td><td>7</td><td>28</td><td>10</td><td>—</td><td>18</td><td>46</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2.3 包裝貼紙文字檔結構</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>代號</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th></tr></thead>
+    <tbody>
+      <tr><th>名稱</th><td>包裝號</td><td>營業所</td><td>型號</td><td>尺寸</td><td>訂單號</td><td>品項號</td><td>包裝方式＋顏色</td><td>客戶名</td><td>片數</td></tr>
+      <tr><th>長度</th><td>12</td><td>10</td><td>7</td><td>19</td><td>19</td><td>13</td><td>30</td><td>14</td><td>4</td></tr>
+    </tbody>
+  </table></div>
+  <p>範例：<code>0000000-0001,B001北區所,MD-A1,1200X1500X1200X1500,訂單:B001-000123-01,品項:W0000001,包裝方式:標準 顏色:白色,客戶A,03片</code></p>
+
+  <h3>2.4 盤點端：上貨與下貨數量確認</h3>
+  <p><b>功能</b>：用手持式資料收集器，在上貨、下貨時快速且正確地清點商品。<b>硬體</b>：CipherLab 8000 系列。</p>
+  <ol class="flow">
+    <li>按盤點機按鍵 1 進入上貨畫面（一開始空白，等待讀取條碼）。</li>
+    <li>對準產品條碼按掃描鍵，畫面顯示產品資訊與「實際盤點數量／應有盤點數量」。</li>
+    <li>同一條碼允許上貨、下貨各刷 1 次，<b>第 3 次拒絕讀取</b>。</li>
+    <li>為了資料完整，允許實際數量大於應有數量。</li>
+    <li>按 ESC 離開；若還沒刷滿應有數量，跳出警告。</li>
+  </ol>
+  <p><b>下貨流程</b>與上貨相同，差在兩點：進入前要先輸入出貨單號；應有數量<b>只累計該單號</b>下的該商品。</p>
+  <p>舉例：產品 A 在索引檔中分屬 3 張出貨單。上貨時應有總數 7 個；下貨時，單號 12345 應有 3 個、12346 應有 2 個、12347 應有 2 個。</p>
+
+  <h3>2.5 索引檔與盤點紀錄檔結構</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>索引檔（總長 65，含逗號）</th><th>出貨單號</th><th>營業所</th><th>包裝單號</th><th>型號</th><th>顏色</th><th>尺寸</th><th>內容</th></tr></thead>
+    <tbody><tr><th>長度</th><td>6</td><td>10</td><td>12</td><td>7</td><td>6</td><td>9</td><td>9</td></tr></tbody>
+  </table></div>
+  <ul>
+    <li>不足欄位長度補空白；<b>中文佔 2 個、英數字佔 1 個</b>。</li>
+    <li>不含欄位名稱，每筆一行。範例：<code>123456,B002南區所,0990531-0001,MD-A1,白色,1200X1500,標準</code></li>
+  </ul>
+  <div class="scroll"><table>
+    <thead><tr><th>盤點紀錄檔（總長 59，含逗號）</th><th>出貨單號</th><th>包裝號</th><th>上貨日期時間</th><th>下貨日期時間</th></tr></thead>
+    <tbody><tr><th>長度</th><td>6</td><td>12</td><td>19</td><td>19</td></tr></tbody>
+  </table></div>
+  <p>日期一律 24 小時制。範例：<code>123456,0990531-0001,2010/06/10 14:20:00,2010/06/12 15:20:00</code></p>
+
+  <!-- ==================== 文件 3：2018 會議紀錄與疑問清單 ==================== -->
+  <h2 id="doc-2018">3. 加工作業系統：會議紀錄、疑問清單、交易流程</h2>
+  <p class="meta">2018・物流倉儲客戶・WinForms＋SQL Server＋BarTender・開發期間的工作文件</p>
+
+  <h3>3.1 需求會議紀錄（6/21）</h3>
+  <ul>
+    <li>分成使用者和管理者：使用者只能做加工作業。</li>
+    <li>畫面焦點放在數量等欄位；依狀態（應出 &lt; 實出、應出 = 實出）改變列的顏色。</li>
+    <li><b>數量防呆</b>：不允許輸入超過應出的數量。</li>
+    <li>兩個相似的列印畫面合併成一個。</li>
+    <li>加工提示說明一律以「工作基本資料」為準，不採用匯入檔中的重複欄位。</li>
+    <li>基本資料要能匯出；標籤基本資料增加批號提示。</li>
+  </ul>
+
+  <h3>3.2 疑問清單（6/17–6/18，交給客戶確認）</h3>
+  <ol>
+    <li>工作基本資料若缺客戶或產品編號、改由程式輸入，下次用 Excel 更新基本資料時就會被蓋掉。<span class="ask">資料來源要統一由誰管理？</span></li>
+    <li>匯入檔和工作基本資料都有「加工指示說明」，<span class="ask">以哪一個為準？</span></li>
+    <li><span class="ask">補印的流程為何？</span></li>
+    <li>每次列印各自輸入的稽核數量，<span class="ask">是否不需要分別記錄？</span></li>
+    <li>同一單號、同一產品由不同員工列印時，查詢只會記到最後一位員工。<span class="ask">這樣是否可接受？</span></li>
+  </ol>
+
+  <h3>3.3 注意事項（8/1）</h3>
+  <p>BarTender 的印表機設定不是存在版面檔，而是整台電腦共用；補印時若改了印表機，會影響所有標籤範本。需提醒現場人員。</p>
+
+  <h3>3.4 數量登錄的交易流程（原為 Visio 流程圖）</h3>
+  <ol class="flow">
+    <li>點選表頭一筆單據，依「產品編號＋客戶編號」讀工作基本資料（LEFT JOIN 標籤基本資料）。</li>
+    <li>找不到時，改用「客戶編號空白」的通用資料；仍找不到就警告「沒有基本資料」。</li>
+    <li>進入明細畫面，記錄工時開始時間；使用者輸入數量（須大於 0）。</li>
+    <li><b>交易鎖定</b>，讀取資料庫目前的累積數量：
+      <ul>
+        <li>輸入數量＋累積數量 <b>&gt; 應出數量</b>：警告、禁止輸入，<b>ROLLBACK</b>。</li>
+        <li>否則：更新數量紀錄、寫入一筆工時紀錄，<b>COMMIT</b>。</li>
+      </ul>
+    </li>
+    <li>畫面顯示最新累積數量；需要時執行列印，並重設工時開始時間。</li>
+  </ol>
+
+  <!-- ==================== 文件 4：2011 需求逐條確認 ==================== -->
+  <h2 id="doc-card">4. 需求逐條確認紀錄</h2>
+  <p class="meta">2011・大學客戶・Mifare（與悠遊卡同類型）學生證錄碼系統改版・原為往來 Email，整理成表格</p>
+  <p>背景：新學年起學號長度改為 8–15 碼，客戶一次提出 10 項修改。我先電話詢問，再逐條書面確認，看不懂的就請客戶再說明。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>#</th><th>客戶需求</th><th>我的確認／回覆</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>卡片上傳時，若多位使用者有同一卡號，警告並刪除其他資料</td><td>一人只能有一個卡號。靠卡時檢查此卡是否為多人擁有，是就警告並要求刪除其他使用者；刪除前列出所有相同卡號的使用者。</td></tr>
+      <tr><td>2</td><td>上傳的版次比資料庫舊時，警告並刪除新版資料</td><td>先請客戶再解釋。確認後的規則：提醒管理者此卡有問題，或讓管理者強制上傳並刪除資料庫資料，<b>刪除動作寫入 LOG</b>；刪除前列出該使用者所有版次。</td></tr>
+      <tr><td>3</td><td>提供 Windows 7 相容的驅動程式</td><td>已測試讀卡機在 Windows 7 64 位元可正常執行。</td></tr>
+      <tr><td>4–5</td><td>有效日期、性別、身分證欄位可不填；新版卡取消這些欄位</td><td>OK。</td></tr>
+      <tr><td>6</td><td>靠卡時自動判斷新卡或舊卡</td><td>以性別欄位判斷：<code>'Y'</code> 為新卡，<code>'0'</code>／<code>'1'</code> 為舊卡。</td></tr>
+      <tr><td>7</td><td>靠卡時判斷悠遊卡或一般校園卡</td><td>以特定扇區（Sector）是否有資料來判斷。</td></tr>
+      <tr><td>8</td><td>編輯時加上「帶入資料」按鈕</td><td>先請客戶說明。確認流程：查詢使用者 → 編輯卡片 → 按「帶入」把人事資料填到卡片欄位 → 儲存寫入卡片。</td></tr>
+      <tr><td>9</td><td>授權資料表加上單位、姓名欄位</td><td>OK。</td></tr>
+      <tr><td>10</td><td>授權功能不穩定</td><td>找出原因：在權限設定調整欄位大小會造成當機，下次更新修正。</td></tr>
+    </tbody>
+  </table></div>
+  <p>另外請客戶建立測試用的 Oracle 資料庫並開放連線，修改完先在測試環境驗證。</p>
+
+  <p class="meta" style="margin-top:3em">— 以上文件均由本人撰寫，重新排版時已去識別化。</p>
+</main>
+</body>
+</html>
