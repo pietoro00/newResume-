@@ -27,11 +27,12 @@
   .card .qr { width: calc(var(--u) * 30); height: calc(var(--u) * 30); flex: none; border-radius: calc(var(--u) * 1); overflow: hidden; }
   .card .qr svg { display: block; width: 100%; height: 100%; }
 
-  /* 四張名片沿用各履歷頁的主色 */
+  /* 各張名片沿用各履歷頁的主色 */
   .a { --bg: #f2f9f9; --ink: #17323a; --accent: #0e7c86; --muted: #4f6870; }
   .b { --bg: #13233f; --ink: #f8f5ee; --accent: #c9a24c; --muted: #b7c0d0; }
   .c { --bg: #1e1e1e; --ink: #d4d4d4; --accent: #4ec9b0; --muted: #a6a6a6; }
   .d { --bg: #e3f0e5; --ink: #17251a; --accent: #2f6b3a; --muted: #4a5f4d; }
+  .e { --bg: #efe9f7; --ink: #241a35; --accent: #5b3f8c; --muted: #554a66; }
 
   /* 列印：一頁一張，不留邊 */
   @media print {
@@ -44,13 +45,14 @@
 <body>
 <div id="cards"></div>
 <script>
-  // 四份履歷：代號、職位、網址
+  // 各份履歷：代號、職位、網址
   var base = 'https://pietoro00.github.io/newResume-/';
   var jobs = [
     { id: 'a', role: '資訊工程師',       path: 'job-a-it-engineer/v2/' },
     { id: 'b', role: '資訊系統工程師',   path: 'job-b-system-engineer/v2/' },
     { id: 'c', role: 'C# / .NET 工程師', path: 'job-c-dotnet-engineer/v2/' },
-    { id: 'd', role: '維運工程師',       path: 'job-d-ops-engineer/' }
+    { id: 'd', role: '維運工程師',       path: 'job-d-ops-engineer/' },
+    { id: 'e', role: '網路弱電規劃工程師', path: 'job-e-network-engineer/' }
   ];
 
   // 把網址轉成 SVG 格式的 QR code（容錯等級 M，外圍留 4 格靜區）

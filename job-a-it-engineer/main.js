@@ -93,6 +93,10 @@
       exp: 'IIS 安裝設定與部署，處理 500.30 啟動錯誤、應用程式集區設定。'
     }
   };
+  // 其他頁面（例如 E 頁）可在載入本檔前設定 window.EXTRA_SCENARIOS，加入自己的排除情境
+  if (window.EXTRA_SCENARIOS) {
+    Object.keys(window.EXTRA_SCENARIOS).forEach(function (k) { SCENARIOS[k] = window.EXTRA_SCENARIOS[k]; });
+  }
 
   /* =========================================================
      1. 首屏工單看板：待處理 → 處理中 → 已解決 依序翻牌
