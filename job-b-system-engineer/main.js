@@ -305,11 +305,23 @@
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         links.forEach(function (a) {
-          a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id);
+          var on = a.getAttribute('href') === '#' + entry.target.id;
+          a.classList.toggle('is-active', on);
+          if (on) scrollTabIntoView(a);
         });
       });
     }, { rootMargin: '-35% 0px -60% 0px' });
     document.querySelectorAll('main > section[id]').forEach(function (s) { io.observe(s); });
+  }
+
+  // 手機上導覽列會超出畫面寬度（可橫向捲動）：把目前章節的頁籤水平捲到導覽列中間
+  // 只捲導覽列本身，不用 scrollIntoView，避免連整頁一起垂直捲動、干擾使用者往下滑
+  function scrollTabIntoView(a) {
+    var bar = a.parentElement;
+    if (bar.scrollWidth <= bar.clientWidth) return; // 導覽列沒有超出寬度（桌機）就不用捲
+    var offset = a.getBoundingClientRect().left - bar.getBoundingClientRect().left;
+    var left = bar.scrollLeft + offset - (bar.clientWidth - a.offsetWidth) / 2;
+    bar.scrollTo({ left: left, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
 
   /* =========================================================
