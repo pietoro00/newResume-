@@ -54,12 +54,13 @@
   // 任職經歷：起訖年月依 104 履歷；months 與 104 相同算法（起訖兩個月都算）
   // est＝推估期間（畫成虛線淡色長條、不畫「滿 3 年」）；目前各段都有確切年月，沒有推估
   // now＝仍在職：起訖文字顯示「至今」，長條畫到 to
+  // pt＝兼職（接案）：長條改畫斜線、不畫「滿 3 年」，避免被誤認為正職
   var JOBS = [
     { co: '碩良科技', full: '碩良科技股份有限公司', title: '測試工程師', from: [2005, 3], to: [2008, 8], months: 42 },
     { co: '伯茂事業', full: '伯茂事業股份有限公司', title: '程式設計師', from: [2008, 11], to: [2011, 11], months: 37 },
     { co: '將軍條碼', full: '將軍條碼', title: '程式設計師', from: [2014, 10], to: [2016, 4], months: 19 },
     { co: '卡爾世達', full: '卡爾世達', title: '軟體工程師', from: [2017, 1], to: [2018, 12], months: 24 },
-    { co: '接案', full: '接案程式設計師', title: '程式設計師', from: [2020, 1], to: [2026, 12], months: 84, now: true }
+    { co: '接案（兼職）', full: '接案程式設計師（兼職）', title: '程式設計師', from: [2020, 1], to: [2026, 12], months: 84, now: true, pt: true }
   ];
 
   // 專案里程碑（facts 2、5.1、5.4、5.5）；2026 年的三筆在圖上合併成一個標記，表格分開列
@@ -143,6 +144,12 @@
 
     var tbody = document.querySelector('#career-table tbody');
 
+    // 兼職長條用的斜線花紋：淡底＋斜條紋，和正職的實心長條明顯不同
+    var defs = svgEl('defs', {}, svg);
+    var hatch = svgEl('pattern', { id: 'pt-hatch', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+    svgEl('rect', { width: 8, height: 8, fill: 'var(--s1)', 'fill-opacity': '.15' }, hatch);
+    svgEl('rect', { width: 3, height: 8, fill: 'var(--s1)' }, hatch);
+
     // 任職長條：公司名（上）、長條、職稱與月數（下）、滿 3 年虛線
     JOBS.forEach(function (j, i) {
       var x1 = x(j.from), x2 = x(j.to, true);
@@ -164,12 +171,18 @@
         bar.setAttribute('stroke-width', '2');
         bar.setAttribute('stroke-dasharray', '5 3');
       }
+      // 兼職：斜線花紋＋實線外框
+      if (j.pt) {
+        bar.setAttribute('fill', 'url(#pt-hatch)');
+        bar.setAttribute('stroke', 'var(--s1)');
+        bar.setAttribute('stroke-width', '1.5');
+      }
       bar.style.setProperty('--d', (i * 0.25) + 's');
       svgEl('text', { 'class': 'label-sub tl-fade', x: x1, y: BAR_Y + BAR_H + 18 }, g).textContent = j.title;
       svgEl('text', { 'class': 'label-sub tl-fade', x: x1, y: BAR_Y + BAR_H + 35 }, g).textContent = dur;
 
-      // 任職滿 36 個月才畫「滿 3 年」虛線（推估期間不畫）
-      if (j.months >= 36 && !j.est) {
+      // 任職滿 36 個月才畫「滿 3 年」虛線（推估期間、兼職不畫）
+      if (j.months >= 36 && !j.est && !j.pt) {
         var tx = x([j.from[0] + 3, j.from[1]]);
         var t = svgEl('g', { 'class': 'tl-fade' }, g);
         t.style.setProperty('--d', (0.9 + i * 0.25) + 's');
@@ -182,13 +195,13 @@
       hit.addEventListener('mousemove', function (e) {
         bar.classList.add('is-hover');
         showTip('<b>' + j.full + '</b><br>' + j.title + '<br>' + period + '（' + dur + '）' +
-          (j.est ? '<br>起訖年份為推估' : j.months >= 36 ? '<br>✓ 任職逾 3 年' : ''), e);
+          (j.est ? '<br>起訖年份為推估' : j.pt ? '<br>兼職性質，非正職' : j.months >= 36 ? '<br>✓ 任職逾 3 年' : ''), e);
       });
       hit.addEventListener('mouseleave', function () { bar.classList.remove('is-hover'); hideTip(); });
 
       var tr = document.createElement('tr');
-      tr.innerHTML = '<td>' + period + '</td><td>' + j.full + (j.co === '接案' ? '' : '（' + j.title + '）') /* 接案的 full 已含職稱 */ + '</td><td>' +
-        dur + (j.est ? '（起訖年份為推估）' : j.months >= 36 ? '，逾 3 年' : '') + '</td>';
+      tr.innerHTML = '<td>' + period + '</td><td>' + j.full + (j.pt ? '' : '（' + j.title + '）') /* 接案的 full 已含職稱 */ + '</td><td>' +
+        dur + (j.est ? '（起訖年份為推估）' : j.pt ? '，兼職性質' : j.months >= 36 ? '，逾 3 年' : '') + '</td>';
       tbody.appendChild(tr);
     });
 

@@ -142,6 +142,8 @@ main > .section { max-width: var(--maxw); margin: 0 auto; padding: 88px 20px 8px
 .sw--job { background: var(--s1); }
 /* 推估期間：淡色＋虛線外框，對應時間軸上的虛線長條 */
 .sw--est { background: color-mix(in srgb, var(--s1) 40%, transparent); border: 2px dashed var(--s1); }
+/* 兼職（接案）：斜線條紋，對應時間軸上的斜線長條 */
+.sw--pt { background: repeating-linear-gradient(45deg, var(--s1) 0 3px, color-mix(in srgb, var(--s1) 15%, #fff) 3px 6px); outline: 1.5px solid var(--s1); outline-offset: -1.5px; }
 .sw--proj { background: var(--s2); width: 11px; height: 11px; transform: rotate(45deg); border-radius: 1px; }
 .sw--tick { width: 2px; height: 16px; border-left: 2px dashed var(--gold-ink); border-radius: 0; }
 
