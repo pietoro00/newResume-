@@ -8,6 +8,7 @@
   <!-- 純靜態頁面：不引用任何 CDN，離線也能開啟 -->
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../../assets/privacy-note.css">
+  <link rel="stylesheet" href="../../assets/origin-flow.css">
   <!-- 先標記「有 JS」，進場動畫的初始隱藏狀態才會生效；沒有 JS 時內容照常顯示 -->
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -363,6 +364,12 @@
             <h3>ExAddressPrint｜序號標籤刷入／列印</h3>
             <p class="project__sub">原為 .NET Framework 4.6 手工開發・13 commits</p>
           </header>
+          <!-- 開發歷程：原版是手工打造的 Windows 程式，再透過 Claude 轉成網頁 -->
+          <ol class="origin-flow" aria-label="開發歷程：手工打造的 Windows 程式，透過 Claude 轉成網頁">
+            <li class="origin-flow__step origin-flow__step--hand"><b>① 手工打造</b>Windows 程式<br>親手撰寫・.NET 4.6</li>
+            <li class="origin-flow__step origin-flow__step--claude"><b>② Claude 轉換</b>升級 .NET 8<br>改寫成網頁</li>
+            <li class="origin-flow__step origin-flow__step--web"><b>③ 網頁 Demo</b>瀏覽器即可操作<br>手機也能看</li>
+          </ol>
           <ul class="list">
             <li><b>升級</b>：AI 輔助升級到 .NET 8。</li>
             <li><b>Web 化</b>：AI 做出 ASP.NET Core 8 網頁版，手機可瀏覽。</li>
@@ -385,6 +392,12 @@
             <h3>DocumentUpload｜汽車維修資料上稿</h3>
             <p class="project__sub">原為 .NET Framework 4.6 手工開發・81 commits</p>
           </header>
+          <!-- 開發歷程：原版是手工打造的 Windows 程式，再透過 Claude 轉成網頁 -->
+          <ol class="origin-flow" aria-label="開發歷程：手工打造的 Windows 程式，透過 Claude 轉成網頁">
+            <li class="origin-flow__step origin-flow__step--hand"><b>① 手工打造</b>Windows 程式<br>親手撰寫・.NET 4.6</li>
+            <li class="origin-flow__step origin-flow__step--claude"><b>② Claude 轉換</b>升級 .NET 8<br>改寫成網頁</li>
+            <li class="origin-flow__step origin-flow__step--web"><b>③ 網頁 Demo</b>瀏覽器即可操作<br>手機也能看</li>
+          </ol>
           <ul class="list">
             <li><b>升級</b>：AI 輔助升級到 .NET 8。</li>
             <li><b>前台重建</b>：AI 分析資料庫，在沒有前台程式碼下模擬出前台。</li>

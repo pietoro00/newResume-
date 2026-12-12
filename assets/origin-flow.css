@@ -1,0 +1,65 @@
+/* =========================================================
+   開發歷程流程條（四頁履歷的 AI 範例網頁共用）
+   用三個步驟強調：① 手工打造的 Windows 程式 → ② Claude 轉換 → ③ 網頁 Demo
+   - 顏色直接寫死，淺色、深色主題都看得清楚
+   - 寬螢幕橫排、箭頭向右；窄螢幕直排、箭頭向下
+   ========================================================= */
+
+.origin-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;                 /* 留空間給步驟之間的箭頭 */
+  margin: 12px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+/* 單一步驟卡 */
+.origin-flow__step {
+  position: relative;
+  padding: 10px 12px;
+  border: 2px solid;
+  border-radius: 10px;
+  font-size: .9rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.origin-flow__step b {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+/* 三個步驟各用一種顏色：手工＝綠、Claude＝橘、網頁＝藍 */
+.origin-flow__step--hand   { background: #e6f5ea; border-color: #1f8a3c; color: #0f4d22; }
+.origin-flow__step--claude { background: #fdeee6; border-color: #c4572a; color: #6e2a0e; }
+.origin-flow__step--web    { background: #e7f0fb; border-color: #2a6bc4; color: #123d73; }
+
+/* 步驟之間的箭頭：畫在前一步的右側 */
+.origin-flow__step:not(:last-child)::after {
+  content: "➜";
+  position: absolute;
+  top: 50%;
+  right: -26px;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: #c4572a;
+}
+
+/* 窄螢幕：改成直排，箭頭朝下 */
+@media (max-width: 640px) {
+  .origin-flow { grid-template-columns: 1fr; gap: 26px; }
+  .origin-flow__step:not(:last-child)::after {
+    content: "⬇";
+    top: auto;
+    right: auto;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* 列印時不要被分頁切開 */
+@media print {
+  .origin-flow { break-inside: avoid; }
+}
