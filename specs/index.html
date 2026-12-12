@@ -44,7 +44,8 @@
 </head>
 <body>
 <main>
-  <a class="back" href="../">← 回履歷首頁</a>
+  <!-- 返回連結：預設回首頁；從職位頁點進來（網址帶 ?from=）時，由下方程式改成回該職位頁 -->
+  <a class="back" id="back" href="../">← 回履歷首頁</a>
   <h1>需求與規格文件範例</h1>
   <p class="meta">魏騰麒・以下都是我實際撰寫的文件</p>
   <p class="note">
@@ -293,5 +294,32 @@
 
   <p class="meta" style="margin-top:3em">— 以上文件均由本人撰寫，重新排版時已去識別化。</p>
 </main>
+<script>
+  // 依網址的 ?from= 決定「返回」要回哪一個職位頁（只接受下表的代號，避免被導到外部網址）
+  (function () {
+    var PAGES = {
+      a: { href: '../job-a-it-engineer/v2/#stages',     name: '資訊工程師' },
+      b: { href: '../job-b-system-engineer/v2/#stages', name: '資訊系統工程師' },
+      c: { href: '../job-c-dotnet-engineer/v2/#docs',   name: 'C# / .NET 工程師' },
+      d: { href: '../job-d-ops-engineer/#stages',       name: '維運工程師' }
+    };
+    var m = /[?&]from=([a-d])\b/.exec(location.search);
+    if (!m) return; // 沒帶參數（直接開啟本頁）：維持「回履歷首頁」
+    var page = PAGES[m[1]];
+    var back = document.getElementById('back');
+    back.href = page.href;
+    back.textContent = '← 回「' + page.name + '」履歷';
+
+    // 如果就是從該職位頁點進來的，改用瀏覽器的上一頁，能回到原本捲動的位置
+    var target = new URL(page.href, location.href);
+    back.addEventListener('click', function (e) {
+      var ref = document.referrer.split('#')[0];
+      if (ref && ref === target.href.split('#')[0] && history.length > 1) {
+        e.preventDefault();
+        history.back();
+      }
+    });
+  })();
+</script>
 </body>
 </html>
