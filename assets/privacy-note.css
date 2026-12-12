@@ -1,0 +1,67 @@
+/* =========================================================
+   去識別化聲明框（四頁履歷的 DocumentUpload Demo 共用）
+   - 用醒目的琥珀色警示框，淺色、深色主題都看得清楚
+   - 顏色直接寫死，不依賴各頁的 CSS 變數，四頁外觀一致
+   ========================================================= */
+
+/* 外框：左側粗邊條＋淡黃底，一眼就能看到 */
+.privacy-note {
+  margin: 14px 0 4px;
+  padding: 12px 16px;
+  border: 2px solid #e0a100;
+  border-left-width: 8px;
+  border-radius: 8px;
+  background: #fff6db;
+  color: #4a3300;          /* 深棕字，在淡黃底上對比足夠 */
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+/* 標題列：圖示＋粗體文字 */
+.privacy-note__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+/* 聲明條列：用勾勾取代預設圓點 */
+.privacy-note ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.privacy-note li {
+  position: relative;
+  padding-left: 1.4em;
+  margin: 2px 0;
+}
+.privacy-note li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #0f7a2a;
+  font-weight: 700;
+}
+.privacy-note b { color: #8a2c00; }
+
+/* Demo 連結旁的小標籤：提醒點開前就知道已去識別化 */
+.privacy-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e0a100;
+  color: #2b1d00;
+  font-size: .8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* 列印時聲明框不要被分頁切成兩半 */
+@media print {
+  .privacy-note { break-inside: avoid; }
+}
