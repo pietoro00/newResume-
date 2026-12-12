@@ -51,15 +51,15 @@
      資料（出自 content/facts.md）
      ========================================================= */
 
-  // 任職經歷（facts 1.3）；months 依起訖年月相減（facts 5.2）
+  // 任職經歷：起訖年月依 104 履歷；months 與 104 相同算法（起訖兩個月都算）
+  // est＝推估期間（畫成虛線淡色長條、不畫「滿 3 年」）；目前各段都有確切年月，沒有推估
+  // now＝仍在職：起訖文字顯示「至今」，長條畫到 to
   var JOBS = [
-    { co: '碩良科技', full: '碩良科技股份有限公司', title: '測試工程師', from: [2005, 3], to: [2008, 8], months: 41 },
-    { co: '伯茂事業', full: '伯茂事業股份有限公司', title: '程式設計師', from: [2009, 5], to: [2012, 12], months: 43 },
-    { co: '將軍條碼', full: '將軍條碼', title: '程式設計師', from: [2014, 11], to: [2016, 7], months: 20 },
-    // 以下兩段沒有確切起訖年月，est＝推估期間（畫成虛線淡色長條、不畫「滿 3 年」）：
-    // 卡爾世達「約 2 年」，以上稿系統第一筆 commit（2019-03）為中心推估；接案「約 2020 – 2026」接在其後
-    { co: '卡爾世達', full: '卡爾世達', title: '軟體工程師', from: [2018, 4], to: [2020, 3], months: 24, est: true, dur: '約 2 年' },
-    { co: '接案', full: '接案程式設計師', title: '程式設計師', from: [2020, 4], to: [2026, 12], months: 81, est: true, dur: '約 6 年' }
+    { co: '碩良科技', full: '碩良科技股份有限公司', title: '測試工程師', from: [2005, 3], to: [2008, 8], months: 42 },
+    { co: '伯茂事業', full: '伯茂事業股份有限公司', title: '程式設計師', from: [2008, 11], to: [2011, 11], months: 37 },
+    { co: '將軍條碼', full: '將軍條碼', title: '程式設計師', from: [2014, 10], to: [2016, 4], months: 19 },
+    { co: '卡爾世達', full: '卡爾世達', title: '軟體工程師', from: [2017, 1], to: [2018, 12], months: 24 },
+    { co: '接案', full: '接案程式設計師', title: '程式設計師', from: [2020, 1], to: [2026, 12], months: 84, now: true }
   ];
 
   // 專案里程碑（facts 2、5.1、5.4、5.5）；2026 年的三筆在圖上合併成一個標記，表格分開列
@@ -71,7 +71,7 @@
     { at: [2018, 1], label: '2018：接案標籤系統', anchor: 'middle', low: true,
       rows: [
         ['約 2018 – 2026', '加工作業標籤與工時系統', '接案；依程式檔案日期推估'],
-        ['約 2020 – 2026', '物流標籤列印與揀貨系統', '接案；依程式檔案日期推估']
+        ['2020/1 – 至今', '物流標籤列印與揀貨系統', '接案']
       ] },
     { at: [2023, 2], label: '2023：接案 ASMS', anchor: 'middle', low: true,
       rows: [['約 2023 – 2025', 'ASMS 出貨與序號追溯系統', '接案；依專案檔案與文件日期推估']] },
@@ -147,9 +147,11 @@
     JOBS.forEach(function (j, i) {
       var x1 = x(j.from), x2 = x(j.to, true);
       var years = Math.floor(j.months / 12), rest = j.months % 12;
-      var dur = j.est ? j.dur : '約 ' + years + ' 年 ' + rest + ' 個月';
-      // 推估期間的起訖文字只寫年份並加「約」
-      var period = j.est ? '約 ' + j.from[0] + ' – ' + j.to[0] : j.from.join('/') + ' – ' + j.to.join('/');
+      // 確切年月：寫「X 年 Y 個月」，整年時省略「0 個月」
+      var dur = j.est ? j.dur : years + ' 年' + (rest ? ' ' + rest + ' 個月' : '');
+      // 推估期間的起訖文字只寫年份並加「約」；仍在職寫「至今」
+      var period = j.est ? '約 ' + j.from[0] + ' – ' + j.to[0]
+        : j.from.join('/') + ' – ' + (j.now ? '至今' : j.to.join('/'));
       var g = svgEl('g', {}, svg);
 
       svgEl('text', { 'class': 'label-strong tl-fade', x: x1, y: BAR_Y - 10 }, g).textContent = j.co;
