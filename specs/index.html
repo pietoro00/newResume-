@@ -42,10 +42,37 @@
     /* 「對應履歷專案」標示：每份文件標題下方，說明這份文件屬於履歷上的哪個專案 */
     .proj { display: inline-block; margin: .2em 0 .8em; padding: .35em .9em; background: var(--soft); border-left: 5px solid var(--accent); border-radius: 4px; }
     .proj b { color: var(--accent); }
-    @media print { h2 { break-before: page; } .back { display: none; } }
+    /* ===== 流程圖（依原 Visio 圖重畫的 inline SVG） =====
+       窄螢幕不縮小文字，改為橫向捲動；方框顏色區分步驟種類 */
+    .fc-fig { margin: .8em 0 1.4em; }
+    .fc-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: #fff; }
+    .fc { display: block; width: 100%; min-width: 640px; max-width: 820px; height: auto; margin: 0 auto; }
+    .fc text { font-size: 13px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+    .fc rect, .fc polygon { stroke-width: 1.3; }
+    .fc .start { fill: var(--accent); stroke: var(--accent); }          /* 起點 */
+    .fc .t-start { fill: #fff; font-weight: bold; }
+    .fc .proc { fill: #e8eef7; stroke: #5b7fb5; }                       /* 一般步驟 */
+    .fc .dec { fill: #fff4d6; stroke: #c98a00; }                        /* 判斷 */
+    .fc .ok { fill: #e6f5ea; stroke: #1f8a3c; }                         /* 自動存檔 */
+    .fc .bad { fill: #fdecea; stroke: #c0392b; }                        /* 重複／超出警示 */
+    .fc .e { fill: none; stroke: #5b6770; stroke-width: 1.4; marker-end: url(#fc-arrow); }  /* 連線 */
+    .fc .lbl { font-size: 12px; fill: var(--muted); text-anchor: start; }                    /* 分支標籤 */
+    .fc .back { font-size: 12px; fill: var(--muted); }                                     /* 回到哪一步 */
+    .fc .note { font-size: 12px; fill: var(--warn); font-style: italic; text-anchor: start; } /* 原圖註記、待確認 */
+    .fc .rule { fill: #c0392b; font-weight: bold; }                                         /* 原圖紅字規則 */
+    .fc-fig figcaption { font-size: .9rem; color: var(--muted); margin-top: .4em; }
+    @media print { h2 { break-before: page; } .back { display: none; } .fc { min-width: 0; } .fc-fig { break-inside: avoid; } }
   </style>
 </head>
 <body>
+<!-- 流程圖共用的箭頭樣式：放在隱藏的 SVG，各流程圖以 url(#fc-arrow) 引用（不能用 display:none，否則箭頭不顯示） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="fc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6770"/>
+    </marker>
+  </defs>
+</svg>
 <main>
   <!-- 返回連結：預設回首頁；從職位頁點進來（網址帶 ?from=）時，由下方程式改成回該職位頁 -->
   <a class="back" id="back" href="../">← 回履歷首頁</a>
@@ -66,7 +93,7 @@
   <!-- ==================== 文件 1：2015 需求書 ==================== -->
   <h2 id="doc-2015">1. 出入庫盤點系統｜需求書 V1.0</h2>
   <p class="proj">對應履歷專案：<b>出入庫盤點系統</b>（將軍條碼・製造業客戶・2014 – 2016）</p>
-  <p class="meta">2015・WinCE 盤點機＋PC 端接收程式・原文件附 5 張 Visio 流程圖（入庫、出庫、盤點、匯入、匯出各一張），下方 1.2–1.5 依流程圖整理成文字</p>
+  <p class="meta">2015・WinCE 盤點機＋PC 端接收程式・原文件附 5 張 Visio 流程圖（入庫、出庫、盤點、匯入、匯出各一張），下方 1.2–1.5 依原圖重畫（已去識別化），並附文字說明</p>
 
   <h3>1.1 系統架構與規格</h3>
   <ul>
@@ -86,6 +113,40 @@
   </table></div>
 
   <h3>1.2 入庫流程</h3>
+  <!-- 流程圖 1／5：入庫（依原 Visio 圖重畫；「↩ 回刷條碼」代替原圖的回頭連線） -->
+  <figure class="fc-fig">
+    <div class="fc-wrap">
+      <svg class="fc" viewBox="0 0 760 580" style="max-width:760px" role="img" aria-label="入庫流程圖：選入庫、選儲位、刷條碼，依檢查號是否重複，分成自動存檔或重複處理">
+        <rect class="start" x="250" y="10" width="160" height="40" rx="20"/><text class="t-start" x="330" y="30">選「入庫」</text>
+        <path class="e" d="M330,50 V80"/>
+        <rect class="proc" x="250" y="80" width="160" height="40"/><text x="330" y="100">選「儲位」</text>
+        <text class="note" x="425" y="92">儲位名稱可自行編輯；</text>
+        <text class="note" x="425" y="109">下拉選單選擇，預設空白倉位</text>
+        <path class="e" d="M330,120 V150"/>
+        <rect class="proc" x="250" y="150" width="160" height="40"/><text x="330" y="170">刷條碼</text>
+        <path class="e" d="M330,190 V225"/>
+        <polygon class="dec" points="330,225 440,265 330,305 220,265"/>
+        <text x="330" y="257">檢查號是否與</text><text x="330" y="274">已刷資料重複？</text>
+        <!-- 無重複：自動存檔 -->
+        <path class="e" d="M220,265 H135 V330"/><text class="lbl" x="150" y="255">無重複</text>
+        <rect class="ok" x="20" y="330" width="230" height="64"/>
+        <text x="135" y="346">顯示資料，震動＋燈光提示</text><text x="135" y="362">自動存檔（不用按）</text><text class="back" x="135" y="379">↩ 回刷條碼</text>
+        <text class="note" x="280" y="340">待確認：資料要保存多久？</text>
+        <!-- 有重複：警示後三選一 -->
+        <path class="e" d="M440,265 H570 V330"/><text class="lbl" x="490" y="255">有重複</text>
+        <rect class="bad" x="470" y="330" width="200" height="44"/><text x="570" y="352">顯示「重複」＋提示音</text>
+        <path class="e" d="M570,374 V392 H475 V410"/>
+        <path class="e" d="M570,392 H645 V410"/>
+        <rect class="proc" x="420" y="410" width="110" height="52"/><text x="475" y="428">不存檔</text><text class="back" x="475" y="446">↩ 回刷條碼</text>
+        <rect class="proc" x="545" y="410" width="200" height="52"/><text x="645" y="428">修改：只能改倉庫、</text><text x="645" y="446">儲位、數量、註三</text>
+        <path class="e" d="M645,462 V490"/>
+        <rect class="proc" x="575" y="490" width="140" height="52"/><text x="645" y="508">存檔</text><text class="back" x="645" y="526">↩ 回刷條碼</text>
+        <text class="note" x="560" y="564">此功能可設定開放／不開放</text>
+      </svg>
+    </div>
+    <figcaption>圖 1：入庫流程（依原 Visio 圖重畫，欄位名稱已去識別化）。
+      畫面欄位：製令單號、廠內品號、客戶品號、倉庫、儲位、數量、註一～註三、今日同品號累積數量。</figcaption>
+  </figure>
   <ol class="flow">
     <li>選「入庫」→ 選「儲位」（下拉選單，儲位名稱可自行編輯，預設空白）。</li>
     <li>刷 QR Code，判斷條碼中的<b>檢查號</b>是否和已刷資料重複：
@@ -101,12 +162,82 @@
   <p><span class="ask">待確認</span>：資料要保存多久？盤點機畫面欄位的重要性排序（單號 → 品號 → 儲位 → 數量 → 累積數量 → 註三…）需和客戶再討論。</p>
 
   <h3>1.3 出庫流程</h3>
+  <!-- 流程圖 2／5：出庫（最複雜：重複檢查 → 是否超出車次出貨數 → 剩餘數量判斷；右上為刪除流程） -->
+  <figure class="fc-fig">
+    <div class="fc-wrap">
+      <svg class="fc" viewBox="0 0 800 860" style="max-width:800px" role="img" aria-label="出庫流程圖：選車趟後刷條碼，依序判斷是否重複、是否超出該車次出貨數量、剩餘數量是否足夠；另有刪除流程">
+        <rect class="start" x="290" y="10" width="160" height="40" rx="20"/><text class="t-start" x="370" y="30">選「出庫」</text>
+        <!-- 主流程：選車趟 -->
+        <path class="e" d="M370,50 V80"/>
+        <rect class="proc" x="250" y="80" width="240" height="52"/>
+        <text x="370" y="97">選「車趟」並確認</text><text x="370" y="115">自動帶出貨運代號（可修改）</text>
+        <text class="note" x="10" y="98">車趟＝匯入資料的</text><text class="note" x="10" y="115">「出貨時間」</text>
+        <path class="e" d="M370,132 V160"/>
+        <rect class="proc" x="290" y="160" width="160" height="40"/><text x="370" y="180">刷條碼</text>
+        <!-- 刪除流程（右上） -->
+        <path class="e" d="M450,30 H650 V80"/>
+        <rect class="proc" x="575" y="80" width="150" height="40"/><text x="650" y="100">刪除</text>
+        <path class="e" d="M650,120 V150"/>
+        <rect class="proc" x="575" y="150" width="150" height="40"/><text x="650" y="170">刷條碼</text>
+        <path class="e" d="M650,190 V220"/>
+        <rect class="proc" x="555" y="220" width="190" height="64"/>
+        <text x="650" y="236">確認後，匯出 Excel 的</text><text x="650" y="252">原始資料數量記為負數</text><text class="back" x="650" y="269">↩ 回「選出庫」</text>
+        <!-- 判斷 1：是否重複 -->
+        <path class="e" d="M370,200 V225"/>
+        <polygon class="dec" points="370,225 480,265 370,305 260,265"/>
+        <text x="370" y="257">檢查號是否與</text><text x="370" y="274">已刷資料重複？</text>
+        <path class="e" d="M480,265 H520 V342 H560"/><text class="lbl" x="484" y="255">有重複</text>
+        <rect class="bad" x="560" y="320" width="180" height="44"/><text x="650" y="342">顯示「重複」＋提示音</text>
+        <path class="e" d="M650,364 V380 H595 V400"/>
+        <path class="e" d="M650,380 H725 V400"/>
+        <rect class="proc" x="545" y="400" width="100" height="52"/><text x="595" y="418">不存檔</text><text class="back" x="595" y="436">↩ 回刷條碼</text>
+        <rect class="proc" x="660" y="400" width="130" height="52"/><text x="725" y="418">修改：只能改</text><text x="725" y="436">數量、註三</text>
+        <path class="e" d="M725,452 V480"/>
+        <rect class="proc" x="660" y="480" width="130" height="52"/><text x="725" y="498">存檔</text><text class="back" x="725" y="516">↩ 回刷條碼</text>
+        <text class="note" x="648" y="552">此功能可設定開放／不開放</text>
+        <!-- 判斷 2：是否超出該車次出貨數量 -->
+        <path class="e" d="M370,305 V348"/><text class="lbl" x="380" y="327">無重複或空白</text>
+        <polygon class="dec" points="370,348 490,390 370,432 250,390"/>
+        <text x="370" y="382">刷取數量是否超出</text><text x="370" y="399">該車次的出貨數量？</text>
+        <path class="e" d="M250,390 H120 V460"/><text class="lbl" x="190" y="380">超過</text>
+        <rect class="bad" x="30" y="460" width="180" height="44"/><text x="120" y="482">顯示「超出」＋提示音</text>
+        <path class="e" d="M120,504 V516 H57 V530"/>
+        <path class="e" d="M120,516 H172 V530"/>
+        <rect class="proc" x="10" y="530" width="95" height="52"/><text x="57" y="548">不存檔</text><text class="back" x="57" y="566">↩ 回刷條碼</text>
+        <rect class="proc" x="115" y="530" width="115" height="52"/><text x="172" y="548">確認超出：</text><text x="172" y="566">改數量、註三</text>
+        <path class="e" d="M172,582 V610"/>
+        <rect class="proc" x="115" y="610" width="115" height="52"/><text x="172" y="628">存檔</text><text class="back" x="172" y="646">↩ 回刷條碼</text>
+        <!-- 判斷 3：剩餘數量是否足夠 -->
+        <path class="e" d="M370,432 V478"/><text class="lbl" x="380" y="455">不超過</text>
+        <polygon class="dec" points="370,478 490,520 370,562 250,520"/>
+        <text x="370" y="512">剩餘數量是否小於</text><text x="370" y="529">條碼內的數量？</text>
+        <path class="e" d="M490,520 H600 V590"/><text class="lbl" x="500" y="510">否／等於零</text>
+        <rect class="ok" x="490" y="590" width="220" height="64"/>
+        <text x="600" y="606">顯示資料，震動＋燈光提示</text><text x="600" y="622">自動存檔（不用按）</text><text class="back" x="600" y="639">↩ 回刷條碼</text>
+        <path class="e" d="M370,562 V600"/><text class="lbl" x="380" y="581">是</text>
+        <rect class="proc" x="270" y="600" width="200" height="44"/><text x="370" y="622">顯示該品號剩餘可出數量</text>
+        <path class="e" d="M370,644 V670 H235 V690"/>
+        <path class="e" d="M370,670 V690"/>
+        <path class="e" d="M370,670 H515 V690"/>
+        <rect class="proc" x="170" y="690" width="130" height="64"/><text x="235" y="706">存檔</text><text x="235" y="722">（當作出貨）</text><text class="back" x="235" y="739">↩ 回刷條碼</text>
+        <rect class="proc" x="310" y="690" width="120" height="64"/><text x="370" y="706">不存檔</text><text x="370" y="722">（不出貨）</text><text class="back" x="370" y="739">↩ 回刷條碼</text>
+        <rect class="proc" x="440" y="690" width="150" height="64"/><text x="515" y="714">修改：只能改</text><text x="515" y="731">數量、註三</text>
+        <text class="note" x="440" y="772">此功能可設定開放／不開放</text>
+        <!-- 原圖的紅字規則與待確認事項 -->
+        <text class="note" x="20" y="805">① 同一車次、同一品號，跨不同出貨單號與項次的數量要加總。</text>
+        <text class="note" x="20" y="825">② 刷到沒有對應匯入資料的條碼，也要記錄。</text>
+        <text class="note" x="20" y="845">待確認：資料要保存多久？</text>
+      </svg>
+    </div>
+    <figcaption>圖 2：出庫流程（依原 Visio 圖重畫，欄位名稱已去識別化）。
+      畫面欄位：車趟、貨運代號、製令單號、廠內品號、客戶品號、品名、倉庫、數量、註一～註三、同車趟同品號累積數量與剩餘數量。</figcaption>
+  </figure>
   <ol class="flow">
     <li>選「出庫」→ 選「車趟」（＝匯入資料中的出貨時間），自動帶出貨運代號，可修改。</li>
     <li>刷 QR Code，先判斷檢查號是否重複（處理方式同入庫）。</li>
     <li>判斷此品號已刷數量是否<b>超出該車次的出貨數量</b>：
       <ul>
-        <li><b>不超過</b>：顯示資料與「同車趟同品號累積數量／剩餘數量」，自動存檔。</li>
+        <li><b>不超過</b>：再看該品號剩餘數量是否小於條碼內的數量。不小於（或為零）就顯示資料與「同車趟同品號累積數量／剩餘數量」並自動存檔；小於時顯示剩餘可出數量，由使用者選「存檔」（當作出貨）或「不存檔」（不出貨）。</li>
         <li><b>超過</b>：畫面顯示「超出」並發出提示音，可選「不存檔」或「確認超出」（只能改數量、註三）後存檔。</li>
       </ul>
     </li>
@@ -129,8 +260,52 @@
   </div>
 
   <h3>1.4 盤點流程</h3>
+  <!-- 流程圖 3／5：盤點（左：零數倉；右：一般儲位，含重複檢查） -->
+  <figure class="fc-fig">
+    <div class="fc-wrap">
+      <svg class="fc" viewBox="0 0 820 630" style="max-width:820px" role="img" aria-label="盤點流程圖：選盤點單號後分成零數倉與選擇儲位兩條路線；一般儲位刷條碼時檢查是否重複">
+        <rect class="start" x="370" y="10" width="160" height="40" rx="20"/><text class="t-start" x="450" y="30">選「盤點」</text>
+        <path class="e" d="M450,50 V80"/>
+        <rect class="proc" x="360" y="80" width="180" height="40"/><text x="450" y="100">選擇盤點單號</text>
+        <text class="note" x="555" y="100">清單來自匯入的資料</text>
+        <path class="e" d="M450,120 V140 H160 V160"/>
+        <path class="e" d="M450,140 V160"/>
+        <!-- 左：零數倉 -->
+        <rect class="proc" x="80" y="160" width="160" height="40"/><text x="160" y="180">零數倉</text>
+        <path class="e" d="M160,200 V230"/>
+        <rect class="proc" x="80" y="230" width="160" height="40"/><text x="160" y="250">刷條碼</text>
+        <path class="e" d="M160,270 V300"/>
+        <rect class="proc" x="60" y="300" width="200" height="44"/><text x="160" y="322">顯示該筆資料</text>
+        <path class="e" d="M160,344 V374"/>
+        <rect class="proc" x="50" y="374" width="220" height="52"/><text x="160" y="392">修改：只能改倉庫、</text><text x="160" y="410">儲位、數量、註三</text>
+        <path class="e" d="M160,426 V456"/>
+        <rect class="proc" x="80" y="456" width="160" height="52"/><text x="160" y="474">確認後存檔</text><text class="back" x="160" y="492">↩ 回刷條碼</text>
+        <!-- 右：一般儲位 -->
+        <rect class="proc" x="370" y="160" width="160" height="40"/><text x="450" y="180">選擇儲位</text>
+        <path class="e" d="M450,200 V230"/>
+        <rect class="proc" x="370" y="230" width="160" height="40"/><text x="450" y="250">刷條碼</text>
+        <path class="e" d="M450,270 V305"/>
+        <polygon class="dec" points="450,305 560,345 450,385 340,345"/>
+        <text x="450" y="337">檢查號是否與</text><text x="450" y="354">已刷資料重複？</text>
+        <path class="e" d="M450,385 V430"/><text class="lbl" x="460" y="407">沒重複或空白</text>
+        <rect class="ok" x="340" y="430" width="220" height="64"/>
+        <text x="450" y="446">顯示資料</text><text x="450" y="462">1 秒後自動存檔</text><text class="back" x="450" y="479">↩ 回刷條碼</text>
+        <path class="e" d="M560,345 H680 V380"/><text class="lbl" x="600" y="335">有重複</text>
+        <rect class="bad" x="590" y="380" width="180" height="44"/><text x="680" y="402">顯示「重複」＋提示音</text>
+        <path class="e" d="M680,424 V442 H627 V460"/>
+        <path class="e" d="M680,442 H747 V460"/>
+        <rect class="proc" x="580" y="460" width="95" height="52"/><text x="627" y="478">不存檔</text><text class="back" x="627" y="496">↩ 回刷條碼</text>
+        <rect class="proc" x="685" y="460" width="125" height="52"/><text x="747" y="478">修改：倉庫、</text><text x="747" y="496">儲位、數量、註三</text>
+        <path class="e" d="M747,512 V540"/>
+        <rect class="proc" x="685" y="540" width="125" height="52"/><text x="747" y="558">確認後存檔</text><text class="back" x="747" y="576">↩ 回刷條碼</text>
+        <text class="note" x="560" y="612">此功能可設定開放／不開放</text>
+      </svg>
+    </div>
+    <figcaption>圖 3：盤點流程（依原 Visio 圖重畫，欄位名稱已去識別化）。
+      畫面欄位：製令單號、廠內品號、客戶品號、品名、倉庫、儲位、數量、註一～註三、同品號累積數量與剩餘數量。</figcaption>
+  </figure>
   <ol class="flow">
-    <li>選「盤點」→ 選盤點單號（清單來自匯入資料，預設「零數倉」）→ 選儲位。</li>
+    <li>選「盤點」→ 選盤點單號（清單來自匯入資料），之後分兩條路線：<b>零數倉</b>直接刷條碼、確認後存檔；<b>一般倉位</b>先選儲位再刷條碼。</li>
     <li>刷 QR Code，判斷檢查號是否重複：
       <ul>
         <li><b>無重複</b>：顯示資料與同品號累積／剩餘數量，<b>1 秒後自動存檔</b>。</li>
@@ -140,6 +315,54 @@
   </ol>
 
   <h3>1.5 匯入與匯出</h3>
+  <!-- 流程圖 4／5：匯入 -->
+  <figure class="fc-fig">
+    <div class="fc-wrap">
+      <svg class="fc" viewBox="0 0 600 230" style="max-width:600px;min-width:520px" role="img" aria-label="匯入流程圖：選匯入後分成出庫資料與盤點資料，更新時以車次為單位覆蓋">
+        <rect class="start" x="220" y="10" width="160" height="40" rx="20"/><text class="t-start" x="300" y="30">選「匯入」</text>
+        <path class="e" d="M300,50 V70 H150 V90"/>
+        <path class="e" d="M300,70 H450 V90"/>
+        <rect class="proc" x="80" y="90" width="140" height="40"/><text x="150" y="110">出庫資料</text>
+        <rect class="proc" x="380" y="90" width="140" height="40"/><text x="450" y="110">盤點資料</text>
+        <text class="rule" x="300" y="160">更新匯入資料時，以「車次」為單位覆蓋</text>
+        <text class="note" x="170" y="192">待確認：重複匯入是否直接覆蓋？</text>
+        <text class="note" x="170" y="212">待確認：匯入前是否要先清空？</text>
+      </svg>
+    </div>
+    <figcaption>圖 4：匯入流程（依原 Visio 圖重畫）。</figcaption>
+  </figure>
+  <!-- 流程圖 5／5：匯出 -->
+  <figure class="fc-fig">
+    <div class="fc-wrap">
+      <svg class="fc" viewBox="0 0 760 310" style="max-width:760px" role="img" aria-label="匯出流程圖：選匯出後分成 TXT 檔與 Excel 檔，各自再分盤點、出庫、入庫三種">
+        <rect class="start" x="300" y="10" width="160" height="40" rx="20"/><text class="t-start" x="380" y="30">選「匯出」</text>
+        <path class="e" d="M380,50 V70 H200 V90"/>
+        <path class="e" d="M380,70 H560 V90"/>
+        <rect class="proc" x="140" y="90" width="120" height="40"/><text x="200" y="110">TXT 檔</text>
+        <rect class="proc" x="500" y="90" width="120" height="40"/><text x="560" y="110">Excel 檔</text>
+        <!-- TXT 的三種 -->
+        <path class="e" d="M200,130 V150 H90 V170"/>
+        <path class="e" d="M200,150 V170"/>
+        <path class="e" d="M200,150 H310 V170"/>
+        <rect class="proc" x="45" y="170" width="90" height="40"/><text x="90" y="190">盤點</text>
+        <rect class="proc" x="155" y="170" width="90" height="40"/><text x="200" y="190">出庫</text>
+        <rect class="proc" x="265" y="170" width="90" height="40"/><text x="310" y="190">入庫</text>
+        <!-- Excel 的三種 -->
+        <path class="e" d="M560,130 V150 H450 V170"/>
+        <path class="e" d="M560,150 V170"/>
+        <path class="e" d="M560,150 H670 V170"/>
+        <rect class="proc" x="405" y="170" width="90" height="40"/><text x="450" y="190">盤點</text>
+        <rect class="proc" x="515" y="170" width="90" height="40"/><text x="560" y="190">出庫</text>
+        <rect class="proc" x="625" y="170" width="90" height="40"/><text x="670" y="190">入庫</text>
+        <text class="note" x="40" y="238">依 ERP 交換格式，欄位以 /|\ 分隔；</text>
+        <text class="note" x="40" y="256">檔名依交換格式的規定</text>
+        <text class="note" x="400" y="238">Sheet1 為正式格式；</text>
+        <text class="note" x="400" y="256">Sheet2 保留刷到的原始條碼資料</text>
+        <text class="note" x="250" y="292">待確認：匯出後是否清空盤點機資料？</text>
+      </svg>
+    </div>
+    <figcaption>圖 5：匯出流程（依原 Visio 圖重畫）。</figcaption>
+  </figure>
   <ul>
     <li><b>匯入</b>：出庫、盤點資料；更新時以「車次」為單位覆蓋。
       <span class="ask">待確認</span>：重複匯入是否直接覆蓋？匯入前是否要先清空？</li>
