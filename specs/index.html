@@ -491,7 +491,7 @@
 
   <h3>3.4 從單頭進入明細、數量登錄的交易流程</h3>
   <p class="meta">原文件為 2 頁 Visio 流程圖，依原圖重畫；資料表與欄位代號改為中文描述（已去識別化）。</p>
-  <!-- 流程圖 6：單頭 → 明細（原 Visio 第 1 頁）。原圖「需要列印標籤」只畫出「是」的分支，照原圖呈現 -->
+  <!-- 流程圖 6：單頭 → 明細（原 Visio 第 1 頁）。原圖「需要列印標籤」只畫出「是」的分支，「否」（不需列印就直接進入明細）依使用者確認補上 -->
   <figure class="fc-fig">
     <div class="fc-wrap">
       <svg class="fc" viewBox="0 0 760 840" style="max-width:760px" role="img" aria-label="從單頭進入明細的流程圖：讀取工作基本資料，找不到時改用客戶編號空白的通用資料，仍找不到就警告；再檢查標籤基本資料後進入明細畫面">
@@ -517,6 +517,8 @@
         <path class="e" d="M380,482 V522"/><text class="lbl" x="390" y="502">有</text>
         <polygon class="dec" points="380,522 500,560 380,598 260,560"/><text x="380" y="551">是否需要列印標籤？</text><text x="380" y="569">（標籤列印指示）</text>
         <path class="e" d="M380,598 V635"/><text class="lbl" x="390" y="617">是</text>
+        <!-- 不需要列印標籤：不檢查標籤基本資料，直接併入右側線進入明細 -->
+        <path class="e0" d="M500,560 H690"/><text class="lbl" x="512" y="550">否</text>
         <polygon class="dec" points="380,635 510,675 380,715 250,675"/><text x="380" y="666">標籤基本資料的</text><text x="380" y="684">產品編號是否為空？</text>
         <path class="e" d="M250,675 H130 V700"/><text class="lbl" x="200" y="665">是</text>
         <rect class="bad" x="20" y="700" width="220" height="52"/><text x="130" y="718">跳出錯誤：此產品、客戶</text><text x="130" y="736">沒有標籤基本資料</text>
