@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../../assets/privacy-note.css">
   <link rel="stylesheet" href="../../assets/origin-flow.css">
+  <link rel="stylesheet" href="../../assets/spec-link.css">
   <!-- 先標記「有 JS」，進場動畫的初始隱藏狀態才會生效；沒有 JS 時內容照常顯示 -->
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -23,13 +24,13 @@
       <span class="titlebar__name">魏騰麒 — Resume.sln</span>
     </div>
     <nav class="tabs" aria-label="頁面章節">
-      <a href="#top">README.md</a>
-      <a href="#asms">Asms.cs</a>
-      <a href="#stages">Projects.cs</a>
-      <a href="#docs">Specs.md</a>
-      <a href="#matrix">Requirements.json</a>
-      <a href="#ai">AI.md</a>
-      <a href="#experience">Experience.md</a>
+      <a href="#top">簡介</a>
+      <a href="#asms">ASMS</a>
+      <a href="#stages">各階段專案</a>
+      <a href="#docs">需求文件</a>
+      <a href="#matrix">職缺對照</a>
+      <a href="#ai">AI 協作</a>
+      <a href="#experience">經歷與聯絡</a>
     </nav>
   </header>
 
@@ -147,6 +148,7 @@
             <li><b>後台</b>：員工帳號、權限設定、工時統計。</li>
             <li><b>報表</b>：Crystal Reports、Excel 匯出。</li>
           </ul>
+          <p class="spec-link"><a href="../../specs/?from=c#doc-2018">📄 看此專案的需求文件（已去識別化）→</a></p>
         </article>
       </div>
 
@@ -182,6 +184,7 @@
             <li><b>補傳</b>：恢復連線後以交易補傳，失敗整批回滾。</li>
             <li><b>接收程式</b>：TCP 接收盤點資料，交易後轉檔。</li>
           </ul>
+          <p class="spec-link"><a href="../../specs/?from=c#doc-2015">📄 看此專案的需求文件（已去識別化）→</a></p>
         </article>
 
         <!-- 將軍條碼：工時統計軟體（舊履歷專案，使用者確認屬將軍條碼期間） -->
@@ -216,6 +219,7 @@
             <li><b>資料</b>：Oracle；版次檢查、防重複卡號。</li>
             <li><b>改版</b>：配合新學號長度（8–15 碼）調整。</li>
           </ul>
+          <p class="spec-link"><a href="../../specs/?from=c#doc-card">📄 看此專案的需求文件（已去識別化）→</a></p>
         </article>
 
         <article class="card project">
@@ -232,6 +236,7 @@
             <li><b>規格</b>：撰寫標籤列印與盤點規格書。</li>
             <li><b>內部系統</b>：RMA 維修管理網站（ASP.NET＋SQL Server）。</li>
           </ul>
+          <p class="spec-link"><a href="../../specs/?from=c#doc-2011">📄 看此專案的需求文件（已去識別化）→</a></p>
         </article>
 
         <!-- 伯茂事業：舊履歷的其他客戶專案（使用者確認屬 posmart＝伯茂事業）；客戶名稱用泛稱 -->
@@ -276,18 +281,18 @@
       <p class="section__lead">每個案子都先把需求寫清楚、有疑問就列出來和客戶確認。<a href="../../specs/?from=c">看需求文件範例（已去識別化）→</a></p>
       <ol class="gitlog">
         <!-- 內容取自 project 資料夾的需求文件；2015、2018 的 Visio 流程圖以 LibreOffice 轉檔後判讀 -->
-        <li><code class="tok-fn">2011 校園卡</code> <span>需求彙整：逐條回覆客戶需求，另列疑問清單與設計筆記</span></li>
-        <li><code class="tok-fn">2011 上下貨盤點</code> <span>規格書：流程圖、操作畫面、紀錄檔欄位結構</span></li>
-        <li><code class="tok-fn">2015 出入庫盤點</code> <span>需求書 V1.0＋入庫、出庫、匯入、匯出、盤點 5 張流程圖</span></li>
+        <li><code class="tok-fn">2011 悠遊卡學生證錄碼</code> <span>需求彙整：逐條回覆客戶需求，另列疑問清單與設計筆記 <a href="../../specs/?from=c#doc-card">看文件 →</a></span></li>
+        <li><code class="tok-fn">2011 上下貨盤點與自動列印</code> <span>規格書：流程圖、操作畫面、紀錄檔欄位結構 <a href="../../specs/?from=c#doc-2011">看文件 →</a></span></li>
+        <li><code class="tok-fn">2015 出入庫盤點系統</code> <span>需求書 V1.0＋入庫、出庫、匯入、匯出、盤點 5 張流程圖 <a href="../../specs/?from=c#doc-2015">看文件 →</a></span></li>
         <li><code class="tok-fn">　└ 流程</code> <span>刷條碼 → 檢查碼判斷重複 → 存檔／修改／不存檔三種分支</span></li>
         <li><code class="tok-fn">　└ 防錯</code> <span>出庫時同車次同品號累計，超出出貨數量要再確認</span></li>
         <li><code class="tok-fn">　└ 畫面</code> <span>盤點機欄位依重要性排序，和客戶逐項討論</span></li>
         <li><code class="tok-fn">　└ 待確認</code> <span>資料保存多久、重複匯入是否覆蓋、匯出後是否清空</span></li>
         <li><code class="tok-fn">　└ 匯出</code> <span>TXT（ERP 交換格式）與 Excel（另存原始刷取資料）</span></li>
-        <li><code class="tok-fn">2018 加工作業</code> <span>會議紀錄、疑問清單、進度與開發日誌、資料表規格</span></li>
+        <li><code class="tok-fn">2018 加工作業標籤與工時系統</code> <span>會議紀錄、疑問清單、進度與開發日誌、資料表規格 <a href="../../specs/?from=c#doc-2018">看文件 →</a></span></li>
         <li><code class="tok-fn">　└ 流程圖</code> <span>交易鎖定 → 超過應出數量就回滾 → 更新數量與工時紀錄後提交</span></li>
-        <li><code class="tok-fn">約 2019 上稿</code> <span>文件分析：解析 Word 維修資料的格式，轉成資料庫欄位</span></li>
-        <li><code class="tok-fn">ASMS</code> <span>需求會議紀錄、報價單、修改清單</span></li>
+        <li><code class="tok-fn">上稿系統（卡爾世達）</code> <span>文件分析：解析 Word 維修資料的格式，轉成資料庫欄位</span></li>
+        <li><code class="tok-fn">ASMS 出貨與序號追溯系統</code> <span>需求會議紀錄、報價單、修改清單</span></li>
       </ol>
     </section>
 
