@@ -56,6 +56,7 @@
     .fc .ok { fill: #e6f5ea; stroke: #1f8a3c; }                         /* 自動存檔 */
     .fc .bad { fill: #fdecea; stroke: #c0392b; }                        /* 重複／超出警示 */
     .fc .e { fill: none; stroke: #5b6770; stroke-width: 1.4; marker-end: url(#fc-arrow); }  /* 連線 */
+    .fc .e0 { fill: none; stroke: #5b6770; stroke-width: 1.4; }                             /* 匯入其他連線（不畫箭頭） */
     .fc .lbl { font-size: 12px; fill: var(--muted); text-anchor: start; }                    /* 分支標籤 */
     .fc .back { font-size: 12px; fill: var(--muted); }                                     /* 回到哪一步 */
     .fc .note { font-size: 12px; fill: var(--warn); font-style: italic; text-anchor: start; } /* 原圖註記、待確認 */
@@ -488,18 +489,108 @@
   <h3>3.3 注意事項（8/1）</h3>
   <p>BarTender 的印表機設定不是存在版面檔，而是整台電腦共用；補印時若改了印表機，會影響所有標籤範本。需提醒現場人員。</p>
 
-  <h3>3.4 數量登錄的交易流程（原為 Visio 流程圖）</h3>
+  <h3>3.4 從單頭進入明細、數量登錄的交易流程</h3>
+  <p class="meta">原文件為 2 頁 Visio 流程圖，依原圖重畫；資料表與欄位代號改為中文描述（已去識別化）。</p>
+  <!-- 流程圖 6：單頭 → 明細（原 Visio 第 1 頁）。原圖「需要列印標籤」只畫出「是」的分支，照原圖呈現 -->
+  <figure class="fc-fig">
+    <div class="fc-wrap">
+      <svg class="fc" viewBox="0 0 760 840" style="max-width:760px" role="img" aria-label="從單頭進入明細的流程圖：讀取工作基本資料，找不到時改用客戶編號空白的通用資料，仍找不到就警告；再檢查標籤基本資料後進入明細畫面">
+        <rect class="start" x="270" y="10" width="220" height="40" rx="20"/><text class="t-start" x="380" y="30">點選表頭任一筆資料</text>
+        <path class="e" d="M380,50 V80"/>
+        <rect class="proc" x="290" y="80" width="180" height="40"/><text x="380" y="100">讀取產品編號、客戶編號</text>
+        <path class="e" d="M380,120 V150"/>
+        <rect class="proc" x="230" y="150" width="300" height="52"/>
+        <text x="380" y="167">以「產品編號＋客戶編號」讀取</text><text x="380" y="185">工作基本資料 LEFT JOIN 標籤基本資料</text>
+        <path class="e" d="M380,202 V227"/>
+        <polygon class="dec" points="380,227 480,262 380,297 280,262"/><text x="380" y="262">是否有資料？</text>
+        <!-- 有資料：直接進入明細（右側長線） -->
+        <path class="e" d="M480,262 H690 V802 H460"/><text class="lbl" x="492" y="252">有</text>
+        <!-- 沒資料：改用通用資料 -->
+        <path class="e" d="M380,297 V337"/><text class="lbl" x="390" y="317">沒有</text>
+        <rect class="proc" x="230" y="337" width="300" height="52"/>
+        <text x="380" y="354">改用「客戶編號＝空白」的通用資料</text><text x="380" y="372">再讀取一次</text>
+        <path class="e" d="M380,389 V412"/>
+        <polygon class="dec" points="380,412 480,447 380,482 280,447"/><text x="380" y="447">是否有資料？</text>
+        <path class="e" d="M280,447 H130 V485"/><text class="lbl" x="230" y="437">沒有</text>
+        <rect class="bad" x="30" y="485" width="200" height="52"/><text x="130" y="503">沒有基本資料，跳出警告</text><text class="back" x="130" y="521">↩ 回到點選表頭</text>
+        <!-- 有通用資料：檢查標籤基本資料 -->
+        <path class="e" d="M380,482 V522"/><text class="lbl" x="390" y="502">有</text>
+        <polygon class="dec" points="380,522 500,560 380,598 260,560"/><text x="380" y="551">是否需要列印標籤？</text><text x="380" y="569">（標籤列印指示）</text>
+        <path class="e" d="M380,598 V635"/><text class="lbl" x="390" y="617">是</text>
+        <polygon class="dec" points="380,635 510,675 380,715 250,675"/><text x="380" y="666">標籤基本資料的</text><text x="380" y="684">產品編號是否為空？</text>
+        <path class="e" d="M250,675 H130 V700"/><text class="lbl" x="200" y="665">是</text>
+        <rect class="bad" x="20" y="700" width="220" height="52"/><text x="130" y="718">跳出錯誤：此產品、客戶</text><text x="130" y="736">沒有標籤基本資料</text>
+        <path class="e" d="M130,752 V802 H300"/>
+        <path class="e0" d="M510,675 H690"/><text class="lbl" x="520" y="665">否</text>
+        <rect class="start" x="300" y="780" width="160" height="44" rx="22"/><text class="t-start" x="380" y="802">進入明細畫面</text>
+      </svg>
+    </div>
+    <figcaption>圖 6：從單頭進入明細（依原 Visio 圖第 1 頁重畫）。</figcaption>
+  </figure>
+  <!-- 流程圖 7：明細的數量登錄交易（原 Visio 第 2 頁）；多處回到「等待使用者輸入」，用左右兩條回頭線表示 -->
+  <figure class="fc-fig">
+    <div class="fc-wrap">
+      <svg class="fc" viewBox="0 0 800 1070" style="max-width:800px" role="img" aria-label="數量登錄的交易流程圖：交易鎖定後讀取目前數量，超出應出數量就警告並 ROLLBACK，否則更新數量與工時紀錄後 COMMIT，需要時執行列印，再回到等待輸入">
+        <rect class="start" x="210" y="10" width="240" height="38" rx="19"/><text class="t-start" x="330" y="29">按確定進入明細畫面</text>
+        <path class="e" d="M330,48 V68"/>
+        <rect class="proc" x="210" y="68" width="240" height="38"/><text x="330" y="87">記錄工時開始時間</text>
+        <path class="e" d="M330,106 V126"/>
+        <rect class="proc" x="210" y="126" width="240" height="38"/><text x="330" y="145">顯示目前數量等明細</text>
+        <path class="e" d="M330,164 V184"/>
+        <polygon class="proc" points="230,184 470,184 430,226 190,226"/><text x="330" y="205">等待使用者輸入</text>
+        <path class="e" d="M330,226 V246"/>
+        <rect class="proc" x="210" y="246" width="240" height="38"/><text x="330" y="265">輸入數量後按「確定」</text>
+        <path class="e" d="M330,284 V304"/>
+        <rect class="proc" x="210" y="304" width="240" height="38"/><text x="330" y="323">交易鎖定</text>
+        <path class="e" d="M330,342 V362"/>
+        <rect class="proc" x="190" y="362" width="280" height="38"/><text x="330" y="381">依加工單號讀取資料庫目前數量</text>
+        <path class="e" d="M330,400 V420"/>
+        <rect class="proc" x="190" y="420" width="280" height="38"/><text x="330" y="439">把最新的累積數量顯示在畫面上</text>
+        <path class="e" d="M330,458 V480"/>
+        <polygon class="dec" points="330,480 470,520 330,560 190,520"/><text x="330" y="511">輸入數量＋累積數量</text><text x="330" y="529">＞ 應出數量？</text>
+        <!-- 超出：警告並回滾，回到等待輸入（左側回頭線） -->
+        <path class="e" d="M190,520 H100 V580"/><text class="lbl" x="140" y="510">是</text>
+        <rect class="bad" x="20" y="580" width="160" height="52"/><text x="100" y="598">跳出警告，</text><text x="100" y="616">禁止這筆資料輸入</text>
+        <path class="e" d="M100,632 V650"/>
+        <rect class="bad" x="30" y="650" width="140" height="38"/><text x="100" y="669">ROLLBACK</text>
+        <path class="e" d="M30,669 H10 V205 H208"/>
+        <!-- 未超出：更新後提交 -->
+        <path class="e" d="M330,560 V590"/><text class="lbl" x="340" y="575">否</text>
+        <rect class="proc" x="190" y="590" width="280" height="38"/><text x="330" y="609">更新加工報表的數量紀錄</text>
+        <path class="e" d="M330,628 V648"/>
+        <rect class="proc" x="190" y="648" width="280" height="38"/><text x="330" y="667">工時紀錄表新增一筆紀錄</text>
+        <path class="e" d="M330,686 V706"/>
+        <rect class="ok" x="190" y="706" width="280" height="38"/><text x="330" y="725">COMMIT（提交交易）</text>
+        <path class="e" d="M330,744 V764"/>
+        <rect class="proc" x="190" y="764" width="280" height="38"/><text x="330" y="783">顯示更新後的最新累積數量</text>
+        <path class="e" d="M330,802 V822"/>
+        <rect class="proc" x="190" y="822" width="280" height="38"/><text x="330" y="841">工時開始時間＝現在時間</text>
+        <path class="e" d="M330,860 V884"/>
+        <polygon class="dec" points="330,884 440,920 330,956 220,920"/><text x="330" y="920">是否需要列印？</text>
+        <!-- 需要列印：數量大於 0 才印 -->
+        <path class="e" d="M440,920 H520"/><text class="lbl" x="450" y="910">是</text>
+        <polygon class="dec" points="600,884 680,920 600,956 520,920"/><text x="600" y="920">數量＞0？</text>
+        <path class="e" d="M600,956 V980"/><text class="lbl" x="610" y="970">是</text>
+        <rect class="proc" x="530" y="980" width="140" height="38"/><text x="600" y="999">執行列印流程</text>
+        <!-- 全部回到等待輸入（右側回頭線） -->
+        <path class="e0" d="M670,999 H760"/>
+        <path class="e0" d="M600,884 V866 H760"/><text class="lbl" x="610" y="876">否</text>
+        <path class="e" d="M330,956 V1050 H760 V205 H452"/><text class="lbl" x="340" y="1000">否</text>
+      </svg>
+    </div>
+    <figcaption>圖 7：數量登錄的交易流程（依原 Visio 圖第 2 頁重畫）。左右兩條回頭線都回到「等待使用者輸入」。</figcaption>
+  </figure>
   <ol class="flow">
     <li>點選表頭一筆單據，依「產品編號＋客戶編號」讀工作基本資料（LEFT JOIN 標籤基本資料）。</li>
-    <li>找不到時，改用「客戶編號空白」的通用資料；仍找不到就警告「沒有基本資料」。</li>
-    <li>進入明細畫面，記錄工時開始時間；使用者輸入數量（須大於 0）。</li>
+    <li>找不到時，改用「客戶編號空白」的通用資料；仍找不到就警告「沒有基本資料」。用通用資料找到時，若需要列印標籤卻沒有標籤基本資料，跳出錯誤訊息。</li>
+    <li>進入明細畫面，記錄工時開始時間；使用者輸入數量後按「確定」。</li>
     <li><b>交易鎖定</b>，讀取資料庫目前的累積數量：
       <ul>
         <li>輸入數量＋累積數量 <b>&gt; 應出數量</b>：警告、禁止輸入，<b>ROLLBACK</b>。</li>
         <li>否則：更新數量紀錄、寫入一筆工時紀錄，<b>COMMIT</b>。</li>
       </ul>
     </li>
-    <li>畫面顯示最新累積數量；需要時執行列印，並重設工時開始時間。</li>
+    <li>畫面顯示最新累積數量並重設工時開始時間；需要列印且數量大於 0 時執行列印，再回到等待輸入。</li>
   </ol>
 
   <!-- ==================== 文件 4：2011 需求逐條確認 ==================== -->
